@@ -61,3 +61,33 @@ Beuel" on one aggregator is the Bonn Triathlon itself (same day, same organiser)
 running.life, the NRW federation (partial view) and targeted searches;
 triafreunde and ahotu returned no usable list. Small club events not on these
 calendars can still be missing.
+
+## Re-check (2026-10-17)
+
+Organiser pages read again a month after the first run. Applied to `data/2027.json`
+unless noted otherwise.
+
+**New 2027 dates (all `confirmed` from organiser pages):** ABRAXAS Aachen 2 May,
+ELE Gladbeck 23 May, Hagen 23 May (35th; date only in the organiser's logo graphic),
+Menden Cross 28 Aug (31st), Xanten 5 Sep (41st), Köln 5 Sep (6th, German middle-distance
+championship), Höxter 5 Sep, Vreden 11 Sep (15th), Ratingen 12 Sep (19th).
+
+**Changed:** Oelder Triathlon moved by the organiser from 22 May to **Sat 29 May 2027**
+(24th); it was `tentative` 22 May from an aggregator, now `confirmed`.
+
+**Resolved from the table above:**
+- Dortmund 2026 was on 19 July (organiser news "Hafen-Premiere", 20 Jul 2026). Set in
+  `data/2026.json` as an update; the spreadsheet row is unchanged.
+- ITH-Hennesee 2026 (17th, 27 Jun) was **cancelled** because of a DWD heat warning
+  (ITH news, published 25 Jun 2026:
+  https://www.ith.com/en/news/cancellation-of-the-17th-ith-hennesee-triathlon/).
+  Not recorded in the data: there is no `cancelled` status yet (ADR-0009 knows
+  `confirmed`/`tentative`/`unverified`). Adding one needs a new ADR plus a badge style.
+  Side question: the 2027 race may count as the 17th again, not the 18th.
+
+**Still no 2027 date from the organiser:** Steinfurt, Dalkeman (triathlon-guetersloh.de
+does not resolve), Hückeswagen (2026 date still unclear: aggregators split between
+21 Jun and 23 Aug), Bielefeld, Petershagen, Bochum, Kindelsberg, Kamen, Rheine,
+Minden ("Termin folgt"), Goch, Siegburg (site still shows 2025), Riesenbeck (site
+returns 403), Krefeld, Löhne, Willich, Wesel, Dortmund, Wuppertal Cross. Lipperland
+(20 Jun, "voraussichtlich") and Borken (aggregator only) stay `tentative`.

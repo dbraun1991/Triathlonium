@@ -1,7 +1,15 @@
 {
   "year": 2026,
-  "researched": "2026-09-18",
-  "updates": {},
+  "researched": "2026-10-17",
+  "updates": {
+    "Sparkassen-Triathlon Dortmund": {
+      "date": "2026-07-19",
+      "status": "confirmed",
+      "source_url": "https://sparkassen-triathlon-dortmund.de/",
+      "edition": 23,
+      "note": "Fixes the spreadsheet's 20 Sep 2026. Organiser site shows 19 July 2026 (first edition at the Hafen / Lensing Media Port). Edition number kept from the spreadsheet."
+    }
+  },
   "new_events": {
     "Menden Cross-Triathlon": {
       "location": "Menden (Sauerland)",

@@ -1,12 +1,53 @@
 {
   "year": 2027,
-  "researched": "2026-09-18",
+  "researched": "2026-10-17",
   "updates": {
+    "ABRAXAS-Triathlon": {
+      "date": "2027-05-02",
+      "status": "confirmed",
+      "source_url": "https://brander-sv.de/triathlon/abraxas-triathlon/"
+    },
     "Drensteinfurt Triathlon": {
       "date": "2027-05-16",
       "status": "confirmed",
       "source_url": "https://drensteinfurt-triathlon.de/",
       "edition": 5
+    },
+    "ELE-Triathlon": {
+      "date": "2027-05-23",
+      "status": "confirmed",
+      "source_url": "https://www.sv13.de/index.php/ele-triathlon/ele-triathlon-01",
+      "note": "Announced 15 Oct 2026; registration is open."
+    },
+    "Hagener IINJOY Triathlon": {
+      "date": "2027-05-23",
+      "status": "confirmed",
+      "source_url": "https://www.injoy-triathlon-hagen.de/",
+      "edition": 35,
+      "note": "The date appears only in the organiser's event logo on the homepage, not in the text. Registration opens 1 Dec 2026."
+    },
+    "Oelder Triathlon": {
+      "date": "2027-05-29",
+      "status": "confirmed",
+      "source_url": "https://www.volkstriathlon.de/Home/Site1.html",
+      "edition": 24,
+      "note": "Organiser first announced 22 May 2027, then moved it to Saturday 29 May 2027. Registration opens 23 Dec 2026, 12:00."
+    },
+    "Bonn Triathlon": {
+      "date": "2027-06-06",
+      "status": "confirmed",
+      "source_url": "https://www.bonn-triathlon.de/"
+    },
+    "Reiling-Triathlon Harsewinkel": {
+      "date": "2027-06-06",
+      "status": "confirmed",
+      "source_url": "https://trispeed.de/2026/09/15/save-the-date-triathlon-am-6-6-2027/",
+      "edition": 36
+    },
+    "Aasee Triathlon": {
+      "date": "2027-06-13",
+      "status": "confirmed",
+      "source_url": "https://www.aasee-triathlon.de/"
     },
     "indeland Triathlon": {
       "date": "2027-06-20",
@@ -25,32 +66,23 @@
       "source_url": "https://www.steinbeck-triathlon.de/",
       "edition": 34
     },
-    "Bonn Triathlon": {
-      "date": "2027-06-06",
-      "status": "confirmed",
-      "source_url": "https://www.bonn-triathlon.de/"
+    "Lipperlandtriathlon": {
+      "date": "2027-06-20",
+      "status": "tentative",
+      "source_url": "https://tglage.de/triathlon.html",
+      "edition": 42,
+      "note": "Organiser wording: \"voraussichtlich am 20.06.2027\" (expected)."
     },
-    "Reiling-Triathlon Harsewinkel": {
-      "date": "2027-06-06",
+    "ITH-Hennesee-Triathlon": {
+      "date": "2027-06-26",
       "status": "confirmed",
-      "source_url": "https://trispeed.de/2026/09/15/save-the-date-triathlon-am-6-6-2027/",
-      "edition": 36
-    },
-    "Aasee Triathlon": {
-      "date": "2027-06-13",
-      "status": "confirmed",
-      "source_url": "https://www.aasee-triathlon.de/"
+      "source_url": "https://www.trifunhennesee.de/ith-hennesee-triathlon/ausschreibung/"
     },
     "Herbrand Niederrhein Triathlon N3T": {
       "date": "2027-06-27",
       "status": "confirmed",
       "source_url": "https://www.niederrhein-triathlon.de/",
       "edition": 9
-    },
-    "ITH-Hennesee-Triathlon": {
-      "date": "2027-06-26",
-      "status": "confirmed",
-      "source_url": "https://www.trifunhennesee.de/ith-hennesee-triathlon/ausschreibung/"
     },
     "Saerbecker Triathlon": {
       "date": "2027-07-04",
@@ -76,30 +108,53 @@
       "edition": 39,
       "note": "Source is a local newspaper report (Die Glocke), not the organiser page."
     },
+    "Stadtwerke Borken Triathlon": {
+      "date": "2027-08-14",
+      "status": "tentative",
+      "source_url": "https://running.life/en/event/stadtwerke-borken-triathlon",
+      "note": "Only an aggregator listing; the organiser page shows a \"save the date\" without a year."
+    },
+    "Menden Cross-Triathlon": {
+      "date": "2027-08-28",
+      "status": "confirmed",
+      "source_url": "https://www.menden-crosstriathlon.de/",
+      "edition": 31
+    },
     "IRONMAN 70.3 Duisburg": {
       "date": "2027-08-29",
       "status": "confirmed",
       "source_url": "https://www.radioduisburg.de/artikel/ironman-703-duisburg-2027-in-rekordzeit-ausverkauft-2753446",
       "note": "Regular slots sold out within 24 hours of registration opening. Source is a news report."
     },
-    "Lipperlandtriathlon": {
-      "date": "2027-06-20",
-      "status": "tentative",
-      "source_url": "https://tglage.de/triathlon.html",
-      "edition": 42,
-      "note": "Organiser wording: \"voraussichtlich am 20.06.2027\" (expected)."
+    "Nibelungen-Triathlon": {
+      "date": "2027-09-05",
+      "status": "confirmed",
+      "source_url": "https://www.triathlon-xanten.de/ausschreibung",
+      "edition": 41
     },
-    "Oelder Triathlon": {
-      "date": "2027-05-22",
-      "status": "tentative",
-      "source_url": "https://running.life/en/event/oelder-triathlon",
-      "note": "Only an aggregator forecast based on the previous year; organiser page not readable."
+    "Carglass Köln Triathlon": {
+      "date": "2027-09-05",
+      "status": "confirmed",
+      "source_url": "https://www.koeln-triathlon.com/deutsche-meisterschaft-auf-der-mitteldistanz-erstmals-in-koeln/",
+      "edition": 6,
+      "note": "Now branded \"Köln Triathlon\". The 2027 middle distance is the German championship (elite and age groups)."
     },
-    "Stadtwerke Borken Triathlon": {
-      "date": "2027-08-14",
-      "status": "tentative",
-      "source_url": "https://running.life/en/event/stadtwerke-borken-triathlon",
-      "note": "Only an aggregator listing; the organiser page shows a \"save the date\" without a year."
+    "Weserberglandtriathlon Höxter": {
+      "date": "2027-09-05",
+      "status": "confirmed",
+      "source_url": "https://weserberglandtriathlon.de/"
+    },
+    "Vredener Sparkassen Triathlon": {
+      "date": "2027-09-11",
+      "status": "confirmed",
+      "source_url": "https://www.triathlonvreden.de/",
+      "edition": 15
+    },
+    "Stadtwerke-Ratingen-Triathlon": {
+      "date": "2027-09-12",
+      "status": "confirmed",
+      "source_url": "https://stadtwerke-ratingen-triathlon.de/ausschreibung/",
+      "edition": 19
     }
   },
   "new_events": {

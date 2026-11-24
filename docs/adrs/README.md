@@ -20,3 +20,5 @@ in its metadata header only.
 | [0011](0011-scope-what-counts-as-a-triathlon.md) | Scope: which events belong (road + cross triathlons in NRW; no duathlon/aquathlon/kids) |
 | [0012](0012-swim-type-derived-from-venue.md) | Swim type (pool / open water) derived from the venue text; filter + badge |
 | [0013](0013-github-repo-name-triathlonium.md) | GitHub repo name: `Triathlonium`, base path `/Triathlonium/` |
+| [0014](0014-idea-backlog-with-runner-agent.md) | Idea backlog with a runner agent (`/runner`) |
+| [0015](0015-main-session-directs-the-backlog.md) | Main session directs the backlog (Value, criteria), never writes code |

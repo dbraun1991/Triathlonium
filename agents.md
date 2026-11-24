@@ -110,3 +110,36 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 - No deployment has happened; no Cloudflare resources exist.
 - No write API, no accounts, no user-submitted races (ADR-0005).
 - No results, registration links beyond the organiser website, or weather.
+
+## Idea backlog and the runner agent
+
+Ideas in `docs/ideas/` form a backlog that a separate **runner** session (second terminal,
+`/runner`) implements ([ADR-0014](docs/adrs/0014-idea-backlog-with-runner-agent.md)). Full protocol: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) — identical in every
+project, master copy in `~/code/devland/_vorlage/`. In short:
+
+- Each idea file has a header: `Status`, `Value` (0–10), `Quelle`, `Berührt`, `Konflikte`,
+  `Hängt ab von`, and sections Idee / Akzeptanzkriterien / Offene Fragen / Umsetzung (German).
+- `Value` and `Agent Ready` are set by the user or by the main session ([ADR-0015](docs/adrs/0015-main-session-directs-the-backlog.md): once criteria are
+  complete and no question is open; otherwise it asks). The runner never sets them.
+- The runner takes `Agent Ready` ideas by highest Value (tie: lower number), strictly one after
+  another, only while usage is below 80 % (5 h) and 60 % (week). It sets `Klärung nötig` instead
+  of deciding, never writes ADRs, and rolls back + aborts the run when the self-test is red.
+- **Main session** (conversation) is the **director, not a coder** ([ADR-0015](docs/adrs/0015-main-session-directs-the-backlog.md)): file and split ideas,
+  write acceptance criteria, set Value / Agent Ready, ask when unclear, write ADRs on the user's
+  decision. It never changes code or tests — only the runner implements. Do not edit files listed in
+  `Berührt` of an idea that is `In Arbeit`.
+
+### Runner settings
+
+Read by `docs/ideas/RUNNER.md`. Keep them current.
+
+| Setting | Value |
+|---|---|
+| ADR folder | `docs/adrs/` |
+| Backlog ADRs | runner: [ADR-0014](docs/adrs/0014-idea-backlog-with-runner-agent.md), director: [ADR-0015](docs/adrs/0015-main-session-directs-the-backlog.md) |
+| Safety net | git, branch `main`: the runner commits each finished idea (`Idee NNNN: …`), never pushes |
+| Self-test | `npm run build` (incl. `data:build`) must succeed. Never run the `db:*` or `worker:deploy` scripts. |
+
+Files: `.claude/commands/runner.md` (`/runner`), `.claude/statusline.py` + `.claude/settings.json`
+(status line, writes `.runner/limits.json`), `.runner/` (gitignored; usage + per-idea backup),
+`CLAUDE.md` (imports this file).

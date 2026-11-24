@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 /home/parrot/code/devland/Triathlonium/.claude/statusline.py"
+  }
+}

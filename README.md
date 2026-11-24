@@ -62,3 +62,23 @@ See [`agents.md`](agents.md).
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Ideas and the runner
+
+New ideas go into [docs/ideas/](docs/ideas/README.md) as numbered files. A second Claude Code
+session, the **runner**, implements ideas marked `Agent Ready` one after another, highest Value
+first ([ADR-0014](docs/adrs/0014-idea-backlog-with-runner-agent.md)):
+
+```sh
+cd ~/code/devland/Triathlonium
+claude
+> /runner            # one run
+> /loop 2h /runner   # overnight, every two hours
+```
+
+- The main session (the normal conversation) files ideas, writes acceptance criteria, sets Value and
+  `Agent Ready`, asks when something is unclear and writes no code itself ([ADR-0015](docs/adrs/0015-main-session-directs-the-backlog.md)).
+- The runner decides nothing and writes no ADRs; open questions become `Klärung nötig`. It only
+  starts a new idea while usage is below 80 % (5 h) and 60 % (week).
+- Every implemented idea becomes its own git commit; **pushing stays with you.**
+- Protocol: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) (identical in every devland project).

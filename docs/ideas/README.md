@@ -68,7 +68,8 @@ flowchart TD
 |---|---|---|---|
 | [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet, Zoom/Pan) | 7 | ADR-0021; Haupt-Chunk ≤ +3 kB; Entwurf in `.runner/` |
 | [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (OSRM-Skript, alle Events) | 7 | ADR-0022 |
-| [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022 und 0023 |
+| [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
+| [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |
 
 ## In Arbeit

@@ -1,14 +1,14 @@
 # 0023: Fahrzeit mit dem Auto statt Zug (alle Events, per Skript)
 
 Status: Agent Ready · Value: 7 · Stand: 2026-12-01
-Quelle: User, 2026-12-01 („please always travel times by car“)
+Quelle: User, 2026-12-01 („please always travel times by car“; Startpunkt Duisburg-Neudorf, User 2026-12-01)
 Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), data/2026.json, data/2027.json (nur `note`), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [ADR-0022](../adrs/0022-travel-time-by-car.md), Zugwert bleibt in der Basisdatei und wird nur umgehängt · Idee 0009 — gelöst: verworfen, durch diese Idee ersetzt
 Hängt ab von: Idee 0015 (i18n `t()`, dieselben Dateien)
 
 ## Idee
 
-Fahrzeit heißt überall: mit dem Auto ab Duisburg Hbf. Ein Skript berechnet km und Minuten einmal
+Fahrzeit heißt überall: mit dem Auto ab Duisburg-Neudorf (Home, Idee 0025). Ein Skript berechnet km und Minuten einmal
 für alle Orte aus `data/locations.json` über OSRM. Die Zugzeit bleibt als Zusatzinfo im Detail.
 Regeln laut ADR-0022.
 
@@ -16,7 +16,7 @@ Regeln laut ADR-0022.
 
 **Skript und Daten**
 - `scripts/car-times.mjs` (Node, keine Abhängigkeit, `fetch`): Für jedes Event in
-  `data/locations.json` eine Route von Duisburg Hbf (51.4297, 6.7762) zum Ort über
+  `data/locations.json` eine Route von Duisburg-Neudorf (51.4260, 6.7910, Home laut Idee 0025) zum Ort über
   `https://router.project-osrm.org/route/v1/driving/{lon},{lat};{lon},{lat}?overview=false`.
   Höchstens 1 Anfrage/s, generischer User-Agent ohne persönliche Daten (wie `mkmap.py`). Läuft nur
   von Hand, nie im Build oder in CI. Kopfkommentar wie in `mkmap.py` (Zweck, Aufruf, Regeln).
@@ -57,7 +57,7 @@ Regeln laut ADR-0022.
   Moers). Der Rest der Notiz bleibt (in 2027 endet sie dann mit „Distances and fee not researched.“).
   Kein `changed` setzen (ADR-0019: nur Notiz).
 - `agents.md` (Datenfluss, Modultabelle mit `car-times.mjs`, Hinweis, das Skript nie ungefragt auszuführen,
-  außer beim Hinzufügen neuer Orte. Im Abschnitt „Adding or updating dates“ einen Schritt ergänzen: neues Event → Koordinaten in `locations.json` und `car-times.mjs` laufen lassen) und `README.md` (Datenquellen, Fahrzeit = Auto ab Duisburg Hbf,
+  außer beim Hinzufügen neuer Orte. Im Abschnitt „Adding or updating dates“ einen Schritt ergänzen: neues Event → Koordinaten in `locations.json` und `car-times.mjs` laufen lassen) und `README.md` (Datenquellen, Fahrzeit = Auto ab Duisburg-Neudorf,
   ohne Verkehr, OSRM/OSM-Attribution) auf den neuen Stand bringen.
 - Im Browser geprüft: Karte, Filter „Max drive“, Detail mit beiden Zeilen. Ist kein Browser verfügbar, im Bericht „im Browser nicht geprüft“ vermerken. Das ist kein Grund für Rot.
 - Falls Idee 0019 (FR/ES) schon umgesetzt ist: neue Texte auch in `fr` und `es`. Sonst nur `en` und `de`.

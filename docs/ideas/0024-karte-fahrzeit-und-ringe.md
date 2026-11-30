@@ -4,12 +4,12 @@ Status: Agent Ready · Value: 6 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („7 is nice, if feature and toggle-able“; „always travel times by car, and almost straight line km rings“)
 Berührt: src/map.js, src/main.js, src/views.js, src/style.css, src/i18n.js, README.md
 Konflikte: –
-Hängt ab von: Idee 0022 (Leaflet-Karte), Idee 0023 (Autofahrzeiten)
+Hängt ab von: Idee 0022 (Leaflet-Karte), Idee 0023 (Autofahrzeiten), Idee 0025 (Home-Konstante)
 
 ## Idee
 
 Auf der Leaflet-Karte gibt es zwei unabhängige Ebenen zum Einschalten: (1) Pins nach Autofahrzeit
-ab Duisburg einfärben, (2) Ringe in Luftlinie um Duisburg. So sieht man auf einen Blick, was nah ist.
+ab Duisburg-Neudorf einfärben, (2) Ringe in Luftlinie um Duisburg-Neudorf. So sieht man auf einen Blick, was nah ist.
 
 ## Akzeptanzkriterien
 
@@ -31,7 +31,7 @@ ab Duisburg einfärben, (2) Ringe in Luftlinie um Duisburg. So sieht man auf ein
 - Das Hover-Label zeigt zusätzlich die Fahrzeit („🚗 0:45“).
 
 **Ringe**
-- Wenn an, erscheinen gestrichelte Kreise (`L.circle`, Radius in Metern) um Duisburg Hbf bei
+- Wenn an, erscheinen gestrichelte Kreise (`L.circle`, Radius in Metern) um Home (Duisburg-Neudorf, Konstante aus Idee 0025) bei
   25, 50, 100 und 150 km Luftlinie: Linie `#444` (dunkles Theme `#ddd`), 1,5 px, Strich 6/4, ohne Füllung. Jeder Ring hat eine kleine Beschriftung „25 km“ usw., die
   bei jedem Zoom lesbar bleibt.
 - Die Ringe sind nicht klickbar (`interactive: false`) und blockieren keine Pins. Sie liegen unter den Pins.

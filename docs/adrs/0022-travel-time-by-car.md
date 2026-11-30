@@ -1,7 +1,7 @@
 # ADR-0022: Travel time means driving time by car, computed from the venue coordinates
 
 - Status: Accepted
-- Date: 2026-12-01
+- Date: 2026-12-01 (revised the same day before implementation: start point Duisburg-Neudorf)
 
 ## Context
 
@@ -12,7 +12,7 @@ travel value at all (idea 0009), and every venue already has coordinates (`data/
 
 ## Decision
 
-- **Travel time everywhere means driving time by car** from Duisburg Hbf (51.4297, 6.7762) to the
+- **Travel time everywhere means driving time by car** from **Duisburg-Neudorf** (51.4260, 6.7910, the map's home pin; user, 2026-12-01) to the
   venue coordinates: cards, filter, sort, detail and map.
 - Car km and minutes are **computed once by a hand-run script** (`scripts/car-times.mjs`) against
   the public OSRM routing service (`router.project-osrm.org`, profile `driving`), the same way

@@ -81,6 +81,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0001](0001-organiser-website-fuer-alle-events.md) | Organiser-Website für alle Events | 6 | Frage: eigene Datei oder Basisdatei |
+| [0002](0002-status-cancelled.md) | Status „cancelled“ | 4 | braucht ADR-Entscheidung |
+| [0003](0003-date-tba.md) | Undatierte Jahre als „Date TBA“ | 5 | Frage: gewünscht? |
 
 ## Umgesetzt
 

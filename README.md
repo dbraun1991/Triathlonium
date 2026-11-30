@@ -16,6 +16,7 @@ organiser link. Data covers 2025–2027; every date shows how trustworthy it is.
 - **Database**: Cloudflare D1 (free tier) behind a small read-only Worker ([ADR-0003](docs/adrs/0003-cloudflare-d1-worker-as-database.md), [0005](docs/adrs/0005-read-only-public-api.md)). If the Worker is unreachable the site uses a static copy of the data, so it never breaks.
 - **Source of truth**: the JSON files in `data/`, reviewed like code ([ADR-0006](docs/adrs/0006-data-model-base-plus-year-overlays.md)).
 - **Views and look**: list + full-year calendar ([ADR-0007](docs/adrs/0007-list-and-custom-calendar-views.md)), animated hero ([ADR-0008](docs/adrs/0008-hero-graphics-css-svg-emoji.md)), pool / open-water filter ([ADR-0012](docs/adrs/0012-swim-type-derived-from-venue.md)), English UI over German data ([ADR-0010](docs/adrs/0010-english-ui-german-data.md)).
+- **Shareable links**: view, year, filters and an open race are kept in the URL, e.g. `?view=map&dist=short&swim=open-water&travel=90&fee=60&q=see&new=1&race=bonn-triathlon` (also `year`); only non-default values appear.
 - **Scope**: which events are listed at all — [ADR-0011](docs/adrs/0011-scope-what-counts-as-a-triathlon.md). Repo name and base path — [ADR-0013](docs/adrs/0013-github-repo-name-triathlonium.md).
 - Everything is open source (MIT). All decisions are written down in [`docs/adrs/`](docs/adrs/README.md).
 

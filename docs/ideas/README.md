@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0016](0016-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | kein localStorage |
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0016](0016-filter-im-link.md) | Ansicht und Filter im Link | 6 | 2026-12-01 · Query-Parameter inkl. `race`, `replaceState` |
 | [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | 6 | 2026-12-01 · „Filters (n)“-Knopf, 364 → 118 px |
 | [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | 7 | 2026-12-01 · dunklere Distanztöne (≥ 5:1), Wochenende 5 % |
 | [0006](0006-countdown-ohne-abgesagte.md) | „Next up“ ohne abgesagte Rennen | 2 | 2026-12-01 · Countdown überspringt `cancelled` |

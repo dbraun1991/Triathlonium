@@ -1,6 +1,6 @@
 # 0016: Ansicht und Filter im Link (teilbare URL)
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-01
 Quelle: User, 2026-12-01
 Berührt: src/main.js, agents.md, README.md
 Konflikte: – (kein neuer `localStorage`-Zugriff; der vorhandene für Ansicht und Theme bleibt)
@@ -36,4 +36,29 @@ Ansicht oder ein einzelnes Rennen als Link teilen oder als Lesezeichen speichern
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01.
+
+- `src/main.js`:
+  - `writeUrl()` schreibt nur abweichende Werte (`view`, `year` ≠ Standardjahr, `dist`/`swim` in fester
+    Reihenfolge mit lesbaren Kommas, `travel`, `fee`, `q`, `new=1`, `race`) per `history.replaceState`;
+    aufgerufen aus `render()` und beim Öffnen/Schließen des Dialogs.
+  - `readUrl()` liest beim Laden, prüft jeden Wert (bekannte Ansicht/Jahr/Klasse/Schwimmart; Schieber
+    nur im Bereich und auf dem Raster; `new=1` nur, wenn es neue Editionen gibt) und setzt Chips,
+    Schieber + Anzeige, Suchfeld. URL-`view` schlägt den gespeicherten Wert.
+  - `open(id)` öffnet ein Rennen des gewählten Jahres oder — bei „Date TBA“ — das Vorjahresdetail
+    (Idee 0005), setzt `race`; das `close`-Ereignis des Dialogs entfernt es; Tagesdialog setzt keins.
+  - Anzeige-Texte der Schieber in `travelLabel` / `feeLabel` zusammengefasst.
+- Kein neuer `localStorage`-Zugriff, Theme nicht in der URL.
+- `agents.md` (Module Layout) und `README.md` („How it works“) nennen die Parameter.
+
+Prüfung (Headless Chrome per DevTools-Protokoll, gebauter Stand):
+- Ohne Parameter: URL bleibt `/Triathlonium/`.
+- `?view=map&year=2026&dist=short,middle&swim=open-water&travel=90&fee=60&q=see&new=1` → Map, 2026,
+  Chips Short/Middle/Open water/New only gedrückt, „≤ 1:30 h“, „≤ 60 €“, Suchfeld „see“.
+- Ungültig (`view=globe&year=1999&dist=ultra,sprint&swim=lake&travel=999&fee=55&race=nope`) → nur
+  `sprint` bleibt, alles andere Standard, kein Dialog; URL danach `?dist=sprint`.
+- `?race=bonn-triathlon` öffnet Bonn 2027; `?race=dalkeman` öffnet das TBA-Vorjahresdetail.
+- `?q=<img src=x onerror=…>` → nur als `value` im Suchfeld, kein `img` im DOM.
+- Bedienen (Chip, Ansicht, Jahr, Schieber, Dialog auf/zu, zurück auf Standard): URL folgt jeweils,
+  am Ende wieder sauber; `history.length` wächst dabei nicht; `localStorage` nur `view`.
+- `npm run build` grün.

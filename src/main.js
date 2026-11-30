@@ -5,8 +5,50 @@ import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false };
-let rows = [], events = [];
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false, race: null };
+let rows = [], events = [], defaultYear = null;
+
+// Idea 0016: view, year, filters and the open race live in the query string (shareable link).
+// Only values that differ from the default are written; replaceState adds no history entries.
+const CLASSES = ['sprint', 'short', 'middle'], SWIMS = ['pool', 'open-water'], VIEWS = ['list', 'calendar', 'map'];
+const travelLabel = (v) => (v >= 240 ? 'any' : `≤ ${v / 60 | 0}:${String(v % 60).padStart(2, '0')} h`);
+const feeLabel = (v) => (v >= 150 ? 'any' : `≤ ${v} €`);
+
+function writeUrl() {
+  const p = [];
+  if (state.view !== 'list') p.push(['view', state.view]);
+  if (state.year !== defaultYear) p.push(['year', state.year]);
+  if (state.classes.size) p.push(['dist', CLASSES.filter((k) => state.classes.has(k)).join(',')]);
+  if (state.swims.size) p.push(['swim', SWIMS.filter((k) => state.swims.has(k)).join(',')]);
+  if (state.maxTravel < 240) p.push(['travel', state.maxTravel]);
+  if (state.maxFee < 150) p.push(['fee', state.maxFee]);
+  if (state.q) p.push(['q', state.q]);
+  if (state.newOnly) p.push(['new', 1]);
+  if (state.race) p.push(['race', state.race]);
+  const qs = p.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
+  history.replaceState(history.state, '', location.pathname + (qs ? `?${qs}` : ''));
+}
+
+// Reads the query string into state and controls; invalid values are ignored silently.
+function readUrl(years) {
+  const u = new URLSearchParams(location.search);
+  const slider = (v, min, max, step) => (/^\d+$/.test(v ?? '') && +v >= min && +v <= max && (+v - min) % step === 0 ? +v : null);
+  if (VIEWS.includes(u.get('view'))) state.view = u.get('view');
+  if (years.includes(+u.get('year'))) state.year = +u.get('year');
+  for (const k of (u.get('dist') ?? '').split(',')) if (CLASSES.includes(k)) state.classes.add(k);
+  for (const k of (u.get('swim') ?? '').split(',')) if (SWIMS.includes(k)) state.swims.add(k);
+  const tr = slider(u.get('travel'), 30, 240, 15); if (tr != null) state.maxTravel = tr;
+  const fe = slider(u.get('fee'), 20, 150, 10); if (fe != null) state.maxFee = fe;
+  state.q = u.get('q') ?? '';
+  state.newOnly = u.get('new') === '1' && !$('#new-only').hidden;
+  document.querySelectorAll('[data-class]').forEach((b) => b.setAttribute('aria-pressed', state.classes.has(b.dataset.class)));
+  document.querySelectorAll('[data-swim]').forEach((b) => b.setAttribute('aria-pressed', state.swims.has(b.dataset.swim)));
+  $('#new-only').setAttribute('aria-pressed', state.newOnly);
+  $('#travel').value = state.maxTravel; $('#travel-out').textContent = travelLabel(state.maxTravel);
+  $('#fee').value = state.maxFee; $('#fee-out').textContent = feeLabel(state.maxFee);
+  $('#q').value = state.q;
+  return u.get('race');
+}
 
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
@@ -41,6 +83,7 @@ function render() {
   const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < 240 ? 1 : 0)
     + (state.maxFee < 150 ? 1 : 0) + (state.q.trim() ? 1 : 0);
   $('#filters-toggle').textContent = n ? `Filters (${n})` : 'Filters';
+  writeUrl();
 }
 
 function countdown() {
@@ -52,21 +95,20 @@ function countdown() {
     : 'Season is over — see you next year.';
 }
 
+// Opens a race of the selected year, or last year's details for a "Date TBA" race (idea 0005).
 function open(id) {
   const r = rows.find((x) => x.id === id && x.year === state.year);
-  if (!r) return;
-  dlg.innerHTML = renderDetail(r);
-  dlg.showModal();
+  const t = r ? null : tba().find((x) => x.id === id);
+  if (!r && !t) return false;
+  dlg.innerHTML = r ? renderDetail(r) : renderDetail(t, state.year);
+  if (!dlg.open) dlg.showModal();
+  state.race = id; writeUrl();
+  return true;
 }
 
 app.addEventListener('click', (e) => {
   const t = e.target.closest('[data-tba]'); // "Date TBA" card: last year's details (idea 0005)
-  if (t) {
-    const r = tba().find((x) => x.id === t.dataset.tba);
-    if (!r) return;
-    dlg.innerHTML = renderDetail(r, state.year);
-    return dlg.showModal();
-  }
+  if (t) return open(t.dataset.tba);
   const hit = e.target.closest('[data-id]');
   if (hit) return open(hit.dataset.id);
   const day = e.target.closest('[data-day]');
@@ -75,7 +117,9 @@ app.addEventListener('click', (e) => {
   if (list.length === 1) return open(list[0].id);
   dlg.innerHTML = renderDay(day.dataset.day, list);
   dlg.showModal();
+  state.race = null; writeUrl();
 });
+dlg.addEventListener('close', () => { state.race = null; writeUrl(); });
 dlg.addEventListener('click', (e) => {
   if (e.target === dlg) return dlg.close();
   const hit = e.target.closest('[data-id]');
@@ -95,7 +139,7 @@ document.querySelectorAll('[data-class]').forEach((b) => b.addEventListener('cli
 }));
 $('#travel').addEventListener('input', (e) => {
   state.maxTravel = +e.target.value;
-  $('#travel-out').textContent = state.maxTravel >= 240 ? 'any' : `≤ ${state.maxTravel / 60 | 0}:${String(state.maxTravel % 60).padStart(2, '0')} h`;
+  $('#travel-out').textContent = travelLabel(state.maxTravel);
   render();
 });
 $('#new-only').addEventListener('click', (e) => {
@@ -103,7 +147,7 @@ $('#new-only').addEventListener('click', (e) => {
 });
 $('#fee').addEventListener('input', (e) => {
   state.maxFee = +e.target.value;
-  $('#fee-out').textContent = state.maxFee >= 150 ? 'any' : `≤ ${state.maxFee} €`;
+  $('#fee-out').textContent = feeLabel(state.maxFee);
   render();
 });
 // Idea 0014: on narrow screens the filter row folds away; the state is not stored.
@@ -143,12 +187,14 @@ try {
   }
   const years = [...new Set(rows.map((r) => r.year))].sort();
   const upcoming = rows.filter((r) => r.edition.date >= todayIso()).map((r) => r.year).sort()[0];
-  state.year = upcoming ?? years.at(-1);
+  state.year = defaultYear = upcoming ?? years.at(-1);
+  const race = readUrl(years); // URL view wins over the stored one
   $('#years').innerHTML = years.map((y) => `<button role="tab" data-year="${y}">${y}</button>`).join('');
   document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
     state.year = +b.dataset.year; render();
   }));
   countdown(); render();
+  if (race) open(race); // unknown ids are ignored
 } catch (err) {
   console.error(err);
   app.innerHTML = '<p class="empty">Could not load race data. Try reloading.</p>';

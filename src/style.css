@@ -47,6 +47,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-text { position: absolute; left: clamp(16px, 6vw, 80px); top: 16%; max-width: 640px; color: #fff; text-shadow: 0 2px 14px rgb(0 0 0 / .35); }
 .eyebrow { text-transform: uppercase; letter-spacing: .25em; font-weight: 700; font-size: .8rem; margin: 0; }
 h1 { margin: .1em 0; font-size: clamp(2.6rem, 9vw, 6rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; }
+h1 i { font-style: normal; }
+/* ADR-0020: the German title is longer; keep it on two lines like the English one */
+html[lang='de'] h1 { font-size: clamp(2rem, 7.4vw, 4.6rem); }
 h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .3)); }
 .lede { font-size: 1.15rem; margin: .4em 0 0; }
 @keyframes dash { from { left: -70px; } to { left: calc(100% + 70px); } }

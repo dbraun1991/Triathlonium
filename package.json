@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run data:build && vite",
-    "build": "npm run data:build && vite build",
+    "build": "npm run data:build && node scripts/check-i18n.mjs && vite build",
     "preview": "vite preview",
     "data:build": "node scripts/build-data.mjs",
     "db:migrate": "wrangler d1 migrations apply triathlon --remote",

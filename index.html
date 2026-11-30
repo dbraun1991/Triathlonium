@@ -10,8 +10,8 @@
 <body>
   <header class="hero" id="hero">
     <div class="hero-sky"></div>
-    <label class="speed">Animation
-      <input type="range" id="speed" min="0" max="3" step="0.25" value="1" aria-label="Animation speed" />
+    <label class="speed"><span data-i18n="hero.animation">Animation</span>
+      <input type="range" id="speed" min="0" max="3" step="0.25" value="1" aria-label="Animation speed" data-i18n-aria="hero.speedAria" />
       <output id="speed-out">1×</output>
     </label>
     <div class="hero-sun"></div>
@@ -28,50 +28,55 @@
       <span class="athlete">🏊</span>
     </div>
     <div class="hero-text">
-      <p class="eyebrow">North Rhine-Westphalia</p>
-      <h1>Swim. Bike. <span>Run.</span></h1>
-      <p class="lede" id="countdown">Loading races…</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">North Rhine-Westphalia</p>
+      <h1><i data-i18n="hero.title">Swim. Bike.</i> <span data-i18n="hero.run">Run.</span></h1>
+      <p class="lede" id="countdown" data-i18n="hero.loading">Loading races…</p>
     </div>
   </header>
 
-  <nav class="toolbar" aria-label="Filters">
+  <nav class="toolbar" aria-label="Filters" data-i18n-aria="nav.aria">
     <div class="row row-main">
-      <div class="seg" role="tablist" aria-label="View">
-        <button role="tab" data-view="list" aria-selected="true">List</button>
-        <button role="tab" data-view="calendar" aria-selected="false">Calendar</button>
-        <button role="tab" data-view="map" aria-selected="false">Map</button>
+      <div class="seg" role="tablist" aria-label="View" data-i18n-aria="view.aria">
+        <button role="tab" data-view="list" aria-selected="true" data-i18n="view.list">List</button>
+        <button role="tab" data-view="calendar" aria-selected="false" data-i18n="view.calendar">Calendar</button>
+        <button role="tab" data-view="map" aria-selected="false" data-i18n="view.map">Map</button>
       </div>
-      <div class="seg" id="years" role="tablist" aria-label="Year"></div>
+      <div class="seg" id="years" role="tablist" aria-label="Year" data-i18n-aria="year.aria"></div>
       <button class="chip filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
-      <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme" data-i18n-aria="theme.toggle" data-i18n-title="theme.toggle">◐</button>
     </div>
     <div class="row row-filters" id="filters">
-      <div class="chips" id="classes" aria-label="Distance">
-        <button class="chip" data-class="sprint" aria-pressed="false">Sprint</button>
-        <button class="chip" data-class="short" aria-pressed="false">Short</button>
-        <button class="chip" data-class="middle" aria-pressed="false">Middle</button>
+      <div class="chips" id="classes" aria-label="Distance" data-i18n-aria="filter.distance">
+        <button class="chip" data-class="sprint" aria-pressed="false" data-i18n="class.sprint">Sprint</button>
+        <button class="chip" data-class="short" aria-pressed="false" data-i18n="class.short">Short</button>
+        <button class="chip" data-class="middle" aria-pressed="false" data-i18n="class.middle">Middle</button>
       </div>
-      <div class="chips" id="swims" aria-label="Swim venue">
-        <button class="chip" data-swim="pool" aria-pressed="false">🏊 Pool</button>
-        <button class="chip" data-swim="open-water" aria-pressed="false">🌊 Open water</button>
+      <div class="chips" id="swims" aria-label="Swim venue" data-i18n-aria="filter.swim">
+        <button class="chip" data-swim="pool" aria-pressed="false" data-i18n="filter.pool">🏊 Pool</button>
+        <button class="chip" data-swim="open-water" aria-pressed="false" data-i18n="filter.openWater">🌊 Open water</button>
       </div>
-      <button class="chip" id="new-only" aria-pressed="false" hidden>✨ New only</button>
-      <label class="field">Max travel
+      <button class="chip" id="new-only" aria-pressed="false" hidden data-i18n="filter.newOnly">✨ New only</button>
+      <label class="field"><span data-i18n="filter.maxTravel">Max travel</span>
         <input type="range" id="travel" min="30" max="240" step="15" value="240" />
         <output id="travel-out">any</output>
       </label>
-      <label class="field">Max fee
+      <label class="field"><span data-i18n="filter.maxFee">Max fee</span>
         <input type="range" id="fee" min="20" max="150" step="10" value="150" />
         <output id="fee-out">any</output>
       </label>
-      <input class="search" id="q" type="search" placeholder="Search name or town…" aria-label="Search" />
-      <label class="field" id="sort-field">Sort
+      <input class="search" id="q" type="search" placeholder="Search name or town…" aria-label="Search" data-i18n-placeholder="filter.search" data-i18n-aria="filter.searchAria" />
+      <label class="field" id="sort-field"><span data-i18n="sort.label">Sort</span>
         <select id="sort">
-          <option value="date">Date</option>
-          <option value="fee">Fee</option>
-          <option value="travel">Travel</option>
+          <option value="date" data-i18n="sort.date">Date</option>
+          <option value="fee" data-i18n="sort.fee">Fee</option>
+          <option value="travel" data-i18n="sort.travel">Travel</option>
         </select>
       </label>
+      <!-- ADR-0020: in the filter row so the folded phone toolbar stays compact (idea 0014) -->
+      <div class="seg lang" id="lang" role="tablist" aria-label="Language" data-i18n-aria="lang.aria">
+        <button role="tab" data-lang="en" aria-selected="true" lang="en">EN</button>
+        <button role="tab" data-lang="de" aria-selected="false" lang="de">DE</button>
+      </div>
     </div>
     <p class="checked" id="checked" hidden></p>
   </nav>
@@ -81,10 +86,10 @@
   <dialog id="detail"></dialog>
 
   <footer>
-    <p>Dates marked <span class="badge s-unverified">unverified</span> come from a manual spreadsheet;
-       <span class="badge s-tentative">tentative</span> is a guess from the previous year;
-       <span class="badge s-confirmed">confirmed</span> has a source link. Always check the organiser.</p>
-    <p>Open source · <a href="https://github.com/dbraun1991/Triathlonium">GitHub</a></p>
+    <p><span data-i18n="footer.a">Dates marked</span> <span class="badge s-unverified" data-i18n="status.unverified">unverified</span> <span data-i18n="footer.b">come from a manual spreadsheet;</span>
+       <span class="badge s-tentative" data-i18n="status.tentative">tentative</span> <span data-i18n="footer.c">is a guess from the previous year;</span>
+       <span class="badge s-confirmed" data-i18n="status.confirmed">confirmed</span> <span data-i18n="footer.d">has a source link. Always check the organiser.</span></p>
+    <p><span data-i18n="footer.oss">Open source</span> · <a href="https://github.com/dbraun1991/Triathlonium">GitHub</a></p>
   </footer>
 
   <script type="module" src="/src/main.js"></script>

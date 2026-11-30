@@ -64,6 +64,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `src/views.js` | `renderList`, `renderCalendar`, `renderMap`, `renderDetail` — return HTML strings | 0007, 0018 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
 | `src/util.js` | Date/cost/travel formatting, `esc()` | — |
+| `src/i18n.js` | UI string tables `en` / `de`, `t(key, params)`, active language and locale; `scripts/check-i18n.mjs` checks the keys in `npm run build` | 0020 |
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
@@ -87,7 +88,10 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 - **Don't restructure `data/triathlons-nrw-2026.json`.** It is the reviewed
   export. Add years as overlays; fix mistakes in place with a note in the PR.
 - `localStorage` access is always wrapped in try/catch.
-- UI copy is English; event names and venues stay German (ADR-0010).
+- UI copy is English and German (ADR-0020); event names, venues, courses and notes stay German
+  (ADR-0010). **New UI texts go into both tables** in `src/i18n.js` (`en` and `de`) and are used via
+  `t()`; `npm run build` fails when the key sets differ. The language comes from `?lang=` or the
+  browser and is never stored.
 
 ## Adding or updating dates (research protocol, ADR-0009)
 
@@ -116,7 +120,6 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 - ICS export / "add to calendar" per race; map view (Leaflet + OSM).
 - Upload the swim/bike/run icons as real SVG instead of emoji (ADR-0008).
 - Scheduled re-check of organiser pages (a GitHub Action opening PRs).
-- In-app language switch (ADR-0010).
 
 ## What It Does NOT Do (yet)
 

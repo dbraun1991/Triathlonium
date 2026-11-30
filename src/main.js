@@ -2,17 +2,38 @@ import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
 import { renderList, renderCalendar, renderMap, renderDetail, renderDay } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
+import { t, setLang, getLang, LANGS } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false, race: null, sort: 'date' };
-let rows = [], events = [], defaultYear = null;
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false };
+let rows = [], events = [], defaultYear = null, researched = null;
 
 // Idea 0016: view, year, filters and the open race live in the query string (shareable link).
 // Only values that differ from the default are written; replaceState adds no history entries.
 const CLASSES = ['sprint', 'short', 'middle'], SWIMS = ['pool', 'open-water'], VIEWS = ['list', 'calendar', 'map'], SORTS = ['date', 'fee', 'travel'];
-const travelLabel = (v) => (v >= 240 ? 'any' : `≤ ${v / 60 | 0}:${String(v % 60).padStart(2, '0')} h`);
-const feeLabel = (v) => (v >= 150 ? 'any' : `≤ ${v} €`);
+const travelLabel = (v) => (v >= 240 ? t('filter.any') : t('filter.travelMax', { h: v / 60 | 0, mm: String(v % 60).padStart(2, '0') }));
+const feeLabel = (v) => (v >= 150 ? t('filter.any') : t('filter.feeMax', { n: v }));
+
+// ADR-0020: language from ?lang=, else the browser language; never stored. Static texts in
+// index.html carry data-i18n (text), data-i18n-aria, -title and -placeholder.
+function applyStatic() {
+  document.documentElement.lang = getLang();
+  document.title = t('doc.title');
+  for (const [attr, set] of [['i18n', (e, s) => { e.textContent = s; }], ['i18nAria', (e, s) => e.setAttribute('aria-label', s)],
+    ['i18nTitle', (e, s) => e.setAttribute('title', s)], ['i18nPlaceholder', (e, s) => e.setAttribute('placeholder', s)]])
+    document.querySelectorAll(`[data-${attr.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).forEach((e) => set(e, t(e.dataset[attr])));
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', b.dataset.lang === getLang()));
+  $('#travel-out').textContent = travelLabel(state.maxTravel);
+  $('#fee-out').textContent = feeLabel(state.maxFee);
+  setSpeed(+$('#speed').value);
+  if (researched) $('#checked').textContent = t('checked', { date: fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' }) });
+}
+{
+  const l = new URLSearchParams(location.search).get('lang');
+  state.langInUrl = LANGS.includes(l);
+  setLang(state.langInUrl ? l : /^de/i.test(navigator.language ?? '') ? 'de' : 'en');
+}
 
 function writeUrl() {
   const p = [];
@@ -26,6 +47,7 @@ function writeUrl() {
   if (state.newOnly) p.push(['new', 1]);
   if (state.sort !== 'date') p.push(['sort', state.sort]);
   if (state.race) p.push(['race', state.race]);
+  if (state.langInUrl) p.push(['lang', getLang()]); // set once the visitor switched (ADR-0020)
   const qs = p.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
   history.replaceState(history.state, '', location.pathname + (qs ? `?${qs}` : ''));
 }
@@ -99,33 +121,33 @@ function render() {
   // Idea 0014: the mobile "Filters" button counts every active filter separately.
   const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < 240 ? 1 : 0)
     + (state.maxFee < 150 ? 1 : 0) + (state.q.trim() ? 1 : 0);
-  $('#filters-toggle').textContent = n ? `Filters (${n})` : 'Filters';
+  $('#filters-toggle').textContent = n ? t('filters.toggleN', { n }) : t('filters.toggle');
   writeUrl();
 }
 
 function countdown() {
-  const t = todayIso();
+  const today = todayIso();
   // idea 0006: a cancelled race (ADR-0016) is never "next up"
-  const next = rows.filter((r) => r.edition.date >= t && r.edition.status !== 'cancelled').sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
+  const next = rows.filter((r) => r.edition.date >= today && r.edition.status !== 'cancelled').sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
   $('#countdown').textContent = next
-    ? `Next up: ${next.name}, ${next.location} — ${fmtDate(next.edition.date)} (${Math.round((parseDate(next.edition.date) - parseDate(t)) / 864e5)} days)`
-    : 'Season is over — see you next year.';
+    ? t('countdown.next', { name: next.name, location: next.location, date: fmtDate(next.edition.date), n: Math.round((parseDate(next.edition.date) - parseDate(today)) / 864e5) })
+    : t('countdown.over');
 }
 
 // Opens a race of the selected year, or last year's details for a "Date TBA" race (idea 0005).
 function open(id) {
   const r = rows.find((x) => x.id === id && x.year === state.year);
-  const t = r ? null : tba().find((x) => x.id === id);
-  if (!r && !t) return false;
-  dlg.innerHTML = r ? renderDetail(r) : renderDetail(t, state.year);
+  const prev = r ? null : tba().find((x) => x.id === id);
+  if (!r && !prev) return false;
+  dlg.innerHTML = r ? renderDetail(r) : renderDetail(prev, state.year);
   if (!dlg.open) dlg.showModal();
   state.race = id; writeUrl();
   return true;
 }
 
 app.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-tba]'); // "Date TBA" card: last year's details (idea 0005)
-  if (t) return open(t.dataset.tba);
+  const card = e.target.closest('[data-tba]'); // "Date TBA" card: last year's details (idea 0005)
+  if (card) return open(card.dataset.tba);
   const hit = e.target.closest('[data-id]');
   if (hit) return open(hit.dataset.id);
   const day = e.target.closest('[data-day]');
@@ -174,6 +196,11 @@ $('#filters-toggle').addEventListener('click', (e) => {
 });
 $('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.target.value) ? e.target.value : 'date'; render(); });
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+  setLang(b.dataset.lang); state.langInUrl = true;
+  applyStatic(); if (rows.length) { countdown(); render(); } else writeUrl();
+  if (dlg.open && state.race) open(state.race); // re-render an open race in the new language
+}));
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; stored('theme', next);
@@ -183,30 +210,29 @@ function setSpeed(v) {
   const hero = $('#hero');
   hero.classList.toggle('paused', v === 0);
   hero.style.setProperty('--k', v === 0 ? 1 : 1 / v);
-  $('#speed-out').textContent = v === 0 ? 'off' : `${v}×`;
+  $('#speed-out').textContent = v === 0 ? t('hero.off') : `${v}×`;
 }
 $('#speed').addEventListener('input', (e) => { const v = +e.target.value; setSpeed(v); stored('speed', v); });
 
 try {
   const sp = parseFloat(stored('speed'));
   if (!Number.isNaN(sp)) { $('#speed').value = sp; setSpeed(sp); }
-  const t = stored('theme');
-  if (t) document.documentElement.dataset.theme = t;
+  const theme = stored('theme');
+  if (theme) document.documentElement.dataset.theme = theme;
   state.view = ['calendar', 'map'].includes(stored('view')) ? stored('view') : 'list';
+  applyStatic();
   const loaded = await loadEvents();
-  const { researched } = loaded;
+  researched = loaded.researched;
   events = loaded.events;
   // ADR-0019: "new" = changed in the latest re-check (the "Dates last checked" date).
   rows = flatten(events).map((r) => ({ ...r, isNew: !!researched && r.edition.changed === researched }));
   $('#new-only').hidden = !rows.some((r) => r.isNew);
-  if (researched) {
-    $('#checked').innerHTML = esc(`Dates last checked: ${fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' })}`);
-    $('#checked').hidden = false;
-  }
+  if (researched) $('#checked').hidden = false;
   const years = [...new Set(rows.map((r) => r.year))].sort();
   const upcoming = rows.filter((r) => r.edition.date >= todayIso()).map((r) => r.year).sort()[0];
   state.year = defaultYear = upcoming ?? years.at(-1);
   const race = readUrl(years); // URL view wins over the stored one
+  applyStatic();
   $('#years').innerHTML = years.map((y) => `<button role="tab" data-year="${y}">${y}</button>`).join('');
   document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
     state.year = +b.dataset.year; render();
@@ -215,5 +241,5 @@ try {
   if (race) open(race); // unknown ids are ignored
 } catch (err) {
   console.error(err);
-  app.innerHTML = '<p class="empty">Could not load race data. Try reloading.</p>';
+  app.innerHTML = `<p class="empty">${esc(t('load.error'))}</p>`;
 }

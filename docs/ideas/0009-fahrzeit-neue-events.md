@@ -1,6 +1,6 @@
 # 0009: Fahrzeit ab Duisburg für die Events ohne Angabe
 
-Status: Agent Ready · Value: 3 · Stand: 2026-11-30
+Status: Klärung nötig · Value: 3 · Stand: 2026-12-01
 Quelle: User, 2026-11-30 („Duisburg bleibt der Bezugspunkt“)
 Berührt: data/2026.json, data/2027.json, README.md
 Konflikte: –
@@ -25,7 +25,15 @@ IRONMAN 70.3 Duisburg, Menden Cross-Triathlon, Wuppertaler Sparkassen Crosstriat
 
 ## Offene Fragen
 
-–
+- Runner, 2026-12-01: Nur drei der vier Events sind `new_events` (Enni Moers und Wuppertal in
+  `data/2027.json` bzw. `data/2026.json`, Menden in `data/2026.json`). **IRONMAN 70.3 Duisburg**
+  steht in der Basisdatei `data/triathlons-nrw-2026.json` mit `"0 km / 0:00"` — wird schon
+  geparst (km 0, Minuten 0, nicht `null`) und fällt beim Anreise-Filter nicht heraus. Für einen
+  Wert „passend zur Regattabahn“ gibt es zwei Wege, beide außerhalb der Kriterien:
+  (a) die Basisdatei an dieser Stelle korrigieren (ADR-0006: „fix mistakes in place with a note“),
+  (b) `travel` in Overlay-`updates` neu erlauben (`scripts/build-data.mjs`, nicht in `Berührt`).
+  Oder (c) IRONMAN bei „0 km / 0:00“ lassen und nur die drei `new_events` füllen?
+  Nichts geändert.
 
 ## Umsetzung
 

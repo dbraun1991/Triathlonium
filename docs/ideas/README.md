@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 4 Events | 3 | Duisburg bleibt Bezugspunkt |
 | [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |
 
 ## In Arbeit
@@ -78,6 +77,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für Events ohne Angabe | 3 | IRONMAN Duisburg ist kein `new_event`: Basisdatei korrigieren, `travel` in `updates` erlauben oder lassen? |
 
 ## Rohideen
 

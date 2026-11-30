@@ -81,8 +81,8 @@ championship), Höxter 5 Sep, Vreden 11 Sep (15th), Ratingen 12 Sep (19th).
 - ITH-Hennesee 2026 (17th, 27 Jun) was **cancelled** because of a DWD heat warning
   (ITH news, published 25 Jun 2026:
   https://www.ith.com/en/news/cancellation-of-the-17th-ith-hennesee-triathlon/).
-  Not recorded in the data: there is no `cancelled` status yet (ADR-0009 knows
-  `confirmed`/`tentative`/`unverified`). Adding one needs a new ADR plus a badge style.
+  Recorded as `status: "cancelled"` in `data/2026.json`, see
+  [ADR-0016](adrs/0016-cancelled-status.md).
   Side question: the 2027 race may count as the 17th again, not the 18th.
 
 **Still no 2027 date from the organiser:** Steinfurt, Dalkeman (triathlon-guetersloh.de

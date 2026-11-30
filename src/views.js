@@ -4,7 +4,10 @@ const badges = (r) => Object.keys(r.distances).map((k) => `<span class="dist d-$
 const SWIM = { pool: '🏊 pool', 'open-water': '🌊 open water' };
 const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${SWIM[r.swim_type]}</span>` : '');
 const fmt = (r) => (r.format ? `<span class="badge s-format">${esc(r.format)}</span>` : '');
-const status = (r) => `<span class="badge s-${r.edition.status}">${r.edition.status}</span>`;
+const status = (r) => `<span class="badge s-${esc(r.edition.status)}">${esc(r.edition.status)}</span>`;
+// ADR-0016: a cancelled edition stays visible, its date struck through; the badge above says "cancelled".
+const cancelled = (r) => r.edition.status === 'cancelled';
+const strike = (r, html) => (cancelled(r) ? `<s>${html}</s>` : html);
 
 /** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
 export function renderList(rows, tba = []) {
@@ -14,8 +17,8 @@ export function renderList(rows, tba = []) {
   return [...byMonth].map(([m, list]) => `
     <section class="month"><h2>${MONTHS[m]}</h2>
     <div class="cards">${list.map((r) => `
-      <button class="card ${r.edition.date < today ? 'past' : ''}" data-id="${esc(r.id)}">
-        <time class="date"><b>${parseDate(r.edition.date).getDate()}</b><small>${fmtDate(r.edition.date, { weekday: 'short' })}</small></time>
+      <button class="card ${r.edition.date < today ? 'past' : ''} ${cancelled(r) ? 'cancelled' : ''}" data-id="${esc(r.id)}">
+        <time class="date"><b>${strike(r, parseDate(r.edition.date).getDate())}</b><small>${strike(r, fmtDate(r.edition.date, { weekday: 'short' }))}</small></time>
         <div class="body">
           <h3>${esc(r.name)}</h3>
           <p class="where">${esc(r.location)} · ${fmtTravel(r.travel)} by train</p>
@@ -52,10 +55,11 @@ export function renderCalendar(rows, year) {
       ...Array(lead).fill('<i class="yd blank"></i>'),
       ...Array.from({ length: days }, (_, i) => {
         const d = i + 1, key = `${year}-${pad(m + 1)}-${pad(d)}`, evs = byDay.get(key) ?? [];
+        const off = evs.length > 0 && evs.every(cancelled); // struck through only if every race that day is cancelled
         const cls = ['yd', (lead + i) % 7 > 4 && 'weekend', key === today && 'today',
-          evs.length && `hit d-${Object.keys(evs[0].distances)[0] ?? 'sprint'}`].filter(Boolean).join(' ');
+          evs.length && `hit d-${Object.keys(evs[0].distances)[0] ?? 'sprint'}`, off && 'cancelled'].filter(Boolean).join(' ');
         return evs.length
-          ? `<button class="${cls}" data-day="${key}" title="${esc(evs.map((e) => e.name).join(' · '))}">${d}${evs.length > 1 ? `<sup>${evs.length}</sup>` : ''}</button>`
+          ? `<button class="${cls}" data-day="${key}" title="${esc(evs.map((e) => e.name + (cancelled(e) ? ' (cancelled)' : '')).join(' · '))}">${off ? `<s>${d}</s>` : d}${evs.length > 1 ? `<sup>${evs.length}</sup>` : ''}</button>`
           : `<i class="${cls}">${d}</i>`;
       }),
     ].join('');
@@ -84,7 +88,7 @@ export function renderDetail(r) {
   return `
     <form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>
     <h2>${esc(r.name)}</h2>
-    <p class="where">${esc(r.location)} · ${fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} ${fmt(r)}${status(r)} · ${src}</p>
+    <p class="where">${esc(r.location)} · ${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)} · ${src}</p>
     <table class="dist-table">${rows || '<tr><td>Distances not listed yet.</td></tr>'}</table>
     <dl>
       <dt>From Duisburg</dt><dd>${esc(r.travel?.text ?? '—')}</dd>

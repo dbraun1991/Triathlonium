@@ -39,12 +39,15 @@ for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort(
   for (const [name, u] of Object.entries(o.updates ?? {})) {
     const ev = events.get(name);
     if (!ev) throw new Error(`${f}: unknown event "${name}" in updates`);
+    // ADR-0016: a cancellation needs a source that announces it.
+    if (u.status === 'cancelled' && !u.source_url) throw new Error(`${f}: "${name}" is cancelled without source_url`);
     ev.editions[y] = { date: u.date ?? null, status: u.status, edition: u.edition ?? null, source_url: u.source_url ?? null, note: u.note ?? null };
     if (u.url) ev.url = u.url;
   }
   for (const [name, n] of Object.entries(o.new_events ?? {})) {
     if (events.has(name)) throw new Error(`${f}: "${name}" already exists`);
     const { date, status, source_url, note, url, edition, travel: t, ...rest } = n;
+    if (status === 'cancelled' && !source_url) throw new Error(`${f}: "${name}" is cancelled without source_url`);
     events.set(name, {
       id: slug(name), name, ...rest, url: url ?? null, fallbackUrl: source_url ?? null,
       travel: t ? travel(t) : { text: null, km: null, minutes: null },

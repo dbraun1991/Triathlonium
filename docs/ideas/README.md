@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0002](0002-status-cancelled.md) | Status „cancelled“ | 4 | ADR-0016 |
 
 ## In Arbeit
 
@@ -82,12 +81,14 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0006](0006-countdown-ohne-abgesagte.md) | „Next up“-Countdown ohne abgesagte Rennen | – | Runner bei 0002 |
 | [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar machen | – | Runner bei 0003; Verhalten beim Klick offen |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0002](0002-status-cancelled.md) | Status „cancelled“ | 4 | 2026-11-30 · ITH-Hennesee 2026 abgesagt, durchgestrichen in Liste/Kalender/Detail |
 | [0003](0003-date-tba.md) | Undatierte Jahre als „Date TBA“ | 5 | 2026-11-30 · Gruppe am Listenende, 13 Events für 2027, Karten nicht anklickbar |
 | [0004](0004-dates-last-checked.md) | „Dates last checked“ über der Liste | 6 | 2026-11-30 · Zeile im Toolbar, `researched` über JSON und Worker/D1 |
 | [0001](0001-organiser-website-fuer-alle-events.md) | Organiser-Website für alle Events | 6 | 2026-11-30 · `data/organisers.json`, 38/46 Events mit URL |

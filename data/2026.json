@@ -2,6 +2,13 @@
   "year": 2026,
   "researched": "2026-10-17",
   "updates": {
+    "ITH-Hennesee-Triathlon": {
+      "date": "2026-06-27",
+      "status": "cancelled",
+      "source_url": "https://www.ith.com/en/news/cancellation-of-the-17th-ith-hennesee-triathlon/",
+      "edition": 17,
+      "note": "Cancelled by the organiser because of a DWD heat warning."
+    },
     "Sparkassen-Triathlon Dortmund": {
       "date": "2026-07-19",
       "status": "confirmed",

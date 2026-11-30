@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet, Zoom/Pan) | 7 | ADR-0021; nach 0015 und 0020 |
 | [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | feste Breite + playbackRate |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |

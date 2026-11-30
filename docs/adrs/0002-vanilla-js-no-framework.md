@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-09-18
+- Amended by: [ADR-0021](0021-interactive-map-leaflet-osm-tiles.md) (Leaflet for the map)
 
 ## Context
 

@@ -1,6 +1,6 @@
 # 0023: Fahrzeit mit dem Auto statt Zug (alle Events, per Skript)
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („please always travel times by car“; Startpunkt Duisburg-Neudorf, User 2026-12-01)
 Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), data/2026.json, data/2027.json (nur `note`), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [ADR-0022](../adrs/0022-travel-time-by-car.md), Zugwert bleibt in der Basisdatei und wird nur umgehängt · Idee 0009 — gelöst: verworfen, durch diese Idee ersetzt
@@ -65,7 +65,19 @@ Regeln laut ADR-0022.
 
 ## Offene Fragen
 
-–
+- Runner, 2026-12-01: **Plausibilitätskriterium „IRONMAN 70.3 Duisburg unter 20 min“ verfehlt** —
+  zurückgesetzt, Lauf abgebrochen. `scripts/car-times.mjs` lief einmal durch (46 Orte, keine
+  OSRM-Fehler). Alle anderen Werte sind plausibel (max. Höxter 217 km / 158 min; Moers 17 km / 19 min,
+  Aachen 110 km / 77 min, Bielefeld 167 km / 102 min). IRONMAN Duisburg aber: **6 km / 37 min**.
+  - Ursache (OSRM `steps=true`): Das Ziel 51.4043 / 6.7914 (`data/locations.json`, Regattabahn)
+    wird auf einen namenlosen Weg im Sportpark Wedau gesetzt; dort rechnet OSRM mit Schritttempo
+    (1 882 m in 1 355 s ≈ 5 km/h, offenbar zugangsbeschränkter Weg).
+  - Möglichkeiten: (a) für die Fahrzeit einen eigenen Zielpunkt an der Zufahrt/am Parkplatz der
+    Regattabahn verwenden (welcher? z. B. ein optionales `drive_to` in `locations.json` oder ein
+    eigener Eintrag) — der Kartenpin bliebe am Wasser; (b) die Koordinate in `locations.json` selbst
+    verschieben; (c) den Wert so übernehmen und das Kriterium streichen.
+  - Entwurf gitignoriert: `.runner/0023-entwurf-car-times.mjs` und `.runner/0023-entwurf-travel-car.json`
+    (alle 46 Werte). Sonst nichts geändert.
 
 ## Umsetzung
 

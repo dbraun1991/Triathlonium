@@ -1,6 +1,6 @@
 # 0005: „Date TBA“-Karten anklickbar machen
 
-Status: Rohidee · Value: – · Stand: 2026-11-30
+Status: Agent Ready · Value: 4 · Stand: 2026-11-30
 Quelle: Runner, 2026-11-30, bei Idee 0003
 Berührt: src/main.js, src/views.js, src/style.css
 Konflikte: –
@@ -17,11 +17,15 @@ Status des Vorjahres) oder einen eigenen Dialog ohne Datum.
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- Karten der Gruppe „Date TBA“ sind Buttons wie die übrigen Karten (Tastatur, Fokus-Stil).
+- Klick öffnet den bestehenden Detaildialog mit den Daten der Vorjahres-Edition (Distanzen,
+  Kosten, Organiser-Button), aber mit dem Hinweis „<Jahr> date not announced yet — last year:
+  <Datum Vorjahr>“ an Stelle von Datum und Status-Badge.
+- Keine Änderung an `data/`. Strings über `esc()`. `npm run build` grün.
 
 ## Offene Fragen
 
-- Detaildialog des Vorjahres oder Dialog ohne Datum/Status?
+– (Hauptsitzung 2026-11-30: Detaildialog mit Vorjahresdaten und Hinweis)
 
 ## Umsetzung
 

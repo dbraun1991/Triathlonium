@@ -1,6 +1,6 @@
 # 0006: „Next up“-Countdown überspringt abgesagte Rennen
 
-Status: Rohidee · Value: – · Stand: 2026-11-30
+Status: Agent Ready · Value: 2 · Stand: 2026-11-30
 Quelle: Runner, 2026-11-30, bei Idee 0002
 Berührt: src/main.js
 Konflikte: –
@@ -14,11 +14,13 @@ im Hero als „Next up“. Heute betrifft es keine Daten (einzige Absage: 27 Jun
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- `countdown()` überspringt Editionen mit `status: "cancelled"` und zeigt das nächste nicht
+  abgesagte Rennen.
+- Gibt es keins, verhält er sich wie heute ohne künftige Rennen. `npm run build` grün.
 
 ## Offene Fragen
 
-- Abgesagte Rennen beim Countdown einfach überspringen?
+– (Hauptsitzung 2026-11-30: ja, überspringen)
 
 ## Umsetzung
 

@@ -23,3 +23,5 @@ in its metadata header only.
 | [0014](0014-idea-backlog-with-runner-agent.md) | Idea backlog with a runner agent (`/runner`) |
 | [0015](0015-main-session-directs-the-backlog.md) | Main session directs the backlog (Value, criteria), never writes code |
 | [0016](0016-cancelled-status.md) | Fourth date status `cancelled`, shown struck through (extends 0009) |
+| [0017](0017-registration-opens-and-sold-out.md) | Editions carry `registration_opens` and `sold_out` |
+| [0018](0018-map-view-static-osm-image.md) | Map tab from a pre-rendered OpenStreetMap image, no map library |

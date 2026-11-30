@@ -66,6 +66,12 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0007](0007-anmeldestart-und-ausgebucht.md) | Anmeldestart und „Sold out“ | 8 | ADR-0017 |
+| [0008](0008-kartenansicht-osm.md) | Kartenansicht (OSM) als dritter Reiter | 7 | ADR-0018, Vorbild ChristmasMarket |
+| [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | wartet auf 0005, 0007, 0008; ändert keinen Code |
+| [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar | 4 | Detaildialog mit Vorjahresdaten |
+| [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 4 Events | 3 | Duisburg bleibt Bezugspunkt |
+| [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |
 
 ## In Arbeit
 
@@ -81,8 +87,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0006](0006-countdown-ohne-abgesagte.md) | „Next up“-Countdown ohne abgesagte Rennen | – | Runner bei 0002 |
-| [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar machen | – | Runner bei 0003; Verhalten beim Klick offen |
 
 ## Umgesetzt
 

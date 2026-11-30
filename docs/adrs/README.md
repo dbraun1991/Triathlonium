@@ -26,3 +26,4 @@ in its metadata header only.
 | [0017](0017-registration-opens-and-sold-out.md) | Editions carry `registration_opens` and `sold_out` |
 | [0018](0018-map-view-static-osm-image.md) | Map tab from a pre-rendered OpenStreetMap image, no map library |
 | [0019](0019-changed-date-and-new-badge.md) | Editions carry `changed`; "New" = changed in the latest re-check |
+| [0020](0020-ui-language-switch-en-de.md) | UI in English and German, language in the URL, no library (extends 0010) |

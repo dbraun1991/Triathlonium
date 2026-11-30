@@ -61,15 +61,16 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 |------|------|-----|
 | `index.html` | Hero markup, toolbar, `#app`, detail `<dialog>` | 0002, 0008 |
 | `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), URL query state (`view year dist swim travel fee q new sort race`, `replaceState`), event wiring, initial data load | 0002, 0007, 0012 |
-| `src/views.js` | `renderList`, `renderCalendar`, `renderMap`, `renderDetail` — return HTML strings | 0007, 0018 |
+| `src/views.js` | `renderList`, `renderCalendar`, `renderMapShell` (+ legend), `renderDetail` — return HTML strings; `renderMap` = static map, only the fallback when Leaflet fails to load | 0007, 0018, 0021 |
+| `src/map.js` | Interactive Map tab: Leaflet + live OSM tiles, pins as `divIcon`, tooltips; loaded with `import()` only when the tab opens (own chunk) | 0021 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
 | `src/util.js` | Date/cost/travel formatting, `esc()` | — |
 | `src/i18n.js` | UI string tables `en` / `de`, `t(key, params)`, active language and locale; `scripts/check-i18n.mjs` checks the keys in `npm run build` | 0020 |
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
-| `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the Duisburg pin position; bounds = `MAP_BOUNDS` in build-data | 0018 |
-| `public/map-nrw.jpg` | Committed NRW map image for the Map tab (never fetched at build time) | 0018 |
+| `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the Duisburg pin position; bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
+| `public/map-nrw.jpg` | Committed NRW image: offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
 | `migrations/0001_init.sql` | D1 schema (`events`, `editions`, `distances`) | 0003 |
 | `.github/workflows/deploy-pages.yml` | Build + deploy to Pages | 0004 |
 | `vite.config.js` | `base: '/Triathlonium/'`, must match the repo name | 0004, 0013 |
@@ -81,8 +82,8 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
   new ADR; do not edit an old one's Decision section.
 - **Escape everything.** All strings interpolated into HTML templates go
   through `esc()` — data comes from third-party websites.
-- **No framework, no runtime dependencies** (ADR-0002). Vite and wrangler
-  are devDependencies only.
+- **No framework; Leaflet is the only runtime dependency** (ADR-0002, exception ADR-0021: exact
+  version, map tab only, loaded on demand). Vite and wrangler are devDependencies only.
 - **`data/` is the source of truth.** Never hand-edit `public/data/events.json`
   or `worker/seed.sql`; they are regenerated and gitignored.
 - **Don't restructure `data/triathlons-nrw-2026.json`.** It is the reviewed
@@ -117,7 +118,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 
 - Fill missing 2027 dates (see `docs/data-review.md` for the open list).
 - Distances/fees/travel time for new events (Enni-Triathlon Moers has none yet).
-- ICS export / "add to calendar" per race; map view (Leaflet + OSM).
+- ICS export / "add to calendar" per race.
 - Upload the swim/bike/run icons as real SVG instead of emoji (ADR-0008).
 - Scheduled re-check of organiser pages (a GitHub Action opening PRs).
 

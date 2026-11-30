@@ -85,8 +85,9 @@ export function renderCalendar(rows, year) {
   return `<div class="cal-head"><h2>${year}</h2><p>${esc(t('cal.head', { n: rows.length }))}</p></div><div class="year">${months}</div>`;
 }
 
-// Map tab (ADR-0018): pre-rendered OSM image, one pin per filtered race at the percent position
-// from build-data; pin colour = date status. HOME_PIN is printed by scripts/mkmap.py.
+// Static map (ADR-0018): pre-rendered OSM image, one pin per filtered race at the percent position
+// from build-data. Since ADR-0021 only the fallback when Leaflet cannot be loaded. HOME_PIN is
+// printed by scripts/mkmap.py.
 const HOME_PIN = { left: 25.59, top: 50.4 };
 const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
 export function renderMap(rows, img) {
@@ -105,8 +106,16 @@ export function renderMap(rows, img) {
       ${pins}
       <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(t('map.contributors'))}</a></figcaption>
     </figure>
-    <p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${rows.length ? '' : esc(t('map.none'))}</p>`;
+    ${renderMapLegend(rows.length)}`;
 }
+
+/** Legend under both map variants: pin shapes of idea 0020, home pin, "no races" hint. */
+export const renderMapLegend = (n) =>
+  `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`;
+
+/** Interactive map (ADR-0021): only the container and legend; src/map.js fills the container. */
+export const renderMapShell = (n) =>
+  `<div class="map lmap" id="lmap" role="region" aria-label="${esc(t('map.alt'))}"></div>${renderMapLegend(n)}`;
 
 /** Shown when a day has more than one race. */
 export function renderDay(iso, list) {

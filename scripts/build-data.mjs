@@ -89,7 +89,8 @@ for (const e of events.values()) {
 
 // Venue coordinates (ADR-0018, idea 0008): data/locations.json = { <event name>: { lat, lon } },
 // turned into percent positions on public/map-nrw.jpg. MAP_BOUNDS must match scripts/mkmap.py,
-// which crops the Web-Mercator image exactly to these edges.
+// which crops the Web-Mercator image exactly to these edges. ADR-0021: the same edges are the start
+// view and the offline image overlay of the Leaflet map (src/map.js); x/y serve the static fallback.
 const MAP_BOUNDS = { west: 5.85, east: 9.47, north: 52.54, south: 50.31 };
 const mercY = (lat) => Math.asinh(Math.tan((lat * Math.PI) / 180));
 const pct = (v) => Math.round(v * 10000) / 100;

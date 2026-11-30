@@ -1,6 +1,6 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
-import { renderList, renderCalendar, renderMap, renderDetail, renderDay } from './views.js';
+import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 import { t, setLang, getLang, LANGS } from './i18n.js';
 
@@ -110,10 +110,28 @@ function ordered(list) {
 
 const tba = () => (state.year == null ? [] : ordered(tbaRows(events, state.year).filter(matches)));
 
+// Map tab (ADR-0021): Leaflet in src/map.js, loaded on first use. Filter changes only swap the pins,
+// so zoom and position stay. If the module cannot be loaded, the static view of ADR-0018 is shown.
+const MAP_IMG = `${import.meta.env.BASE_URL}map-nrw.jpg`;
+let mapMod = null, mapLoading = null, mapFailed = false;
+const loadMap = () => (mapLoading ??= import('./map.js')
+  .then((m) => { mapMod = m; })
+  .catch((err) => { console.warn('Map library unavailable, showing the static map', err); mapFailed = true; })
+  .then(() => { if (state.view === 'map') render(); }));
+
+function renderMapView(list) {
+  if (mapFailed) { app.innerHTML = renderMap(list, MAP_IMG); return; }
+  let box = app.querySelector('#lmap');
+  if (!box) { app.innerHTML = renderMapShell(list.length); box = app.querySelector('#lmap'); }
+  else app.querySelector('.map-legend').outerHTML = renderMapLegend(list.length);
+  if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate }); else loadMap();
+}
+
 function render() {
   const list = filtered();
-  app.innerHTML = state.view === 'list' ? renderList(ordered(list), tba(), state.sort !== 'date')
-    : state.view === 'map' ? renderMap(list, `${import.meta.env.BASE_URL}map-nrw.jpg`)
+  if (state.view !== 'map') mapMod?.destroy(); // map.remove() before its container goes away
+  if (state.view === 'map') renderMapView(list);
+  else app.innerHTML = state.view === 'list' ? renderList(ordered(list), tba(), state.sort !== 'date')
     : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
   $('#sort-field').hidden = state.view !== 'list'; // idea 0017: list only
@@ -198,6 +216,7 @@ $('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.tar
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
   setLang(b.dataset.lang); state.langInUrl = true;
+  mapMod?.relabel(); // zoom button titles are set when the map is created; the view is kept
   applyStatic(); if (rows.length) { countdown(); render(); } else writeUrl();
   if (dlg.open && state.race) open(state.race); // re-render an open race in the new language
 }));

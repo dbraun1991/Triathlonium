@@ -124,7 +124,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .card.cancelled .date { opacity: .6; }
 /* ---------- map (ADR-0018) ---------- */
 .map { position: relative; max-width: 760px; margin: 20px auto 0; }
-.map img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.map > img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
 .pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; background: none; cursor: pointer; }
 .pin .dot { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff;
   box-shadow: 0 1px 4px rgb(0 0 0 / .45); transition: transform .12s; } /* shape: .st-<status> below */
@@ -161,7 +161,28 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .map-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
 .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .map-legend .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line); }
-@media (max-width: 520px) { .pin { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; } }
+@media (max-width: 520px) { .map:not(.lmap) .pin { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; } }
+
+/* ---------- interactive map (ADR-0021, idea 0022) ---------- */
+/* position + z-index 0: Leaflet's panes (z-index up to 1000) stay below the sticky toolbar. */
+.lmap { position: relative; z-index: 0; width: 100%; aspect-ratio: 659 / 651; max-height: 70vh;
+  border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: var(--bg); }
+/* Selectors carry .lmap: leaflet.css is loaded later and would win at equal specificity. */
+.lmap .home-marker { display: flex; align-items: center; gap: 2px; pointer-events: none; }
+.lmap .home-marker b { font-size: 1.2rem; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+.lmap .home-marker small { font-weight: 700; font-size: .7rem; color: #14202e; background: #ffffffe0; border-radius: 4px; padding: 0 4px; }
+.lmap .leaflet-tooltip.pin-tip { padding: 4px 8px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgb(0 0 0 / .25); font-family: inherit; font-size: .75rem; line-height: 1.3; white-space: normal; width: max-content; max-width: 200px; }
+.lmap .leaflet-tooltip.pin-tip b { display: block; font-size: .8rem; }
+.lmap .leaflet-tooltip-top.pin-tip::before { border-top-color: var(--surface); }
+.lmap .leaflet-tooltip-bottom.pin-tip::before { border-bottom-color: var(--surface); }
+.lmap .leaflet-tooltip-left.pin-tip::before { border-left-color: var(--surface); }
+.lmap .leaflet-tooltip-right.pin-tip::before { border-right-color: var(--surface); }
+.lmap .leaflet-bar a { background-color: var(--surface); color: var(--text); border-bottom-color: var(--line); }
+.lmap .leaflet-bar a:hover, .lmap .leaflet-bar a:focus { background-color: var(--bg); }
+.lmap .leaflet-bar a.leaflet-disabled { color: var(--muted); background-color: var(--surface); }
+.lmap.leaflet-container .leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); }
+.lmap .leaflet-control-attribution a { color: var(--accent); }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 1.2rem; }
 
 /* ---------- year calendar ---------- */

@@ -1,6 +1,6 @@
 # 0022: Interaktive Karte mit Leaflet (Zoom, Verschieben)
 
-Status: In Arbeit (Runner, 2026-12-01 00:46) · Value: 7 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („make the map interactionable“; Wahl: Leaflet + Live-OSM-Kacheln, kein Clustering)
 Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), agents.md, README.md
 Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 teilweise abgelöst, Bild bleibt Offline-Fallback
@@ -99,4 +99,56 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01 (zweiter Anlauf, Entwurf aus `.runner/` weiterverwendet).
+
+- `package.json` / `package-lock.json`: `"leaflet": "1.9.4"` (exakt, aktuelle 1.9.x) in `dependencies`.
+- `src/map.js` (neu): Leaflet + `leaflet/dist/leaflet.css`; `show()` erzeugt die Karte einmal und
+  tauscht danach nur die Marker; `destroy()` = `map.remove()`; `relabel()` erzeugt sie beim
+  Sprachwechsel mit gleichem Ausschnitt neu. Kacheln `tile.openstreetmap.org`, Zoom 7–16,
+  `zoomSnap: 0.25`, `fitBounds(MAP_BOUNDS)`, `maxBounds` = NRW + 25 %. `MAP_BOUNDS` als Kopie der
+  Werte aus `build-data`/`mkmap.py`. Rückfallbild als `imageOverlay` in eigener Ebene unter den
+  Kacheln. Pins = `divIcon` mit `<span class="dot st-…">` (Formen aus 0020, feste 16 px), Tooltip mit
+  Name/Ort · Datum (oben/unten am Rand umgeklappt), `aria-label` wie bisher; Klick, Enter, Leertaste
+  öffnen den Dialog (Enter selbst behandelt, Leaflets `keypress` war unzuverlässig). Home-Pin
+  Duisburg Hbf nicht interaktiv, nicht im Tab-Fokus. Mausrad erst nach Klick in die Karte, aus beim
+  Verlassen. `t`/`esc`/`fmtDate` werden von `main.js` übergeben, damit kein gemeinsamer Chunk entsteht.
+- `src/views.js`: `renderMapShell` (Container + Legende) und `renderMapLegend`; `renderMap` bleibt
+  als statischer Rückfall.
+- `src/main.js`: `import('./map.js')` beim ersten Öffnen des Reiters; Fehler → statische Ansicht
+  (Warnung in der Konsole, kein Fehler); vor List/Calendar `destroy()`.
+- `src/i18n.js`: `map.zoomIn` / `map.zoomOut` (EN/DE), Check 86 Schlüssel.
+- `src/style.css`: `.lmap` (max. 760 px, Seitenverhältnis des Bildes, max. 70 vh, eigener
+  Stapelkontext unter der sticky Toolbar), `.map > img` statt `.map img` (sonst würden die Kacheln
+  verzerrt), Tooltip/Zoom-Knöpfe/Attribution in Theme-Farben (Selektoren mit `.lmap`, weil
+  `leaflet.css` später lädt).
+- `scripts/build-data.mjs`: Kommentar zu `MAP_BOUNDS` nennt ADR-0021.
+- `agents.md` (Modultabelle, Conventions, Future Work) und `README.md` (Zeile `locations.json`).
+
+**Chunk-Größen:** vorher `index-*.js` 23,25 kB (gzip 8,11). Nachher `index-*.js` 25,33 kB (gzip 9,03)
+= +2,08 kB (gzip +0,92), innerhalb der Grenze +3 kB / +1,5 kB. Leaflet + Kartencode im eigenen Chunk
+`map-*.js` 151,6 kB (gzip 44,6), CSS `map-*.css` 15,1 kB. Startseite lädt nur `index-*.js`.
+`vite.config.js` unverändert.
+
+**Prüfung (Headless Chrome per DevTools-Protokoll, gebauter Stand; für Hover mit Zeigegerät-Flags):**
+- Map 2027: Karte 760 × 630 px, 33 Pins, alle per Tab erreichbar, `aria-label` wie bisher, kein
+  `title`; Attribution „Leaflet | © OpenStreetMap contributors“; Zoom-Knöpfe „Zoom in/out“
+  (DE: „Vergrößern/Verkleinern“); Home-Pin nicht interaktiv; Legende mit den Formen aus 0020.
+- Startansicht: NRW-Fläche 554 × 548 px in 760 × 630 (vorher ohne `zoomSnap` nur ≈ 320 px), auf
+  375 px 330 × 326 in 351 × 347.
+- Mausrad: vor dem Klick scrollt die Seite und die Karte bleibt; nach Klick auf eine leere Stelle zoomt
+  ein Radschritt von 7 auf 9 (Seite scrollt nicht); nach dem Verlassen scrollt wieder die Seite.
+- Zoom ins Ruhrgebiet trennt die Pins (kleinster Abstand 10 → 38 px).
+- Hover Bochum: Tooltip „Stadtwerke-Bochum-Triathlon / Bochum · Sun 11 Jul“ innerhalb der Karte;
+  alle 33 Pins in der Startansicht: Tooltip immer innerhalb. Fokus zeigt den Tooltip.
+- Klick öffnet Bochum, URL `race=stadtwerke-bochum-triathlon`, Schließen entfernt es; Enter und
+  Leertaste öffnen.
+- Filter „Sprint“: 29 Pins, Bochum bleibt auf demselben Pixel, gleiche Leaflet-Instanz.
+- Wechsel List → Map → Calendar → Map: genau eine Leaflet-Instanz, 33 Pins, keine Konsolenfehler.
+- Sprache DE auf der Karte: Ausschnitt bleibt, Zoom-Titel und Attribution deutsch.
+- Dunkles Theme: Zoom-Knöpfe und Attribution in `--surface`/`--text`, Kacheln hell.
+- 375 px: kein horizontales Scrollen, Karte 351 × 347 (≤ 70 vh = 568).
+- **Kacheln blockiert:** 0 Kacheln, Rückfallbild geladen; Home-Pin bei 25,75 / 50,62 % (erwartet
+  25,59 / 50,40), Bonn 34,55 / 81,29 (34,6 / 81,3), Bielefeld 74,24 / 23,93 (74,06 / 23,8).
+- **Leaflet-Chunk blockiert:** statische Ansicht mit Bild und 33 Pins, Hover-Label sichtbar, Klick
+  öffnet den Dialog; nur eine Konsolen-Warnung, kein JS-Fehler.
+- `npm run build` grün. Touch/Pinch nicht geprüft (Leaflet-Standard).

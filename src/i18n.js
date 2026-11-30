@@ -74,6 +74,8 @@ export const en = {
   'map.legendHome': '🏠 Duisburg (travel times)',
   'map.none': ' — no races match these filters',
   'map.pinAria': '{name}, {location} — {date} ({status})',
+  'map.zoomIn': 'Zoom in',
+  'map.zoomOut': 'Zoom out',
 
   'detail.close': 'Close',
   'detail.source': 'source',
@@ -167,6 +169,8 @@ export const de = {
   'map.legendHome': '🏠 Duisburg (Anreise ab hier)',
   'map.none': ' — keine Rennen passen zu diesen Filtern',
   'map.pinAria': '{name}, {location} — {date} ({status})',
+  'map.zoomIn': 'Vergrößern',
+  'map.zoomOut': 'Verkleinern',
 
   'detail.close': 'Schließen',
   'detail.source': 'Quelle',

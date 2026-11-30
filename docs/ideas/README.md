@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet, Zoom/Pan) | 7 | ADR-0021; Haupt-Chunk ≤ +3 kB; Entwurf in `.runner/` |
 | [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (OSRM-Skript, alle Events) | 7 | ADR-0022 |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
@@ -91,6 +90,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet) | 7 | 2026-12-01 · eigener Chunk, Haupt-Chunk +2,08 kB, Offline-Rückfälle geprüft |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status über Form | 5 | 2026-12-01 · Punkt / Ring / grauer Ring / ✕, nur Karte |
 | [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | 2026-12-01 · beide Ursachen bestätigt; feste Breite + `updatePlaybackRate` |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | 2026-12-01 · `src/i18n.js` (84 Schlüssel), `?lang=`, Build prüft Schlüssel |

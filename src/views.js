@@ -33,11 +33,12 @@ export function renderList(rows, tba = []) {
       </button>`).join('')}</div></section>`).join('') + renderTba(tba);
 }
 
-// Undated this year: last year's date as a hint, no status badge, not clickable (idea 0003).
+// Undated this year: last year's date as a hint, no status badge (idea 0003); a click opens
+// last year's details via data-tba (idea 0005).
 const renderTba = (tba) => (!tba.length ? '' : `
     <section class="month tba"><h2>Date TBA</h2>
     <div class="cards">${tba.map((r) => `
-      <div class="card tba">
+      <button class="card tba" data-tba="${esc(r.id)}">
         <small class="last-year">Last year: ${esc(fmtDate(r.edition.date))}</small>
         <div class="body">
           <h3>${esc(r.name)}</h3>
@@ -45,7 +46,7 @@ const renderTba = (tba) => (!tba.length ? '' : `
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
-      </div>`).join('')}</div></section>`);
+      </button>`).join('')}</div></section>`);
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -101,7 +102,8 @@ export function renderDay(iso, list) {
       <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}</p></div></button>`).join('')}</div>`;
 }
 
-export function renderDetail(r) {
+/** `tbaYear`: r is last year's edition of a race with no date in tbaYear yet (idea 0005). */
+export function renderDetail(r, tbaYear = null) {
   const d = r.distances;
   const rows = Object.entries(d).map(([k, v]) => `
     <tr><th><span class="dist d-${k}">${CLASS_LABEL[k]}</span></th>
@@ -111,7 +113,9 @@ export function renderDetail(r) {
   return `
     <form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>
     <h2>${esc(r.name)}</h2>
-    <p class="where">${esc(r.location)} · ${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)} · ${src}</p>
+    <p class="where">${esc(r.location)} · ${tbaYear
+      ? esc(`${tbaYear} date not announced yet — last year: ${fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`) + ` ${fmt(r)}`
+      : `${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)}`} · ${src}</p>
     <table class="dist-table">${rows || '<tr><td>Distances not listed yet.</td></tr>'}</table>
     <dl>
       <dt>From Duisburg</dt><dd>${esc(r.travel?.text ?? '—')}</dd>

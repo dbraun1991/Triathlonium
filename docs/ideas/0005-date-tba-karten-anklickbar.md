@@ -1,6 +1,6 @@
 # 0005: „Date TBA“-Karten anklickbar machen
 
-Status: Agent Ready · Value: 4 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 4 · Stand: 2026-11-30
 Quelle: Runner, 2026-11-30, bei Idee 0003
 Berührt: src/main.js, src/views.js, src/style.css
 Konflikte: –
@@ -29,4 +29,20 @@ Status des Vorjahres) oder einen eigenen Dialog ohne Datum.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-11-30.
+
+- `src/views.js`: TBA-Karten sind `<button class="card tba" data-tba="<id>">`. `renderDetail(r, tbaYear)`
+  zeigt bei gesetztem `tbaYear` statt Datum, Status-Badge und Anmelde-Badges den Hinweis
+  „2027 date not announced yet — last year: Sunday, 31 May 2026“ (Datumsformat des Detaildialogs,
+  über `esc()`); Distanzen, Kosten, Kursangaben, Quelle/Notiz der Vorjahres-Edition und der
+  Organiser-Button bleiben.
+- `src/main.js`: Klick-Handler erkennt `[data-tba]` und öffnet den Detaildialog mit der Vorjahreszeile.
+- `src/style.css`: `cursor: default` und das abgeschaltete Hover der TBA-Karten entfernt (jetzt wie die übrigen).
+
+Prüfung:
+- `npm run build` grün; `data/` unverändert.
+- Node: 13 TBA-Buttons, kein `div`; Detail ohne Status-Badge, mit Distanzen und Organiser-Button.
+- Headless Chrome per DevTools-Protokoll auf dem Build: erste TBA-Karte ist `BUTTON`, fokussierbar,
+  Klick öffnet `#detail` mit „Gütersloh · 2027 date not announced yet — last year: Sunday, 31 May 2026“
+  und Organiser-Button.
+- Fokus-Stil: Karten haben keinen eigenen, also Browser-Standard wie die übrigen.

@@ -52,6 +52,13 @@ function open(id) {
 }
 
 app.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tba]'); // "Date TBA" card: last year's details (idea 0005)
+  if (t) {
+    const r = tba().find((x) => x.id === t.dataset.tba);
+    if (!r) return;
+    dlg.innerHTML = renderDetail(r, state.year);
+    return dlg.showModal();
+  }
   const hit = e.target.closest('[data-id]');
   if (hit) return open(hit.dataset.id);
   const day = e.target.closest('[data-day]');

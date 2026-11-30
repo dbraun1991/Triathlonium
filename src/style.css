@@ -88,8 +88,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
   transition: transform .15s, border-color .15s; }
 .card:hover { transform: translateY(-3px) rotate(-.4deg); border-color: var(--accent); }
 .card.past { opacity: .55; }
-.card.tba { grid-template-columns: 88px 1fr auto; cursor: default; }
-.card.tba:hover { transform: none; border-color: var(--line); }
+.card.tba { grid-template-columns: 88px 1fr auto; }
 .last-year { color: var(--muted); font-size: .78rem; text-align: center; }
 .date { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; color: #fff;
   background: linear-gradient(135deg, var(--swim), var(--run)); line-height: 1; }

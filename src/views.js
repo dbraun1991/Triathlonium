@@ -6,8 +6,9 @@ const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${SWIM[r.swim_typ
 const fmt = (r) => (r.format ? `<span class="badge s-format">${esc(r.format)}</span>` : '');
 const status = (r) => `<span class="badge s-${r.edition.status}">${r.edition.status}</span>`;
 
-export function renderList(rows) {
-  if (!rows.length) return '<p class="empty">No races match these filters. 🏊💨</p>';
+/** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
+export function renderList(rows, tba = []) {
+  if (!rows.length && !tba.length) return '<p class="empty">No races match these filters. 🏊💨</p>';
   const today = todayIso();
   const byMonth = Map.groupBy(rows, (r) => parseDate(r.edition.date).getMonth());
   return [...byMonth].map(([m, list]) => `
@@ -21,8 +22,22 @@ export function renderList(rows) {
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
-      </button>`).join('')}</div></section>`).join('');
+      </button>`).join('')}</div></section>`).join('') + renderTba(tba);
 }
+
+// Undated this year: last year's date as a hint, no status badge, not clickable (idea 0003).
+const renderTba = (tba) => (!tba.length ? '' : `
+    <section class="month tba"><h2>Date TBA</h2>
+    <div class="cards">${tba.map((r) => `
+      <div class="card tba">
+        <small class="last-year">Last year: ${esc(fmtDate(r.edition.date))}</small>
+        <div class="body">
+          <h3>${esc(r.name)}</h3>
+          <p class="where">${esc(r.location)} · ${fmtTravel(r.travel)} by train</p>
+          <p class="tags">${badges(r)}${swim(r)}${fmt(r)}</p>
+        </div>
+        <span class="price">${fmtCost(r.cost)}</span>
+      </div>`).join('')}</div></section>`);
 
 const pad = (n) => String(n).padStart(2, '0');
 

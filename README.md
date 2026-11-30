@@ -53,7 +53,6 @@ forecast) or `unverified` (from the spreadsheet, not checked) — see
 ## Open questions for the maintainer
 
 - Is Duisburg still the reference point for travel times?
-- Should the many still-undated 2027 events be shown as "date TBA" instead of being absent?
 - Keep the emoji athletes or commission proper SVG icons?
 
 ## For AI agents

@@ -1,29 +1,35 @@
 import './style.css';
-import { loadEvents, flatten } from './data.js';
+import { loadEvents, flatten, tbaRows } from './data.js';
 import { renderList, renderCalendar, renderDetail, renderDay } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
 const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, q: '' };
-let rows = [];
+let rows = [], events = [];
 
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
-function filtered() {
+// Every filter except the year; also applied to the "Date TBA" group (idea 0003).
+function matches(r) {
   const q = state.q.trim().toLowerCase();
-  return rows.filter((r) =>
-    r.year === state.year &&
-    (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
+  return (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
     (!state.swims.size || state.swims.has(r.swim_type)) &&
     (state.maxTravel >= 240 || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) &&
-    (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)),
-  ).sort((a, b) => a.edition.date.localeCompare(b.edition.date));
+    (!q || `${r.name} ${r.location}`.toLowerCase().includes(q));
 }
+
+function filtered() {
+  return rows.filter((r) => r.year === state.year && matches(r))
+    .sort((a, b) => a.edition.date.localeCompare(b.edition.date));
+}
+
+const tba = () => (state.year == null ? [] : tbaRows(events, state.year).filter(matches)
+  .sort((a, b) => a.edition.date.localeCompare(b.edition.date)));
 
 function render() {
   const list = filtered();
-  app.innerHTML = state.view === 'list' ? renderList(list) : renderCalendar(list, state.year);
+  app.innerHTML = state.view === 'list' ? renderList(list, tba()) : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
 }
@@ -95,7 +101,9 @@ try {
   const t = stored('theme');
   if (t) document.documentElement.dataset.theme = t;
   state.view = stored('view') === 'calendar' ? 'calendar' : 'list';
-  const { events, researched } = await loadEvents();
+  const loaded = await loadEvents();
+  const { researched } = loaded;
+  events = loaded.events;
   rows = flatten(events);
   if (researched) {
     $('#checked').innerHTML = esc(`Dates last checked: ${fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' })}`);

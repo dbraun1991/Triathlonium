@@ -19,6 +19,13 @@ export async function loadEvents() {
   return pick(await get(STATIC));
 }
 
+/** Events without a dated edition in `year` but with one in `year - 1`, as rows of that
+ *  previous edition — the list's "Date TBA" group (idea 0003). No date is invented (ADR-0009). */
+export function tbaRows(events, year) {
+  return events.filter((e) => !e.editions[year]?.date && e.editions[year - 1]?.date)
+    .map((e) => ({ ...e, year: year - 1, edition: e.editions[year - 1] }));
+}
+
 /** One row per (event, year) with a date — what both views render. */
 export function flatten(events) {
   return events.flatMap((e) =>

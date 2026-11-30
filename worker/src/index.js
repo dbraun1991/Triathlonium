@@ -56,6 +56,7 @@ export default {
         // ADR-0017: only present when set, as in public/data/events.json
         ...(r.registration_opens ? { registration_opens: r.registration_opens } : {}),
         ...(r.sold_out ? { sold_out: true } : {}),
+        ...(r.changed ? { changed: r.changed } : {}), // ADR-0019
       };
     for (const r of di.results) {
       const d = { swim_km: r.swim_km, bike_km: r.bike_km, run_km: r.run_km };

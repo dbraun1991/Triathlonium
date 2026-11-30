@@ -13,6 +13,8 @@ const soldOut = (r) => (r.edition.sold_out ? '<span class="badge s-soldout">Sold
 const regOpens = (r) => (r.edition.registration_opens && r.edition.registration_opens > todayIso()
   ? `<span class="badge s-reg">Registration opens ${esc(fmtDate(r.edition.registration_opens))}</span>` : '');
 const reg = (r) => soldOut(r) + regOpens(r);
+// ADR-0019: isNew is set in main.js (changed === latest researched).
+const fresh = (r) => (r.isNew ? '<span class="badge s-new">New</span>' : '');
 
 /** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
 export function renderList(rows, tba = []) {
@@ -27,7 +29,7 @@ export function renderList(rows, tba = []) {
         <div class="body">
           <h3>${esc(r.name)}</h3>
           <p class="where">${esc(r.location)} · ${fmtTravel(r.travel)} by train</p>
-          <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}</p>
+          <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
       </button>`).join('')}</div></section>`).join('') + renderTba(tba);
@@ -65,7 +67,7 @@ export function renderCalendar(rows, year) {
         const cls = ['yd', (lead + i) % 7 > 4 && 'weekend', key === today && 'today',
           evs.length && `hit d-${Object.keys(evs[0].distances)[0] ?? 'sprint'}`, off && 'cancelled'].filter(Boolean).join(' ');
         return evs.length
-          ? `<button class="${cls}" data-day="${key}" title="${esc(evs.map((e) => e.name + (cancelled(e) ? ' (cancelled)' : '') + (e.edition.sold_out ? ' (sold out)' : '')).join(' · '))}">${off ? `<s>${d}</s>` : d}${evs.length > 1 ? `<sup>${evs.length}</sup>` : ''}</button>`
+          ? `<button class="${cls}" data-day="${key}" title="${esc(evs.map((e) => e.name + (cancelled(e) ? ' (cancelled)' : '') + (e.edition.sold_out ? ' (sold out)' : '') + (e.isNew ? ' (new)' : '')).join(' · '))}">${off ? `<s>${d}</s>` : d}${evs.length > 1 ? `<sup>${evs.length}</sup>` : ''}</button>`
           : `<i class="${cls}">${d}</i>`;
       }),
     ].join('');
@@ -99,7 +101,7 @@ export function renderDay(iso, list) {
   return `<form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>
     <h2>${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
     <div class="day-list">${list.map((r) => `<button class="card" data-id="${esc(r.id)}">
-      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}</p></div></button>`).join('')}</div>`;
+      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p></div></button>`).join('')}</div>`;
 }
 
 /** `tbaYear`: r is last year's edition of a race with no date in tbaYear yet (idea 0005). */
@@ -115,7 +117,7 @@ export function renderDetail(r, tbaYear = null) {
     <h2>${esc(r.name)}</h2>
     <p class="where">${esc(r.location)} · ${tbaYear
       ? esc(`${tbaYear} date not announced yet — last year: ${fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`) + ` ${fmt(r)}`
-      : `${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)}`} · ${src}</p>
+      : `${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)}${fresh(r)}`} · ${src}</p>
     <table class="dist-table">${rows || '<tr><td>Distances not listed yet.</td></tr>'}</table>
     <dl>
       <dt>From Duisburg</dt><dd>${esc(r.travel?.text ?? '—')}</dd>

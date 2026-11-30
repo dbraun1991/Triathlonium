@@ -102,6 +102,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .s-swim { background: var(--swim); }
 .s-format { background: #7a5c3a; text-transform: uppercase; letter-spacing: .04em; }
 .s-confirmed { background: #1a9d5a; } .s-tentative { background: #d98a00; } .s-unverified { background: var(--muted); }
+.s-new { background: #facc15; color: #14202e; } /* ADR-0019; dark text on yellow, both themes */
 .s-soldout { background: #6c3483; } .s-reg { background: #0f766e; } /* ADR-0017; white text, readable in both themes */
 .s-cancelled { background: #c0392b; } /* ADR-0016; white text on it in light and dark theme */
 .card.cancelled .date { opacity: .6; }

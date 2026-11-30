@@ -5,7 +5,7 @@ import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, q: '' };
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, q: '', newOnly: false };
 let rows = [], events = [];
 
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
@@ -16,7 +16,8 @@ function matches(r) {
   return (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
     (!state.swims.size || state.swims.has(r.swim_type)) &&
     (state.maxTravel >= 240 || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) &&
-    (!q || `${r.name} ${r.location}`.toLowerCase().includes(q));
+    (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)) &&
+    (!state.newOnly || r.isNew); // ADR-0019; TBA rows never are, so they drop out
 }
 
 function filtered() {
@@ -90,6 +91,9 @@ $('#travel').addEventListener('input', (e) => {
   $('#travel-out').textContent = state.maxTravel >= 240 ? 'any' : `≤ ${state.maxTravel / 60 | 0}:${String(state.maxTravel % 60).padStart(2, '0')} h`;
   render();
 });
+$('#new-only').addEventListener('click', (e) => {
+  state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); render();
+});
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -113,7 +117,9 @@ try {
   const loaded = await loadEvents();
   const { researched } = loaded;
   events = loaded.events;
-  rows = flatten(events);
+  // ADR-0019: "new" = changed in the latest re-check (the "Dates last checked" date).
+  rows = flatten(events).map((r) => ({ ...r, isNew: !!researched && r.edition.changed === researched }));
+  $('#new-only').hidden = !rows.some((r) => r.isNew);
   if (researched) {
     $('#checked').innerHTML = esc(`Dates last checked: ${fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' })}`);
     $('#checked').hidden = false;

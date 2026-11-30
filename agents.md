@@ -50,7 +50,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | File | Role |
 |------|------|
 | `README.md` | Human overview, live demo, how to run and go live |
-| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0018) |
+| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0019) |
 | `docs/data-review.md` | Open data questions: suspect spreadsheet dates, leads, exclusions |
 | `docs/plan.md` | Roadmap |
 
@@ -101,9 +101,12 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 5. Record `registration_opens` (`YYYY-MM-DD`) only when the source states a fixed day
    ("voraussichtlich" → `note` only), and `sold_out: true` when the organiser or a news
    report says it is fully booked; say in `note` what is sold out (ADR-0017).
-6. Set `researched` in the overlay file to today's date.
-7. Run `npm run data:build` — it fails on unknown names or duplicate ids
-   or a missing/invalid `researched` / `registration_opens`.
+6. Set `changed` to today's date when you record a date for the first time, change its `date`
+   or `status`, or add a new event (ADR-0019). Other edits (note, fees, edition number,
+   registration) leave it alone.
+7. Set `researched` in the overlay file to today's date.
+8. Run `npm run data:build` — it fails on unknown names or duplicate ids
+   or a missing/invalid `researched` / `registration_opens` / `changed`.
 
 ## Features & Future Work
 

@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "researched": "2026-10-17",
+  "researched": "2026-11-30",
   "updates": {
     "ABRAXAS-Triathlon": {
       "date": "2027-05-02",
@@ -25,6 +25,13 @@
       "source_url": "https://www.injoy-triathlon-hagen.de/",
       "edition": 35,
       "note": "The date appears only in the organiser's event logo on the homepage, not in the text. Registration opens 1 Dec 2026."
+    },
+    "Steinfurter Volksbank Triathlon": {
+      "date": "2027-05-23",
+      "status": "confirmed",
+      "source_url": "https://triteam-steinfurt.de/triathlon/",
+      "edition": 16,
+      "note": "From the organiser's 2027 Ausschreibung (NRWTV approval no. 10-27-01-07043). Entries close 30 Apr 2027; early-bird fee until 31 Dec 2026."
     },
     "Oelder Triathlon": {
       "date": "2027-05-29",
@@ -84,6 +91,13 @@
       "source_url": "https://www.niederrhein-triathlon.de/",
       "edition": 9
     },
+    "Bielefelder Triathlon": {
+      "date": "2027-06-27",
+      "status": "confirmed",
+      "source_url": "https://www.triathlon-bielefeld.de/",
+      "edition": 31,
+      "note": "Ausschreibung announced as coming soon; registration not open yet."
+    },
     "Saerbecker Triathlon": {
       "date": "2027-07-04",
       "status": "confirmed",
@@ -94,6 +108,12 @@
       "date": "2027-07-11",
       "status": "confirmed",
       "source_url": "https://www.triathlon-verl.de/"
+    },
+    "Stadtwerke-Bochum-Triathlon": {
+      "date": "2027-07-11",
+      "status": "confirmed",
+      "source_url": "https://bochum-triathlon.de/ausschreibung/",
+      "note": "Homepage states 11.7.2027 without qualifier; the Ausschreibung is marked \"vorläufig\" (as of 2 Oct 2026, changes reserved)."
     },
     "BHTC Moehnesee Triathlon": {
       "date": "2027-07-17",
@@ -113,6 +133,12 @@
       "status": "tentative",
       "source_url": "https://running.life/en/event/stadtwerke-borken-triathlon",
       "note": "Only an aggregator listing; the organiser page shows a \"save the date\" without a year."
+    },
+    "Covestro Triathlon": {
+      "date": "2027-08-22",
+      "status": "confirmed",
+      "source_url": "https://www.krefeld05.de/de/eventlocation/events/covestro-triathlon/",
+      "note": "Registration opens 1 Jan 2027. A week earlier than the aggregator forecast (29 Aug)."
     },
     "Menden Cross-Triathlon": {
       "date": "2027-08-28",
@@ -144,11 +170,25 @@
       "status": "confirmed",
       "source_url": "https://weserberglandtriathlon.de/"
     },
+    "Willicher Triathlon": {
+      "date": "2027-09-05",
+      "status": "confirmed",
+      "source_url": "https://www.willicher-triathlon.de/",
+      "edition": 30,
+      "note": "Registration expected to open 1 Mar 2027."
+    },
     "Vredener Sparkassen Triathlon": {
       "date": "2027-09-11",
       "status": "confirmed",
       "source_url": "https://www.triathlonvreden.de/",
       "edition": 15
+    },
+    "Weseler Sparkassentriathlon": {
+      "date": "2027-09-11",
+      "status": "confirmed",
+      "source_url": "https://www.triathlon-wesel.de/",
+      "edition": 16,
+      "note": "Registration opens 1 Feb 2027, 12:00. Also hosts the NRW sprint championship and a shortened middle distance."
     },
     "Stadtwerke-Ratingen-Triathlon": {
       "date": "2027-09-12",

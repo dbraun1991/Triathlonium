@@ -1,6 +1,6 @@
 # 0014: Toolbar auf dem Handy kompakter
 
-Status: Rohidee · Value: – · Stand: 2026-11-30
+Status: Agent Ready · Value: 6 · Stand: 2026-12-01
 Quelle: Runner, 2026-11-30, bei Idee 0010 (docs/design-review.md, Befund 2, mittel)
 Berührt: index.html, src/main.js, src/style.css
 Konflikte: –
@@ -16,16 +16,18 @@ Nachtrag Runner, 2026-12-01: Seit Idee 0012 (Schieber „Max fee“) ist die Too
 
 ## Akzeptanzkriterien
 
-[Vorschlag]
 - Bei Breite ≤ 520 px belegt die sticky Toolbar beim Scrollen höchstens ~120 px.
-- Alle Filter bleiben erreichbar (z. B. aufklappbar „Filters (n)“ mit Anzahl aktiver Filter, oder
-  nur die Zeile mit Ansicht/Jahr bleibt sticky).
+- Bei ≤ 520 px: sticky bleibt die Zeile mit Ansicht und Jahr plus ein Knopf „Filters“, der die
+  Filterzeile (Distanz, Schwimmart, New only, Max travel, Max fee, Suche) auf- und zuklappt.
+  Standard: zugeklappt. Sind Filter aktiv, zeigt der Knopf die Anzahl, z. B. „Filters (2)“
+  (jeder gedrückte Chip, jeder Schieber ≠ „any“, nicht leere Suche zählt einzeln).
+- Der Klappzustand wird nicht gespeichert (kein `localStorage`).
 - Tastatur und `aria-expanded` bei einem Aufklapp-Button; Desktop unverändert.
 - Kein horizontales Scrollen bei 375 px; `npm run build` grün.
 
 ## Offene Fragen
 
-- Aufklappbare Filter oder nur Ansicht/Jahr sticky?
+- ~~Aufklappbare Filter oder nur Ansicht/Jahr sticky?~~ **User, 2026-12-01: aufklappbare Filter.**
 
 ## Umsetzung
 

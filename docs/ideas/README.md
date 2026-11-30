@@ -66,7 +66,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | 7 | Wochenend-Tönung abschwächen |
 | [0016](0016-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | kein localStorage |
+| [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | 6 | Filter aufklappbar ≤ 520 px |
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
 | [0017](0017-sortierung.md) | Liste sortieren nach Datum/Preis/Fahrzeit | 4 | nach 0016 |
@@ -86,8 +88,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | – | Review-Befund hoch |
-| [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | – | Review-Befund mittel |
 
 ## Umgesetzt
 

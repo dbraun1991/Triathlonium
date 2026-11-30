@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | wie „Max travel“, `cost.min` |
-| [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | wartet auf 0005, 0007, 0008; ändert keinen Code |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 4 Events | 3 | Duisburg bleibt Bezugspunkt |
 | [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |
 
@@ -85,11 +84,14 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | – | Review-Befund hoch |
+| [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | – | Review-Befund mittel |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | 2026-11-30 · `docs/design-review.md`, 9 Befunde, Rohideen 0013/0014 |
 | [0011](0011-neu-seit-letztem-crawl.md) | „New“ seit dem letzten Re-Check | 6 | 2026-11-30 · Badge + Chip „New only“, 6 Editionen; Migration als 0005 |
 | [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar | 4 | 2026-11-30 · Detail des Vorjahres mit Hinweis statt Datum |
 | [0008](0008-kartenansicht-osm.md) | Kartenansicht (OSM) | 7 | 2026-11-30 · Reiter „Map“, statisches Bild 150 KB, 46 Orte; Geo auch in D1/Worker |

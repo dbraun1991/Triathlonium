@@ -1,6 +1,6 @@
 # 0010: Design-Review im echten Browser
 
-Status: Agent Ready · Value: 5 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 5 · Stand: 2026-11-30
 Quelle: User, 2026-11-30 (seit Projektstart offen, agents.md „design review in a real browser“)
 Berührt: docs/design-review.md (neu), docs/ideas/ (neue Rohideen), agents.md
 Konflikte: –
@@ -32,4 +32,24 @@ Er **ändert dabei keinen Code**.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-11-30. Kein Code geändert.
+
+- `docs/design-review.md` (neu): Umgebung (Build `1777b37`, `vite preview`, Chrome 158 headless per
+  DevTools-Protokoll — nichts installiert), was funktioniert, Befundtabelle mit 9 Befunden
+  (1 hoch, 1 mittel, 7 niedrig).
+- Rohideen: **0013** Kalender-Renntage am Wochenende ohne Farbe (hoch), **0014** Toolbar auf dem
+  Handy belegt ~⅓ des Bildschirms (mittel) — je mit `[Vorschlag]`-Kriterien und offener Frage.
+- `agents.md`: Status-Absatz auf den Stand gebracht.
+
+Prüfung (Kriterium → wie):
+- 375 und 1280 px, hell und dunkel, je List / Calendar / Map + Detaildialog: 20 Screenshots +
+  Messung `scrollWidth` und überstehende Elemente (keine).
+- Alle Filter: jeder Chip, Anreise-Regler, Suche (Treffer und leer), Jahre, Theme, Animationsregler —
+  Kartenzahlen im Bericht.
+- Tastatur: echte Key-Events (Tab ×18, Enter, Esc) auf Karte, TBA-Karte, Kalendertag, Map-Pin.
+  Ein erster Lauf ohne `text: "\r"` meldete fälschlich „Enter öffnet nichts“ — Testartefakt, im
+  zweiten Lauf korrigiert.
+- Hero: `document.getAnimations()` 7 laufend / 0 mit `prefers-reduced-motion: reduce`.
+- `npm run build` grün (unverändert).
+
+Screenshots liegen nur im Scratchpad der Sitzung, nicht im Repo; der Bericht beschreibt sie.

@@ -12,9 +12,10 @@ Human-facing overview: `README.md`. Rationale for every choice: `docs/adrs/`.
 **Live demo**: https://dbraun1991.github.io/Triathlonium/ (GitHub Pages, static data).
 
 **Current status: draft.** The frontend builds and the data
-pipeline works. Pages deployment is live. Not yet done: creating the Cloudflare
-D1 database/Worker (the site reads the static JSON), and a design review in a
-real browser.
+pipeline works. Pages deployment is live. A first design review in a real
+browser (headless Chrome, 2026-11-30) is in `docs/design-review.md`; its high/medium
+findings are ideas 0013–0014. Not yet done: creating the Cloudflare D1
+database/Worker (the site reads the static JSON).
 
 ## Development
 

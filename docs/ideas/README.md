@@ -66,9 +66,11 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0013](0013-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | nach 0012; kein localStorage |
-| [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0013 und 0014 |
-| [0014](0014-sortierung.md) | Liste sortieren nach Datum/Preis/Fahrzeit | 4 | nach 0013 |
+| [0016](0016-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | kein localStorage |
+| [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
+| [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
+| [0017](0017-sortierung.md) | Liste sortieren nach Datum/Preis/Fahrzeit | 4 | nach 0016 |
+| [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 3 neue Events | 3 | IRONMAN bleibt 0 km / 0:00 |
 
 ## In Arbeit
 
@@ -79,7 +81,6 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
-| [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für Events ohne Angabe | 3 | IRONMAN Duisburg ist kein `new_event`: Basisdatei korrigieren, `travel` in `updates` erlauben oder lassen? |
 
 ## Rohideen
 

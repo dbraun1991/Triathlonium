@@ -4,7 +4,7 @@ Status: Agent Ready · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („language selector wie in Nebenprojekten“ — Vorbild battle_line ADR-0013, ohne localStorage)
 Berührt: src/i18n.js (neu), scripts/check-i18n.mjs (neu), package.json, index.html, src/main.js, src/views.js, src/util.js, src/style.css, agents.md, README.md
 Konflikte: ADR 0010 (englische UI, keine i18n) — gelöst: [ADR-0020](../adrs/0020-ui-language-switch-en-de.md) · ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: eigene Tabellen, keine Bibliothek
-Hängt ab von: Idee 0013 (Parameter `lang` im Link), Idee 0014 (deren Texte gleich mit übersetzen)
+Hängt ab von: Idee 0016 (Parameter `lang` im Link), Idee 0017 (deren Texte gleich mit übersetzen)
 
 ## Idee
 
@@ -24,7 +24,7 @@ deutsch wie bisher. Regeln laut ADR-0020.
 - Umschalter „EN | DE“ als Segment in der Toolbar (Stil wie die Jahresauswahl, `aria-pressed` bzw.
   `aria-selected`). Umschalten rendert sofort neu, ohne Reload, und setzt `<html lang>`.
 - Sprache: `?lang=` aus der URL, sonst `navigator.language` (beginnt mit `de` → Deutsch, sonst
-  Englisch). Umschalten schreibt `lang` in die URL (Mechanik aus Idee 0013; Parameter immer gesetzt,
+  Englisch). Umschalten schreibt `lang` in die URL (Mechanik aus Idee 0016; Parameter immer gesetzt,
   sobald umgeschaltet wurde). **Kein `localStorage`.**
 - `scripts/check-i18n.mjs` prüft, dass `de` genau die Schlüssel von `en` hat; läuft in `npm run build`
   und lässt den Build bei Abweichung scheitern.

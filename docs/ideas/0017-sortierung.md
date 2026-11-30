@@ -1,10 +1,10 @@
-# 0014: Liste sortieren nach Datum, Preis oder Fahrzeit
+# 0017: Liste sortieren nach Datum, Preis oder Fahrzeit
 
 Status: Agent Ready · Value: 4 · Stand: 2026-12-01
 Quelle: User, 2026-12-01
 Berührt: index.html, src/main.js, src/views.js, src/style.css, agents.md
 Konflikte: –
-Hängt ab von: Idee 0013 (Parameter `sort` im Link)
+Hängt ab von: Idee 0016 (Parameter `sort` im Link)
 
 ## Idee
 
@@ -21,7 +21,7 @@ Wer das günstigste oder das nächstgelegene Rennen sucht, will die Liste danach
   mit Monat (z. B. „Sun 3 May“, gleiches Format wie sonst), damit es ohne Überschrift lesbar ist.
 - Die „Date TBA“-Gruppe bleibt in allen Sortierungen am Ende, intern ebenfalls nach dem
   gewählten Kriterium sortiert.
-- Parameter `sort=fee|travel` im Link (Mechanik aus Idee 0013; Standard `date` ohne Parameter).
+- Parameter `sort=fee|travel` im Link (Mechanik aus Idee 0016; Standard `date` ohne Parameter).
   Kein `localStorage`.
 - `agents.md`, Module Layout: `src/main.js` nennt die Sortierung.
 - `npm run build` grün.

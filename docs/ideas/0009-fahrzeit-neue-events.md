@@ -1,6 +1,6 @@
 # 0009: Fahrzeit ab Duisburg für die Events ohne Angabe
 
-Status: Klärung nötig · Value: 3 · Stand: 2026-12-01
+Status: Agent Ready · Value: 3 · Stand: 2026-12-01
 Quelle: User, 2026-11-30 („Duisburg bleibt der Bezugspunkt“)
 Berührt: data/2026.json, data/2027.json, README.md
 Konflikte: –
@@ -13,11 +13,11 @@ IRONMAN 70.3 Duisburg, Menden Cross-Triathlon, Wuppertaler Sparkassen Crosstriat
 
 ## Akzeptanzkriterien
 
-- Jeder der vier `new_events`-Einträge bekommt `travel` im selben Textformat wie die Basisdatei
+- Jeder der drei `new_events`-Einträge (Enni Moers, Menden, Wuppertal) bekommt `travel` im selben Textformat wie die Basisdatei
   (`"112 km / 1:20 Zug"`): Straßen-km ab Duisburg Hbf (OSM-Routing, z. B. openstreetmap.org
   Directions) und ÖPNV-Zeit ab Duisburg Hbf zum Austragungsort an einem Sonntagmorgen.
-  Duisburg selbst: Wert passend zum Austragungsort (Regattabahn).
-- `build-data` parst alle vier (km und Minuten nicht `null`); Quelle steht im `note`.
+  IRONMAN 70.3 Duisburg bleibt unverändert bei `"0 km / 0:00"` (Entscheidung User, 2026-12-01).
+- `build-data` parst alle drei (km und Minuten nicht `null`); Quelle steht im `note`.
 - Satz „Travel time from Duisburg not filled in.“ aus den betroffenen `note`s entfernen.
 - README, „Open questions for the maintainer“: Frage zu Duisburg entfernen; bei „The data“ oder
   im Filter-Text festhalten, dass Fahrzeiten ab Duisburg Hbf gelten.
@@ -34,6 +34,8 @@ IRONMAN 70.3 Duisburg, Menden Cross-Triathlon, Wuppertaler Sparkassen Crosstriat
   (b) `travel` in Overlay-`updates` neu erlauben (`scripts/build-data.mjs`, nicht in `Berührt`).
   Oder (c) IRONMAN bei „0 km / 0:00“ lassen und nur die drei `new_events` füllen?
   Nichts geändert.
+- **Antwort User, 2026-12-01: (c)** — IRONMAN bleibt bei „0 km / 0:00“ (die Regattabahn liegt in
+  Duisburg), nur die drei `new_events` füllen. Kriterien angepasst.
 
 ## Umsetzung
 

@@ -1,4 +1,4 @@
-# 0013: Ansicht und Filter im Link (teilbare URL)
+# 0016: Ansicht und Filter im Link (teilbare URL)
 
 Status: Agent Ready · Value: 6 · Stand: 2026-12-01
 Quelle: User, 2026-12-01

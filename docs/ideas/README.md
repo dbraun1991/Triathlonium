@@ -66,6 +66,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0011](0011-neu-seit-letztem-crawl.md) | Badge „New“ + Chip „New only“ seit letztem Re-Check | 6 | ADR-0019, 6 Einträge 2027 |
+| [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | wie „Max travel“, `cost.min` |
 | [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | wartet auf 0005, 0007, 0008; ändert keinen Code |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 4 Events | 3 | Duisburg bleibt Bezugspunkt |
 | [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |

@@ -25,3 +25,4 @@ in its metadata header only.
 | [0016](0016-cancelled-status.md) | Fourth date status `cancelled`, shown struck through (extends 0009) |
 | [0017](0017-registration-opens-and-sold-out.md) | Editions carry `registration_opens` and `sold_out` |
 | [0018](0018-map-view-static-osm-image.md) | Map tab from a pre-rendered OpenStreetMap image, no map library |
+| [0019](0019-changed-date-and-new-badge.md) | Editions carry `changed`; "New" = changed in the latest re-check |

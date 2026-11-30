@@ -75,6 +75,24 @@ export function renderCalendar(rows, year) {
   return `<div class="cal-head"><h2>${year}</h2><p>${rows.length} races — click a highlighted day</p></div><div class="year">${months}</div>`;
 }
 
+// Map tab (ADR-0018): pre-rendered OSM image, one pin per filtered race at the percent position
+// from build-data; pin colour = date status. HOME_PIN is printed by scripts/mkmap.py.
+const HOME_PIN = { left: 25.59, top: 50.4 };
+const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
+export function renderMap(rows, img) {
+  const pins = rows.filter((r) => r.geo).map((r) => {
+    const label = esc(`${r.name}, ${r.location} — ${fmtDate(r.edition.date)} (${r.edition.status})`);
+    return `<button class="pin st-${esc(r.edition.status)}" data-id="${esc(r.id)}" style="left:${+r.geo.x}%;top:${+r.geo.y}%" title="${label}" aria-label="${label}"></button>`;
+  }).join('');
+  return `<figure class="map">
+      <img src="${esc(img)}" alt="Map of North Rhine-Westphalia with one pin per race" width="659" height="651" />
+      <span class="home-pin" style="left:${HOME_PIN.left}%;top:${HOME_PIN.top}%" title="Duisburg Hbf — travel times are from here"><b>🏠</b><small>Duisburg</small></span>
+      ${pins}
+      <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></figcaption>
+    </figure>
+    <p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${s}</span>`).join('')}<span>🏠 Duisburg (travel times)</span>${rows.length ? '' : ' — no races match these filters'}</p>`;
+}
+
 /** Shown when a day has more than one race. */
 export function renderDay(iso, list) {
   return `<form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>

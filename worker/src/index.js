@@ -40,6 +40,7 @@ export default {
       const sur = r.cost_surcharge ? JSON.parse(r.cost_surcharge) : {};
       byId.set(r.id, {
         id: r.id, name: r.name, location: r.location, url: r.url, ...(r.format ? { format: r.format } : {}), swim_type: r.swim_type,
+        ...(r.lat == null ? {} : { geo: { lat: r.lat, lon: r.lon, x: r.map_x, y: r.map_y } }), // ADR-0018
         travel: { text: r.travel_text, km: r.travel_km, minutes: r.travel_min },
         cost: r.cost_min == null ? null : {
           min: r.cost_min, max: r.cost_max, ...(r.cost_approx ? { approx: true } : {}), ...sur,

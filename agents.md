@@ -35,6 +35,7 @@ repo variable `VITE_API_URL` to the Worker URL.
 data/triathlons-nrw-2026.json   spreadsheet export, events keyed by name (base, do not restructure)
 data/2026.json, data/2027.json  overlays: { year, updates{}, new_events{} }   (one file per year)
 data/organisers.json            { <event name>: organiser website url }  (overlay url wins)
+data/locations.json             { <event name>: { lat, lon } }  -> geo {lat, lon, x%, y%} for the Map tab
         |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate)
         v
 public/data/events.json  (gitignored)      worker/seed.sql (gitignored)
@@ -59,12 +60,14 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 |------|------|-----|
 | `index.html` | Hero markup, toolbar, `#app`, detail `<dialog>` | 0002, 0008 |
 | `src/main.js` | State, filters (year, distance, swim type, travel, search), event wiring, initial data load | 0002, 0007, 0012 |
-| `src/views.js` | `renderList`, `renderCalendar`, `renderDetail` — return HTML strings | 0007 |
+| `src/views.js` | `renderList`, `renderCalendar`, `renderMap`, `renderDetail` — return HTML strings | 0007, 0018 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
 | `src/util.js` | Date/cost/travel formatting, `esc()` | — |
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
+| `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the Duisburg pin position; bounds = `MAP_BOUNDS` in build-data | 0018 |
+| `public/map-nrw.jpg` | Committed NRW map image for the Map tab (never fetched at build time) | 0018 |
 | `migrations/0001_init.sql` | D1 schema (`events`, `editions`, `distances`) | 0003 |
 | `.github/workflows/deploy-pages.yml` | Build + deploy to Pages | 0004 |
 | `vite.config.js` | `base: '/Triathlonium/'`, must match the repo name | 0004, 0013 |

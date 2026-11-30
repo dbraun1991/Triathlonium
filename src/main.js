@@ -1,6 +1,6 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
-import { renderList, renderCalendar, renderDetail, renderDay } from './views.js';
+import { renderList, renderCalendar, renderMap, renderDetail, renderDay } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
@@ -29,7 +29,9 @@ const tba = () => (state.year == null ? [] : tbaRows(events, state.year).filter(
 
 function render() {
   const list = filtered();
-  app.innerHTML = state.view === 'list' ? renderList(list, tba()) : renderCalendar(list, state.year);
+  app.innerHTML = state.view === 'list' ? renderList(list, tba())
+    : state.view === 'map' ? renderMap(list, `${import.meta.env.BASE_URL}map-nrw.jpg`)
+    : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
 }
@@ -100,7 +102,7 @@ try {
   if (!Number.isNaN(sp)) { $('#speed').value = sp; setSpeed(sp); }
   const t = stored('theme');
   if (t) document.documentElement.dataset.theme = t;
-  state.view = stored('view') === 'calendar' ? 'calendar' : 'list';
+  state.view = ['calendar', 'map'].includes(stored('view')) ? stored('view') : 'list';
   const loaded = await loadEvents();
   const { researched } = loaded;
   events = loaded.events;

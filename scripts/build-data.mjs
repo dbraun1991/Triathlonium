@@ -79,6 +79,23 @@ for (const e of events.values()) {
   delete e.fallbackUrl;
 }
 
+// Venue coordinates (ADR-0018, idea 0008): data/locations.json = { <event name>: { lat, lon } },
+// turned into percent positions on public/map-nrw.jpg. MAP_BOUNDS must match scripts/mkmap.py,
+// which crops the Web-Mercator image exactly to these edges.
+const MAP_BOUNDS = { west: 5.85, east: 9.47, north: 52.54, south: 50.31 };
+const mercY = (lat) => Math.asinh(Math.tan((lat * Math.PI) / 180));
+const pct = (v) => Math.round(v * 10000) / 100;
+const locations = JSON.parse(readFileSync('data/locations.json', 'utf8'));
+for (const [name, { lat, lon }] of Object.entries(locations)) {
+  const ev = events.get(name);
+  if (!ev) throw new Error(`locations.json: unknown event "${name}"`);
+  if (typeof lat !== 'number' || typeof lon !== 'number') throw new Error(`locations.json: "${name}" needs numeric lat/lon`);
+  const { west, east, north, south } = MAP_BOUNDS;
+  ev.geo = { lat, lon,
+    x: pct((lon - west) / (east - west)),
+    y: pct((mercY(north) - mercY(lat)) / (mercY(north) - mercY(south))) };
+}
+
 // Derived from the free-text swim venue (ADR-0012): pool | open-water | null.
 const swimType = (v) => !v ? null
   : /badesee|see\b|kanal|rhein|hafen|talsperre|regattabahn/i.test(v) ? 'open-water'
@@ -102,7 +119,8 @@ for (const e of list) {
   const c = e.cost, sur = c && (c.surcharge_eur || c.surcharge_note)
     ? JSON.stringify({ surcharge_eur: c.surcharge_eur, surcharge_note: c.surcharge_note }) : null;
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
-    c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type].map(q).join(', ')});`);
+    c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type,
+    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
     sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))

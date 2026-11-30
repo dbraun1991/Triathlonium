@@ -106,6 +106,22 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .s-soldout { background: #6c3483; } .s-reg { background: #0f766e; } /* ADR-0017; white text, readable in both themes */
 .s-cancelled { background: #c0392b; } /* ADR-0016; white text on it in light and dark theme */
 .card.cancelled .date { opacity: .6; }
+/* ---------- map (ADR-0018) ---------- */
+.map { position: relative; max-width: 760px; margin: 20px auto 0; }
+.map img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .45); cursor: pointer; background: var(--muted); transition: transform .12s; }
+.pin:hover, .pin:focus-visible { transform: scale(1.4); z-index: 3; outline: 2px solid #14202e; outline-offset: 1px; }
+.st-confirmed { background: #1a9d5a; } .st-tentative { background: #d98a00; } .st-unverified { background: #5b6b7d; } .st-cancelled { background: #c0392b; }
+.home-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px; pointer-events: none; z-index: 2; }
+.home-pin b { font-size: 1.2rem; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
+.home-pin small { font-weight: 700; font-size: .7rem; color: #14202e; background: #ffffffe0; border-radius: 4px; padding: 0 4px; }
+.map figcaption { position: absolute; right: 6px; bottom: 6px; font-size: .7rem; color: #14202e; background: #ffffffe0; padding: 1px 6px; border-radius: 6px; }
+.map figcaption a { color: inherit; }
+.map-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.map-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+@media (max-width: 520px) { .pin { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; } }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 1.2rem; }
 
 /* ---------- year calendar ---------- */

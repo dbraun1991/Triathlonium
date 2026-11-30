@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | wie „Max travel“, `cost.min` |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 4 Events | 3 | Duisburg bleibt Bezugspunkt |
 | [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |
 
@@ -91,6 +90,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | 2026-12-01 · Schieber 20–150 €, alle Ansichten |
 | [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | 2026-11-30 · `docs/design-review.md`, 9 Befunde, Rohideen 0013/0014 |
 | [0011](0011-neu-seit-letztem-crawl.md) | „New“ seit dem letzten Re-Check | 6 | 2026-11-30 · Badge + Chip „New only“, 6 Editionen; Migration als 0005 |
 | [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar | 4 | 2026-11-30 · Detail des Vorjahres mit Hinweis statt Datum |

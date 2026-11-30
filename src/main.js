@@ -5,7 +5,7 @@ import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, q: '', newOnly: false };
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false };
 let rows = [], events = [];
 
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
@@ -16,6 +16,8 @@ function matches(r) {
   return (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
     (!state.swims.size || state.swims.has(r.swim_type)) &&
     (state.maxTravel >= 240 || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) &&
+    // idea 0012: cheapest start only (cost.min); unknown fee stays visible
+    (state.maxFee >= 150 || r.cost == null || r.cost.min <= state.maxFee) &&
     (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)) &&
     (!state.newOnly || r.isNew); // ADR-0019; TBA rows never are, so they drop out
 }
@@ -93,6 +95,11 @@ $('#travel').addEventListener('input', (e) => {
 });
 $('#new-only').addEventListener('click', (e) => {
   state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); render();
+});
+$('#fee').addEventListener('input', (e) => {
+  state.maxFee = +e.target.value;
+  $('#fee-out').textContent = state.maxFee >= 150 ? 'any' : `≤ ${state.maxFee} €`;
+  render();
 });
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 $('#theme').addEventListener('click', () => {

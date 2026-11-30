@@ -11,6 +11,9 @@ Hängt ab von: –
 Bei 375 px bricht die sticky Toolbar in sechs Zeilen um (~280 von 812 px). Beim Scrollen bleibt
 ein Drittel des Bildschirms verdeckt.
 
+Nachtrag Runner, 2026-12-01: Seit Idee 0012 (Schieber „Max fee“) ist die Toolbar bei 375 px
+364 px hoch — fast die Hälfte eines 812-px-Bildschirms.
+
 ## Akzeptanzkriterien
 
 [Vorschlag]

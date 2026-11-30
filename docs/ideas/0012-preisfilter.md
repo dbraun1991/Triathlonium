@@ -1,6 +1,6 @@
 # 0012: Preisfilter „Max fee“
 
-Status: Agent Ready · Value: 5 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-11-30
 Berührt: index.html, src/main.js, src/style.css, agents.md
 Konflikte: –
@@ -32,4 +32,19 @@ der Fahrzeit-Filter: ganz rechts „any“, Events ohne bekannten Preis bleiben 
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01.
+
+- `index.html`: `<label class="field">Max fee …</label>` wie vorgegeben, direkt nach „Max travel“.
+- `src/main.js`: `state.maxFee` (150), Bedingung in `matches()` (nur `cost.min`, `cost == null` bleibt),
+  Input-Handler setzt „any“ / „≤ 60 €“ und rendert neu. Nicht in `localStorage`.
+- `src/style.css`: keine Änderung nötig — `.field` bricht wie „Max travel“ um.
+- `agents.md`: Module Layout nennt „fee“.
+
+Prüfung:
+- `npm run build` grün.
+- Headless Chrome per DevTools-Protokoll (2027): „any“ 33 + 13 TBA; 60 € → „≤ 60 €“, 25 + 12 TBA
+  (= Erwartung aus `events.json`), Kalender 17 markierte Tage, Map 25 Pins; 20 € → 6 + 2 (nur Rennen
+  ohne Preis); zurück auf 150 → wieder 33 + 13; `localStorage` enthält nur `view`.
+- 375 px (Gerät emuliert): `scrollWidth` 375 = Breite, „Max fee“ steht als eigene Zeile unter „Max travel“.
+
+Nebenwirkung: Die sticky Toolbar ist bei 375 px jetzt 364 px hoch; als Nachtrag in Rohidee 0014 vermerkt.

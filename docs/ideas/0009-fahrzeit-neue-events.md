@@ -1,6 +1,6 @@
 # 0009: Fahrzeit ab Duisburg für die Events ohne Angabe
 
-Status: Agent Ready · Value: 3 · Stand: 2026-12-01
+Status: Verworfen · Value: 3 · Stand: 2026-12-01
 Quelle: User, 2026-11-30 („Duisburg bleibt der Bezugspunkt“)
 Berührt: data/2026.json, data/2027.json, README.md
 Konflikte: –
@@ -36,6 +36,8 @@ IRONMAN 70.3 Duisburg, Menden Cross-Triathlon, Wuppertaler Sparkassen Crosstriat
   Nichts geändert.
 - **Antwort User, 2026-12-01: (c)** — IRONMAN bleibt bei „0 km / 0:00“ (die Regattabahn liegt in
   Duisburg), nur die drei `new_events` füllen. Kriterien angepasst.
+
+- **Verworfen, Hauptsitzung 2026-12-01:** Fahrzeit heißt jetzt Auto ([ADR-0022](../adrs/0022-travel-time-by-car.md)). Idee 0023 berechnet sie per Skript für alle Events, auch für diese drei.
 
 ## Umsetzung
 

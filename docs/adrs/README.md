@@ -28,3 +28,4 @@ in its metadata header only.
 | [0019](0019-changed-date-and-new-badge.md) | Editions carry `changed`; "New" = changed in the latest re-check |
 | [0020](0020-ui-language-switch-en-de.md) | UI in English and German, language in the URL, no library (extends 0010) |
 | [0021](0021-interactive-map-leaflet-osm-tiles.md) | Interactive map: Leaflet + live OSM tiles, only runtime dependency; static image as offline fallback (supersedes 0018 in part, amends 0002) |
+| [0022](0022-travel-time-by-car.md) | Travel time = driving time by car (OSRM, computed once by script); train time kept as secondary |

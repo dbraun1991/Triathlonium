@@ -1,6 +1,6 @@
 # 0022: Interaktive Karte mit Leaflet (Zoom, Verschieben)
 
-Status: Klärung nötig · Value: 7 · Stand: 2026-12-01
+Status: Agent Ready · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („make the map interactionable“; Wahl: Leaflet + Live-OSM-Kacheln, kein Clustering)
 Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), agents.md, README.md
 Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 teilweise abgelöst, Bild bleibt Offline-Fallback
@@ -17,8 +17,9 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
 **Abhängigkeit und Laden**
 - `leaflet` steht in `dependencies` mit exakter Version (kein `^`), aktuelle stabile 1.9.x. Kein CDN.
 - Leaflet (JS und `leaflet/dist/leaflet.css`) wird per dynamischem `import()` erst geladen, wenn der
-  Map-Reiter geöffnet wird. `npm run build` erzeugt dafür einen eigenen Chunk, und der Haupt-Chunk
-  wird nicht größer als vorher (Größe vorher/nachher im Bericht).
+  Map-Reiter geöffnet wird. `npm run build` erzeugt dafür einen eigenen Chunk. Leaflet und
+  Leaflet-CSS liegen nicht im Haupt-Chunk. Der Haupt-Chunk wächst nur um den Lade- und Fallback-Code,
+  höchstens um 3 kB (gzip 1,5 kB). Größe vorher/nachher im Bericht. `vite.config.js` bleibt unverändert.
 - Die Kartenlogik liegt in `src/map.js`. `views.js` liefert nur den Container und die Legende.
 
 **Karte**
@@ -90,6 +91,9 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
   - Entwurf liegt gitignoriert in `.runner/0022-entwurf.patch` + `.runner/0022-entwurf-map.js`
     (Build grün, i18n 86 Schlüssel; im Browser noch nicht geprüft). `leaflet@1.9.4` ist noch in
     `node_modules` installiert, aber nicht in `package.json`.
+  - **Antwort Hauptsitzung, 2026-12-01: (a).** Das Kriterium war zu streng. Neu: Leaflet nicht im
+    Haupt-Chunk, Haupt-Chunk höchstens +3 kB (gzip +1,5 kB), kein `modulePreload`-Eingriff.
+    Gemessene +2,1 kB (gzip +0,9) erfüllen das. Den Entwurf aus `.runner/` weiterverwenden.
 
 ## Umsetzung
 

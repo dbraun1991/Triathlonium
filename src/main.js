@@ -41,7 +41,8 @@ function render() {
 
 function countdown() {
   const t = todayIso();
-  const next = rows.filter((r) => r.edition.date >= t).sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
+  // idea 0006: a cancelled race (ADR-0016) is never "next up"
+  const next = rows.filter((r) => r.edition.date >= t && r.edition.status !== 'cancelled').sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
   $('#countdown').textContent = next
     ? `Next up: ${next.name}, ${next.location} — ${fmtDate(next.edition.date)} (${Math.round((parseDate(next.edition.date) - parseDate(t)) / 864e5)} days)`
     : 'Season is over — see you next year.';

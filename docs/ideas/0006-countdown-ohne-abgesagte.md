@@ -1,6 +1,6 @@
 # 0006: „Next up“-Countdown überspringt abgesagte Rennen
 
-Status: Agent Ready · Value: 2 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 2 · Stand: 2026-12-01
 Quelle: Runner, 2026-11-30, bei Idee 0002
 Berührt: src/main.js
 Konflikte: –
@@ -24,4 +24,13 @@ im Hero als „Next up“. Heute betrifft es keine Daten (einzige Absage: 27 Jun
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01.
+
+- `src/main.js`, `countdown()`: filtert Editionen mit `status: "cancelled"` heraus, bevor das
+  nächste Rennen gewählt wird (Kommentar mit Verweis auf ADR-0016).
+
+Prüfung (gebauter Stand in Headless Chrome, Datenkopien im Scratchpad):
+- Echte Daten: „Next up: ABRAXAS-Triathlon, Aachen — Sun 2 May (152 days)“ (unverändert).
+- ABRAXAS 2027 als `cancelled`: „Next up: Drensteinfurt Triathlon, Drensteinfurt — Sun 16 May“.
+- Alle 2027-Editionen `cancelled`: „Season is over — see you next year.“ (wie ohne künftige Rennen).
+- `npm run build` grün.

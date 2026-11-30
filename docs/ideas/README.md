@@ -66,7 +66,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0006](0006-countdown-ohne-abgesagte.md) | Countdown ohne abgesagte Rennen | 2 | überspringen |
+| [0013](0013-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | nach 0012; kein localStorage |
+| [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0013 und 0014 |
+| [0014](0014-sortierung.md) | Liste sortieren nach Datum/Preis/Fahrzeit | 4 | nach 0013 |
 
 ## In Arbeit
 
@@ -90,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0006](0006-countdown-ohne-abgesagte.md) | „Next up“ ohne abgesagte Rennen | 2 | 2026-12-01 · Countdown überspringt `cancelled` |
 | [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | 2026-12-01 · Schieber 20–150 €, alle Ansichten |
 | [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | 2026-11-30 · `docs/design-review.md`, 9 Befunde, Rohideen 0013/0014 |
 | [0011](0011-neu-seit-letztem-crawl.md) | „New“ seit dem letzten Re-Check | 6 | 2026-11-30 · Badge + Chip „New only“, 6 Editionen; Migration als 0005 |

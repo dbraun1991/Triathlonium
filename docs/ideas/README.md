@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0004](0004-dates-last-checked.md) | „Dates last checked“ über der Liste | 6 | jüngstes `researched`, auch über Worker/D1 |
 | [0003](0003-date-tba.md) | Undatierte Jahre als „Date TBA“ | 5 | nur Liste |
 | [0002](0002-status-cancelled.md) | Status „cancelled“ | 4 | ADR-0016 |
 
@@ -89,6 +88,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0004](0004-dates-last-checked.md) | „Dates last checked“ über der Liste | 6 | 2026-11-30 · Zeile im Toolbar, `researched` über JSON und Worker/D1 |
 | [0001](0001-organiser-website-fuer-alle-events.md) | Organiser-Website für alle Events | 6 | 2026-11-30 · `data/organisers.json`, 38/46 Events mit URL |
 
 ## Verworfen

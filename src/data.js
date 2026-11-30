@@ -8,12 +8,15 @@ async function get(url) {
   return r.json();
 }
 
+/** Both paths give `{ events, researched }`; researched = date of the last re-check or null (idea 0004). */
+const pick = (d) => ({ events: d.events, researched: d.researched ?? null });
+
 export async function loadEvents() {
   if (API) {
-    try { return (await get(`${API}/api/events`)).events; }
+    try { return pick(await get(`${API}/api/events`)); }
     catch (err) { console.warn('API unavailable, using static data', err); }
   }
-  return (await get(STATIC)).events;
+  return pick(await get(STATIC));
 }
 
 /** One row per (event, year) with a date — what both views render. */

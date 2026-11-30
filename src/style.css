@@ -72,6 +72,7 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .chips { display: flex; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 14px; }
 .chip[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.checked { margin: 0; font-size: .78rem; color: var(--muted); }
 .field { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
 .field output { min-width: 4.5em; color: var(--text); font-variant-numeric: tabular-nums; }
 .search { flex: 0 1 260px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }

@@ -1,7 +1,7 @@
 import './style.css';
 import { loadEvents, flatten } from './data.js';
 import { renderList, renderCalendar, renderDetail, renderDay } from './views.js';
-import { todayIso, parseDate, fmtDate } from './util.js';
+import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
@@ -95,7 +95,12 @@ try {
   const t = stored('theme');
   if (t) document.documentElement.dataset.theme = t;
   state.view = stored('view') === 'calendar' ? 'calendar' : 'list';
-  rows = flatten(await loadEvents());
+  const { events, researched } = await loadEvents();
+  rows = flatten(events);
+  if (researched) {
+    $('#checked').innerHTML = esc(`Dates last checked: ${fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' })}`);
+    $('#checked').hidden = false;
+  }
   const years = [...new Set(rows.map((r) => r.year))].sort();
   const upcoming = rows.filter((r) => r.edition.date >= todayIso()).map((r) => r.year).sort()[0];
   state.year = upcoming ?? years.at(-1);

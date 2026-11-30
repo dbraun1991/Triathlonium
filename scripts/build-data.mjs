@@ -26,10 +26,16 @@ for (const [name, e] of Object.entries(base)) {
   });
 }
 
-// Overlays: data/<year>.json = { year, updates: {name: {date,status,source_url,note?}}, new_events: {name: {...}} }
+// Overlays: data/<year>.json = { year, researched, updates: {name: {date,status,source_url,note?}}, new_events: {name: {...}} }
+// `researched` is the date of the last re-check; the newest one is shown as "Dates last checked" (idea 0004).
+const validIso = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+  && new Date(`${s}T00:00:00Z`).toJSON()?.slice(0, 10) === s;
+let researched = null;
 for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort()) {
   const o = JSON.parse(readFileSync(`data/${f}`, 'utf8'));
   const y = String(o.year);
+  if (!validIso(o.researched)) throw new Error(`${f}: "researched" missing or not a valid YYYY-MM-DD date`);
+  if (!researched || o.researched > researched) researched = o.researched;
   for (const [name, u] of Object.entries(o.updates ?? {})) {
     const ev = events.get(name);
     if (!ev) throw new Error(`${f}: unknown event "${name}" in updates`);
@@ -75,11 +81,12 @@ for (const e of list) { if (ids.has(e.id)) throw new Error(`duplicate id ${e.id}
 // public/data/ and worker/ hold only gitignored output, so a fresh checkout (CI) lacks them.
 mkdirSync('public/data', { recursive: true });
 mkdirSync('worker', { recursive: true });
-writeFileSync('public/data/events.json', JSON.stringify({ generated: new Date().toISOString(), events: list }, null, 1));
+writeFileSync('public/data/events.json', JSON.stringify({ generated: new Date().toISOString(), researched, events: list }, null, 1));
 
 // ---- D1 seed ----
 const q = (v) => (v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
-const sql = ['DELETE FROM distances;', 'DELETE FROM editions;', 'DELETE FROM events;'];
+const sql = ['DELETE FROM meta;', 'DELETE FROM distances;', 'DELETE FROM editions;', 'DELETE FROM events;',
+  `INSERT INTO meta VALUES ('researched', ${q(researched)});`];
 for (const e of list) {
   const c = e.cost, sur = c && (c.surcharge_eur || c.surcharge_note)
     ? JSON.stringify({ surcharge_eur: c.surcharge_eur, surcharge_note: c.surcharge_note }) : null;

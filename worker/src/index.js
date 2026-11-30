@@ -1,6 +1,6 @@
 // Read-only JSON API over D1 (ADR-0003). Writes happen only via
 // `npm run db:seed`, never through the public API (ADR-0005).
-// GET /api/events[?year=2027]  ->  { events: [...] }  (same shape as public/data/events.json)
+// GET /api/events[?year=2027]  ->  { researched, events: [...] }  (same shape as public/data/events.json)
 const json = (body, env, req, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -26,12 +26,13 @@ export default {
     if (url.pathname !== '/api/events') return json({ error: 'not found' }, env, req, 404);
 
     const year = url.searchParams.get('year');
-    const [ev, ed, di] = await env.DB.batch([
+    const [ev, ed, di, meta] = await env.DB.batch([
       env.DB.prepare('SELECT * FROM events'),
       year
         ? env.DB.prepare('SELECT * FROM editions WHERE year = ?').bind(+year)
         : env.DB.prepare('SELECT * FROM editions'),
       env.DB.prepare('SELECT * FROM distances'),
+      env.DB.prepare("SELECT value FROM meta WHERE key = 'researched'"),
     ]);
 
     const byId = new Map();
@@ -59,6 +60,7 @@ export default {
       byId.get(r.event_id).distances[r.class] = d;
     }
     const events = [...byId.values()].filter((e) => !year || Object.keys(e.editions).length);
-    return json({ events }, env, req);
+    const researched = meta.results[0]?.value ?? null;
+    return json({ researched, events }, env, req);
   },
 };

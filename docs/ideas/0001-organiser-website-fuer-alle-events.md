@@ -1,9 +1,9 @@
 # 0001: Organiser-Website für alle Events
 
-Status: Rohidee · Value: 6 [Vorschlag] · Stand: 2026-11-30
+Status: Agent Ready · Value: 6 · Stand: 2026-11-30
 Quelle: Hauptsitzung, Re-Check 2026-11-30 (docs/data-review.md)
-Berührt: data/organisers.json (neu), scripts/build-data.mjs, docs/adrs/0006 (nur Verweis), README.md
-Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [Vorschlag] URLs in eigener Datei `data/organisers.json`, Basisdatei bleibt unverändert
+Berührt: data/organisers.json (neu), scripts/build-data.mjs, README.md, agents.md
+Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: URLs in eigener Datei `data/organisers.json`, Basisdatei bleibt unverändert (User, 2026-11-30)
 Hängt ab von: –
 
 ## Idee
@@ -26,11 +26,11 @@ Die sollen in die Daten, damit Nutzer und der nächste Re-Check sie direkt haben
 - `public/data/events.json` enthält danach für jedes gelistete Event `url`; im Detaildialog
   erscheint der Button.
 - `data/triathlons-nrw-2026.json` bleibt unverändert.
-- README-Tabelle „The data“ nennt die neue Datei. `npm run build` grün.
+- README-Tabelle „The data“ und agents.md (Data flow) nennen die neue Datei. `npm run build` grün.
 
 ## Offene Fragen
 
-- Eigene Datei (Vorschlag) oder `url` direkt in die Basisdatei schreiben?
+– (entschieden 2026-11-30: eigene Datei)
 
 ## Umsetzung
 

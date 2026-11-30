@@ -22,3 +22,4 @@ in its metadata header only.
 | [0013](0013-github-repo-name-triathlonium.md) | GitHub repo name: `Triathlonium`, base path `/Triathlonium/` |
 | [0014](0014-idea-backlog-with-runner-agent.md) | Idea backlog with a runner agent (`/runner`) |
 | [0015](0015-main-session-directs-the-backlog.md) | Main session directs the backlog (Value, criteria), never writes code |
+| [0016](0016-cancelled-status.md) | Fourth date status `cancelled`, shown struck through (extends 0009) |

@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | 7 | Wochenend-Tönung abschwächen |
 | [0016](0016-filter-im-link.md) | Ansicht und Filter im Link (teilbare URL) | 6 | kein localStorage |
 | [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | 6 | Filter aufklappbar ≤ 520 px |
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
@@ -94,6 +93,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | 7 | 2026-12-01 · dunklere Distanztöne (≥ 5:1), Wochenende 5 % |
 | [0006](0006-countdown-ohne-abgesagte.md) | „Next up“ ohne abgesagte Rennen | 2 | 2026-12-01 · Countdown überspringt `cancelled` |
 | [0012](0012-preisfilter.md) | Preisfilter „Max fee“ | 5 | 2026-12-01 · Schieber 20–150 €, alle Ansichten |
 | [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | 2026-11-30 · `docs/design-review.md`, 9 Befunde, Rohideen 0013/0014 |

@@ -135,10 +135,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .ydow { text-align: center; font-size: .6rem; color: var(--muted); font-weight: 600; }
 .yd { aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-size: .68rem; color: var(--muted); border-radius: 50%; position: relative; border: 0; background: none; padding: 0; }
 .yd.blank { visibility: hidden; }
-.yd.weekend { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.yd.weekend { background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .yd.today { outline: 2px solid var(--run); outline-offset: -1px; }
 .yd.hit { color: #fff; font-weight: 800; font-size: .74rem; transform: scale(1.18); box-shadow: 0 3px 8px rgb(0 0 0 / .25); transition: transform .12s; z-index: 1; }
 .yd.hit:hover { transform: scale(1.4); }
+/* Idea 0013: race days keep their distance colour on weekends too (three classes beat .yd.weekend).
+   Darker shades of the distance hues, so the white day number reaches >= 4.5:1 in both themes
+   (#157f4f 5.0, #c2410c 5.2, #6d28d9 7.1); the badges elsewhere keep the lighter --sprint/--short/--middle. */
+.yd.hit.d-sprint { background: #157f4f; } .yd.hit.d-short { background: #c2410c; } .yd.hit.d-middle { background: #6d28d9; }
 .yd sup { position: absolute; top: -5px; right: -5px; background: var(--text); color: var(--bg); border-radius: 999px; font-size: .55rem; min-width: 13px; line-height: 13px; }
 .day-list { display: grid; gap: 8px; margin-top: 12px; }
 .day-list .card { grid-template-columns: 1fr; }

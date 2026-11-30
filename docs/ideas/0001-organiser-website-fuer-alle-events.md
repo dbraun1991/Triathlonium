@@ -1,6 +1,6 @@
 # 0001: Organiser-Website für alle Events
 
-Status: Agent Ready · Value: 6 · Stand: 2026-11-30
+Status: In Arbeit (Runner, 2026-11-30 23:41) · Value: 6 · Stand: 2026-11-30
 Quelle: Hauptsitzung, Re-Check 2026-11-30 (docs/data-review.md)
 Berührt: data/organisers.json (neu), scripts/build-data.mjs, README.md, agents.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: URLs in eigener Datei `data/organisers.json`, Basisdatei bleibt unverändert (User, 2026-11-30)

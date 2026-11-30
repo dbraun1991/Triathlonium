@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet, Zoom/Pan) | 7 | ADR-0021; nach 0015 und 0020 |
-| [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | feste Breite + playbackRate |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 3 neue Events | 3 | IRONMAN bleibt 0 km / 0:00 |
@@ -91,6 +90,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | 2026-12-01 · beide Ursachen bestätigt; feste Breite + `updatePlaybackRate` |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | 2026-12-01 · `src/i18n.js` (84 Schlüssel), `?lang=`, Build prüft Schlüssel |
 | [0017](0017-sortierung.md) | Liste sortieren (Datum/Preis/Fahrzeit) | 4 | 2026-12-01 · `#sort`, flache Liste, `sort=` im Link |
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover | 6 | 2026-12-01 · sofortiges Label bei Hover/Fokus, klappt an Rändern nach innen |

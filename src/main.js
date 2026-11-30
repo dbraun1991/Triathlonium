@@ -209,7 +209,9 @@ $('#theme').addEventListener('click', () => {
 function setSpeed(v) {
   const hero = $('#hero');
   hero.classList.toggle('paused', v === 0);
-  hero.style.setProperty('--k', v === 0 ? 1 : 1 / v);
+  // Idea 0021: change only the tempo; updatePlaybackRate keeps each animation at its current position
+  // (changing the duration made runners, waves and clouds jump). Reduced motion = no animations here.
+  if (v > 0) for (const a of hero.getAnimations({ subtree: true })) a.updatePlaybackRate(v);
   $('#speed-out').textContent = v === 0 ? t('hero.off') : `${v}×`;
 }
 $('#speed').addEventListener('input', (e) => { const v = +e.target.value; setSpeed(v); stored('speed', v); });

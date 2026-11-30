@@ -1,6 +1,6 @@
 # 0020: Kartenpins in Orange, Status über die Form
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („die Karte ist recht grün gehalten, Bubbles bitte in Orange“)
 Berührt: src/style.css, src/views.js
 Konflikte: –
@@ -33,4 +33,22 @@ unter. Alle Pins werden orange; den Status zeigt künftig die Form statt der Far
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01. Nur `src/style.css` (`src/views.js` brauchte keine Änderung — Pins und Legende
+tragen schon `.dot.st-<status>`).
+
+- Die globalen `.st-*`-Farben ersetzt durch Regeln nur für `:is(.pin, .map-legend) .dot.st-*`:
+  confirmed volles Orange `#f26b1d` mit weißem Rand; tentative weißer Kern, 3 px oranger Ring;
+  unverified weißer Kern, 3 px grauer Ring (`#6b7785`); cancelled hellgrauer Punkt mit rotem ✕ aus
+  `::before`/`::after` (`#d32f2f`). Ringe zusätzlich mit weißem Außenrand + Schatten.
+- Legendenpunkte 13 px (vorher 10 px) mit denselben Formen; Beschriftung unverändert.
+
+Prüfung (Headless Chrome per DevTools-Protokoll):
+- Berechnete Stile je Status in Pin und Legende wie oben, Pin 16 px (1280) bzw. 13 px (375).
+- Badges in der Liste (`s-*`) unverändert: grün / orange / grau / rot wie vorher.
+- Screenshots 2026 (3 confirmed, 41 unverified, 1 cancelled = ITH-Hennesee) und 2027 (31 confirmed,
+  2 tentative), jeweils 1280 px und 375 px vergrößert: orange Pins heben sich klar von Grün/Beige ab,
+  Ringe und Kreuz bei 13 px unterscheidbar; Legende zeigt alle vier Formen.
+- Hover (mit Zeigegerät-Flags): Label erscheint weiter (`display: block`).
+- `public/map-nrw.jpg` unverändert; `npm run build` grün.
+
+Hinweis: Das rote ✕ ist bei 16 px eher fein; gut erkennbar, aber das kleinste Merkmal der vier.

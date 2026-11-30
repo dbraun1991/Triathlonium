@@ -127,7 +127,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .map img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
 .pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; background: none; cursor: pointer; }
 .pin .dot { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / .45); transition: transform .12s; } /* colour: .st-<status> */
+  box-shadow: 0 1px 4px rgb(0 0 0 / .45); transition: transform .12s; } /* shape: .st-<status> below */
 .pin:focus-visible { outline: none; z-index: 4; }
 .pin:focus-visible .dot { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: 1px; }
 /* Idea 0018: label shown at once on hover (mouse only) and keyboard focus; not scaled with the dot. */
@@ -142,7 +142,17 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
   .pin:hover { z-index: 4; } .pin:hover .dot { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: 1px; }
   .pin:hover .pin-label { display: block; }
 }
-.st-confirmed { background: #1a9d5a; } .st-tentative { background: #d98a00; } .st-unverified { background: #5b6b7d; } .st-cancelled { background: #c0392b; }
+/* Idea 0020: all map pins orange (stands out on the green/beige OSM map); the status is the shape.
+   Scoped to the map and its legend; the s-* badges elsewhere are untouched. */
+.map, .map-legend { --pin: #f26b1d; --pin-grey: #6b7785; }
+:is(.pin, .map-legend) .dot.st-confirmed { background: var(--pin); border: 2px solid #fff; }
+:is(.pin, .map-legend) .dot.st-tentative { background: #fff; border: 3px solid var(--pin); box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgb(0 0 0 / .45); }
+:is(.pin, .map-legend) .dot.st-unverified { background: #fff; border: 3px solid var(--pin-grey); box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgb(0 0 0 / .45); }
+:is(.pin, .map-legend) .dot.st-cancelled { position: relative; background: #c9d0d7; border: 2px solid #fff; }
+:is(.pin, .map-legend) .dot.st-cancelled::before, :is(.pin, .map-legend) .dot.st-cancelled::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 80%; height: 2px; background: #d32f2f; border-radius: 1px; }
+:is(.pin, .map-legend) .dot.st-cancelled::before { transform: translate(-50%, -50%) rotate(45deg); }
+:is(.pin, .map-legend) .dot.st-cancelled::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .home-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px; pointer-events: none; z-index: 2; }
 .home-pin b { font-size: 1.2rem; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }
 .home-pin small { font-weight: 700; font-size: .7rem; color: #14202e; background: #ffffffe0; border-radius: 4px; padding: 0 4px; }
@@ -150,7 +160,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .map figcaption a { color: inherit; }
 .map-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
 .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
-.map-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.map-legend .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; box-sizing: border-box; box-shadow: 0 0 0 1px var(--line); }
 @media (max-width: 520px) { .pin { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; } }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 1.2rem; }
 

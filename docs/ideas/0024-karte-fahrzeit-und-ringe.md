@@ -21,17 +21,18 @@ ab Duisburg einfärben, (2) Ringe in Luftlinie um Duisburg. So sieht man auf ein
   Kein `localStorage`. Bleibt beim Filterwechsel und beim Wechsel List ↔ Map erhalten.
 
 **Fahrzeit-Färbung**
-- Wenn an, bekommt jeder Pin die Farbe seiner Autofahrzeit-Stufe: ≤ 30 min, ≤ 60 min, ≤ 90 min,
-  > 90 min. Die Skala reicht von nah (kräftig) bis fern (blass) oder ist eine gut unterscheidbare
-  sequenzielle Reihe, auf der Karte in hell und dunkel lesbar. Pins ohne Fahrzeit sind grau.
+- Wenn an, bekommt jeder Pin die Farbe seiner Autofahrzeit-Stufe (sequenziell, nah = dunkel):
+  ≤ 30 min `#3b0f70`, ≤ 60 min `#8c2981`, ≤ 90 min `#de4968`, > 90 min `#fe9f6d`.
+  Pins ohne Fahrzeit sind grau `#9a9a9a`. Heller Rand und Schatten wie bei 0020 bleiben.
 - Die Status-Form aus Idee 0020 (voll, Ring, Kreuz) bleibt erhalten. Nur die Farbe ersetzt das Orange.
   Aus = wieder Orange.
-- Legende unter der Karte zeigt bei „an“ zusätzlich die vier Stufen mit Farbe.
+- Legende unter der Karte zeigt bei „an“ zusätzlich die vier Stufen mit Farbe: „≤ 30 min“,
+  „≤ 60 min“, „≤ 90 min“, „> 90 min“ (in allen Sprachen gleich), davor „Drive time:“ (DE „Fahrzeit:“).
 - Das Hover-Label zeigt zusätzlich die Fahrzeit („🚗 0:45“).
 
 **Ringe**
 - Wenn an, erscheinen gestrichelte Kreise (`L.circle`, Radius in Metern) um Duisburg Hbf bei
-  25, 50, 100 und 150 km Luftlinie. Jeder Ring hat eine kleine Beschriftung „25 km“ usw., die
+  25, 50, 100 und 150 km Luftlinie: Linie `#444` (dunkles Theme `#ddd`), 1,5 px, Strich 6/4, ohne Füllung. Jeder Ring hat eine kleine Beschriftung „25 km“ usw., die
   bei jedem Zoom lesbar bleibt.
 - Die Ringe sind nicht klickbar (`interactive: false`) und blockieren keine Pins. Sie liegen unter den Pins.
 - Die Legende nennt sie „Straight-line distance“ (DE „Luftlinie“), damit sie niemand mit Fahr-km verwechselt.
@@ -41,7 +42,8 @@ ab Duisburg einfärben, (2) Ringe in Luftlinie um Duisburg. So sieht man auf ein
   Kein Fehler, auch wenn `drive=1`/`rings=1` im Link stehen.
 - `README.md` (Abschnitt Features / teilbare Links) um die zwei Ebenen und die Parameter ergänzen.
 - Im Browser geprüft: beide Umschalter an/aus, Link mit `drive=1&rings=1` öffnet sie direkt, 375 px
-  ohne horizontales Scrollen. Ergebnis im Bericht.
+  ohne horizontales Scrollen. Ergebnis im Bericht. Ist kein Browser verfügbar, im Bericht „im Browser nicht geprüft“ vermerken. Das ist kein Grund für Rot.
+- Falls Idee 0019 (FR/ES) schon umgesetzt ist: neue Texte auch in `fr` und `es`. Sonst nur `en` und `de`.
 - `npm run build` grün.
 
 ## Offene Fragen

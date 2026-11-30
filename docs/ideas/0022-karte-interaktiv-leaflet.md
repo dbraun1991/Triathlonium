@@ -1,6 +1,6 @@
 # 0022: Interaktive Karte mit Leaflet (Zoom, Verschieben)
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: In Arbeit (Runner, 2026-12-01 00:46) · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („make the map interactionable“; Wahl: Leaflet + Live-OSM-Kacheln, kein Clustering)
 Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), agents.md, README.md
 Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 teilweise abgelöst, Bild bleibt Offline-Fallback
@@ -15,7 +15,7 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
 ## Akzeptanzkriterien
 
 **Abhängigkeit und Laden**
-- `leaflet` steht in `dependencies` mit exakter Version (kein `^`), aktuelle stabile 1.9.x. Kein CDN.
+- `leaflet` steht in `dependencies` mit exakter Version (kein `^`): `1.9.4`. Kein CDN.
 - Leaflet (JS und `leaflet/dist/leaflet.css`) wird per dynamischem `import()` erst geladen, wenn der
   Map-Reiter geöffnet wird. `npm run build` erzeugt dafür einen eigenen Chunk. Leaflet und
   Leaflet-CSS liegen nicht im Haupt-Chunk. Der Haupt-Chunk wächst nur um den Lade- und Fallback-Code,
@@ -60,7 +60,7 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
   Ansicht (Bild + Prozent-Pins mit `geo.x/y`, `HOME_PIN`, Hover-Label, Klick → Detail). Das ist
   der heutige `renderMap`, der dafür erhalten bleibt. Kein JS-Fehler, keine leere Fläche.
 - Beides im Browser geprüft: Kachel-Requests blockiert → Bild sichtbar, Leaflet-Chunk blockiert →
-  statische Ansicht. Ergebnis im Bericht.
+  statische Ansicht. Ergebnis im Bericht. Ist kein Browser verfügbar, im Bericht „im Browser nicht geprüft“ vermerken. Das ist kein Grund für Rot.
 
 **Aufräumen und Doku**
 - `public/map-nrw.jpg`, `scripts/mkmap.py`, `HOME_PIN` und `geo.x/y` bleiben (Fallback).
@@ -71,6 +71,8 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
   (Zeile zu `locations.json`/Kartenbild) auf den neuen Stand bringen.
 - Im Browser geprüft (z. B. headless Chrome): Zoom ins Ruhrgebiet trennt die Pins, Klick öffnet den
   Dialog, Filterwechsel behält den Zoom, 375 px ohne horizontales Scrollen. Ergebnis im Bericht.
+  Ist kein Browser verfügbar, im Bericht „im Browser nicht geprüft“ vermerken. Das ist kein Grund für Rot.
+- Falls Idee 0019 (FR/ES) schon umgesetzt ist: neue Texte auch in `fr` und `es`. Sonst nur `en` und `de`.
 - `npm run build` grün.
 
 ## Offene Fragen

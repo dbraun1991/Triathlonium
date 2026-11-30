@@ -2,7 +2,7 @@
 
 Status: Agent Ready · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („please always travel times by car“)
-Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
+Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), data/2026.json, data/2027.json (nur `note`), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [ADR-0022](../adrs/0022-travel-time-by-car.md), Zugwert bleibt in der Basisdatei und wird nur umgehängt · Idee 0009 — gelöst: verworfen, durch diese Idee ersetzt
 Hängt ab von: Idee 0015 (i18n `t()`, dieselben Dateien)
 
@@ -24,6 +24,8 @@ Regeln laut ADR-0022.
   sortiert nach Name, eingecheckt. Der Runner führt das Skript einmal aus und checkt die Datei ein.
 - Plausibilitätscheck im Bericht: drei Stichproben (z. B. Moers, Aachen, Bielefeld) mit km und
   Minuten. Kein Wert über 4 h, IRONMAN 70.3 Duisburg unter 20 min.
+- Ist OSRM nicht erreichbar oder liefert Fehler: nichts raten, zurücksetzen, `Klärung nötig` mit der
+  Fehlermeldung.
 
 **build-data**
 - `travel` = Autowert aus `travel-car.json`: `{ km, minutes, text: null }`. Der Text wird erst im
@@ -39,20 +41,26 @@ Regeln laut ADR-0022.
   liefert `train` mit, damit API und statisches JSON dieselbe Form haben. Keine `db:*`-Skripte ausführen.
 
 **Oberfläche**
-- Karten und Kalender-/Tagesdialog zeigen die Fahrzeit als „🚗 62 km · 0:45“ (aus km/minutes
-  formatiert, über `t()` EN/DE).
+- Überall, wo heute die Fahrzeit steht (Karten, Tagesdialog), steht sie als „🚗 62 km · 0:45“.
+  Das Format ist in EN und DE gleich und wird aus km/minutes erzeugt. Fehlt der Wert: „—“ wie bisher.
 - Filter „Max travel“ heißt jetzt „Max drive“ (DE „Max. Fahrzeit (Auto)“). Gleiche Spanne 30–240 min,
   Stufen und URL-Parameter `travel` unverändert. Sortierung „Travel“ nach Autominuten.
-- Detaildialog: Zeile „By car“ mit den Autowerten. Darunter „By train“ mit dem Zugtext wörtlich
+- Detaildialog: Die bisherige Zeile „From Duisburg“ heißt „By car“ (DE „Mit dem Auto“) und zeigt
+  „62 km · 0:45“. Darunter steht „By train“ (DE „Mit dem Zug“) mit dem Zugtext wörtlich
   (deutsch, ADR-0010), nur wenn vorhanden.
+- Die Sortieroption „Travel“ behält ihren Namen und sortiert nach Autominuten.
 - i18n-Check grün.
 
 **Doku und Aufräumen**
-- Idee 0009 ist auf „Verworfen“ gesetzt (macht die Hauptsitzung). Der Satz „Travel time from
-  Duisburg not filled in.“ fliegt aus den `note`s der drei betroffenen Events.
+- Der Satz „Travel time from Duisburg not filled in.“ bzw. „; travel time from Duisburg not filled
+  in.“ fliegt aus den drei `note`s (`data/2026.json` Menden und Wuppertal, `data/2027.json` Enni
+  Moers). Der Rest der Notiz bleibt (in 2027 endet sie dann mit „Distances and fee not researched.“).
+  Kein `changed` setzen (ADR-0019: nur Notiz).
 - `agents.md` (Datenfluss, Modultabelle mit `car-times.mjs`, Hinweis, das Skript nie ungefragt auszuführen,
-  außer beim Hinzufügen neuer Orte) und `README.md` (Datenquellen, Fahrzeit = Auto ab Duisburg Hbf,
+  außer beim Hinzufügen neuer Orte. Im Abschnitt „Adding or updating dates“ einen Schritt ergänzen: neues Event → Koordinaten in `locations.json` und `car-times.mjs` laufen lassen) und `README.md` (Datenquellen, Fahrzeit = Auto ab Duisburg Hbf,
   ohne Verkehr, OSRM/OSM-Attribution) auf den neuen Stand bringen.
+- Im Browser geprüft: Karte, Filter „Max drive“, Detail mit beiden Zeilen. Ist kein Browser verfügbar, im Bericht „im Browser nicht geprüft“ vermerken. Das ist kein Grund für Rot.
+- Falls Idee 0019 (FR/ES) schon umgesetzt ist: neue Texte auch in `fr` und `es`. Sonst nur `en` und `de`.
 - `npm run build` grün.
 
 ## Offene Fragen

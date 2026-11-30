@@ -72,6 +72,16 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .chips { display: flex; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 14px; }
 .chip[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.filters-toggle { display: none; }
+/* Idea 0014: on phones only view, year and a "Filters" toggle stay sticky; the filter row folds. */
+@media (max-width: 520px) {
+  .filters-toggle { display: inline-block; font-weight: 600; }
+  .toolbar:not(.open) .row-filters { display: none; }
+  .toolbar { gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .row-main { gap: 6px 10px; }
+  .seg { padding: 2px; } .seg button { padding: 4px 13px; }
+  .filters-toggle { padding: 3px 12px; }
+}
 .checked { margin: 0; font-size: .78rem; color: var(--muted); }
 .field { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
 .field output { min-width: 4.5em; color: var(--text); font-variant-numeric: tabular-nums; }

@@ -37,6 +37,10 @@ function render() {
     : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
+  // Idea 0014: the mobile "Filters" button counts every active filter separately.
+  const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < 240 ? 1 : 0)
+    + (state.maxFee < 150 ? 1 : 0) + (state.q.trim() ? 1 : 0);
+  $('#filters-toggle').textContent = n ? `Filters (${n})` : 'Filters';
 }
 
 function countdown() {
@@ -101,6 +105,11 @@ $('#fee').addEventListener('input', (e) => {
   state.maxFee = +e.target.value;
   $('#fee-out').textContent = state.maxFee >= 150 ? 'any' : `≤ ${state.maxFee} €`;
   render();
+});
+// Idea 0014: on narrow screens the filter row folds away; the state is not stored.
+$('#filters-toggle').addEventListener('click', (e) => {
+  const open = $('.toolbar').classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', open);
 });
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 $('#theme').addEventListener('click', () => {

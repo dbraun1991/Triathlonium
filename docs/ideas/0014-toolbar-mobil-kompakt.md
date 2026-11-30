@@ -1,6 +1,6 @@
 # 0014: Toolbar auf dem Handy kompakter
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-01
 Quelle: Runner, 2026-11-30, bei Idee 0010 (docs/design-review.md, Befund 2, mittel)
 Berührt: index.html, src/main.js, src/style.css
 Konflikte: –
@@ -31,4 +31,23 @@ Nachtrag Runner, 2026-12-01: Seit Idee 0012 (Schieber „Max fee“) ist die Too
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01.
+
+- `index.html`: Knopf `#filters-toggle` („Filters“, `aria-expanded`, `aria-controls="filters"`) in der
+  Zeile mit Ansicht/Jahr; Filterzeile bekommt `id="filters"`.
+- `src/main.js`: Klick klappt `.toolbar.open` und setzt `aria-expanded` (nicht gespeichert);
+  `render()` zählt aktive Filter einzeln (Chips inkl. New only, Max travel ≠ any, Max fee ≠ any,
+  nicht leere Suche) → „Filters (n)“.
+- `src/style.css`: Knopf nur bei ≤ 520 px sichtbar; dort ist die Filterzeile ohne `.open`
+  ausgeblendet, und Toolbar-Abstände sowie Segment-Knöpfe sind etwas kompakter (nur in diesem
+  Breakpoint, sonst bliebe sie bei 140 px).
+
+Prüfung (Headless Chrome per DevTools-Protokoll, gebauter Stand):
+- 375 px, eingeklappt und gescrollt: Toolbar 118 px (vorher 364 px), „Dates last checked“ bleibt sichtbar.
+- Aufgeklappt: alle Filter sichtbar (338 px), `aria-expanded="true"`.
+- Sprint + New only + Max travel 1:00 + Max fee 60 € + Suche „x“ → „Filters (5)“, auch zugeklappt.
+- Tastatur: Fokus auf dem Knopf, Enter öffnet, Leertaste schließt.
+- `localStorage` bleibt leer (Klappzustand nicht gespeichert).
+- Kein horizontales Scrollen bei 375 px. 1280 px: Knopf ausgeblendet, Filter sichtbar,
+  Toolbar-Höhe 171 px wie vorher.
+- `npm run build` grün.

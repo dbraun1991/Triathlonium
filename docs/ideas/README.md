@@ -67,6 +67,7 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
+| [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | feste Breite + playbackRate |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
 | [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |

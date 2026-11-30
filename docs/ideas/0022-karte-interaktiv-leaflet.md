@@ -1,6 +1,6 @@
 # 0022: Interaktive Karte mit Leaflet (Zoom, Verschieben)
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („make the map interactionable“; Wahl: Leaflet + Live-OSM-Kacheln, kein Clustering)
 Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), agents.md, README.md
 Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 teilweise abgelöst, Bild bleibt Offline-Fallback
@@ -74,7 +74,22 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
 
 ## Offene Fragen
 
-–
+- Runner, 2026-12-01: **Kriterium „der Haupt-Chunk wird nicht größer als vorher“ ist so nicht
+  erfüllbar** — umgesetzt, gemessen, zurückgesetzt, Lauf abgebrochen.
+  - Vorher: `index-*.js` 23,25 kB (gzip 8,11). Mit Leaflet per `import()`: Leaflet + CSS liegen
+    komplett im eigenen Chunk (`map-*.js` 151,5 kB, `map-*.css` 15,1 kB), aber `index-*.js` wird
+    25,33 kB (gzip 9,03), also +2,1 kB.
+  - Ursache: (1) Jeder dynamische `import()` bringt Vites Preload-Helfer (`vite:preloadError`, ≈1 kB)
+    in den Haupt-Chunk. (2) Der von den Kriterien verlangte Lade-/Rückfallcode in `main.js` und
+    Container/Legende in `views.js` (≈1 kB). Ein erster Versuch hatte zusätzlich einen gemeinsamen
+    Chunk `util.js`/`i18n.js` (7 kB) abgespalten; das ist gelöst (Hilfsfunktionen werden an `map.js`
+    übergeben).
+  - Möglichkeiten: (a) Kriterium als „Leaflet/Karten-Code nicht im Haupt-Chunk; Haupt-Chunk wächst
+    nur um den Ladecode (≈2 kB)“ lesen; (b) zusätzlich `build.modulePreload: false` in
+    `vite.config.js` (nicht in `Berührt`; spart nur den Helfer, ≈1 kB bleibt); (c) andere Grenze nennen.
+  - Entwurf liegt gitignoriert in `.runner/0022-entwurf.patch` + `.runner/0022-entwurf-map.js`
+    (Build grün, i18n 86 Schlüssel; im Browser noch nicht geprüft). `leaflet@1.9.4` ist noch in
+    `node_modules` installiert, aber nicht in `package.json`.
 
 ## Umsetzung
 

@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet, Zoom/Pan) | 7 | ADR-0021; nach 0015 und 0020 |
 | [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 3 neue Events | 3 | IRONMAN bleibt 0 km / 0:00 |
 
@@ -79,6 +78,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet) | 7 | Haupt-Chunk +2,1 kB durch `import()`-Helfer + Ladecode — Kriterium lockern? |
 
 ## Rohideen
 

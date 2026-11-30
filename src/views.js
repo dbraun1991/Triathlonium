@@ -17,18 +17,20 @@ const reg = (r) => soldOut(r) + regOpens(r);
 const fresh = (r) => (r.isNew ? '<span class="badge s-new">New</span>' : '');
 
 /** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
-export function renderList(rows, tba = []) {
+// `flat` (idea 0017, sort by fee/travel): one list without month headings, rows keep the given
+// order and each card names its date with the month ("Sun 3 May").
+export function renderList(rows, tba = [], flat = false) {
   if (!rows.length && !tba.length) return '<p class="empty">No races match these filters. 🏊💨</p>';
   const today = todayIso();
-  const byMonth = Map.groupBy(rows, (r) => parseDate(r.edition.date).getMonth());
-  return [...byMonth].map(([m, list]) => `
-    <section class="month"><h2>${MONTHS[m]}</h2>
+  const groups = flat ? (rows.length ? [[null, rows]] : []) : [...Map.groupBy(rows, (r) => parseDate(r.edition.date).getMonth())];
+  return groups.map(([m, list]) => `
+    <section class="month${flat ? ' flat' : ''}">${flat ? '' : `<h2>${MONTHS[m]}</h2>`}
     <div class="cards">${list.map((r) => `
       <button class="card ${r.edition.date < today ? 'past' : ''} ${cancelled(r) ? 'cancelled' : ''}" data-id="${esc(r.id)}">
         <time class="date"><b>${strike(r, parseDate(r.edition.date).getDate())}</b><small>${strike(r, fmtDate(r.edition.date, { weekday: 'short' }))}</small></time>
         <div class="body">
           <h3>${esc(r.name)}</h3>
-          <p class="where">${esc(r.location)} · ${fmtTravel(r.travel)} by train</p>
+          <p class="where">${flat ? `${strike(r, fmtDate(r.edition.date))} · ` : ''}${esc(r.location)} · ${fmtTravel(r.travel)} by train</p>
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>

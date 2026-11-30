@@ -70,7 +70,6 @@ flowchart TD
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
 | [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |
-| [0017](0017-sortierung.md) | Liste sortieren nach Datum/Preis/Fahrzeit | 4 | nach 0016 |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 3 neue Events | 3 | IRONMAN bleibt 0 km / 0:00 |
 
 ## In Arbeit
@@ -92,6 +91,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0017](0017-sortierung.md) | Liste sortieren (Datum/Preis/Fahrzeit) | 4 | 2026-12-01 · `#sort`, flache Liste, `sort=` im Link |
 | [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover | 6 | 2026-12-01 · sofortiges Label bei Hover/Fokus, klappt an Rändern nach innen |
 | [0016](0016-filter-im-link.md) | Ansicht und Filter im Link | 6 | 2026-12-01 · Query-Parameter inkl. `race`, `replaceState` |
 | [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | 6 | 2026-12-01 · „Filters (n)“-Knopf, 364 → 118 px |

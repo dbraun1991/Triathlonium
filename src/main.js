@@ -5,12 +5,12 @@ import { todayIso, parseDate, fmtDate, esc } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false, race: null };
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: 150, q: '', newOnly: false, race: null, sort: 'date' };
 let rows = [], events = [], defaultYear = null;
 
 // Idea 0016: view, year, filters and the open race live in the query string (shareable link).
 // Only values that differ from the default are written; replaceState adds no history entries.
-const CLASSES = ['sprint', 'short', 'middle'], SWIMS = ['pool', 'open-water'], VIEWS = ['list', 'calendar', 'map'];
+const CLASSES = ['sprint', 'short', 'middle'], SWIMS = ['pool', 'open-water'], VIEWS = ['list', 'calendar', 'map'], SORTS = ['date', 'fee', 'travel'];
 const travelLabel = (v) => (v >= 240 ? 'any' : `≤ ${v / 60 | 0}:${String(v % 60).padStart(2, '0')} h`);
 const feeLabel = (v) => (v >= 150 ? 'any' : `≤ ${v} €`);
 
@@ -24,6 +24,7 @@ function writeUrl() {
   if (state.maxFee < 150) p.push(['fee', state.maxFee]);
   if (state.q) p.push(['q', state.q]);
   if (state.newOnly) p.push(['new', 1]);
+  if (state.sort !== 'date') p.push(['sort', state.sort]);
   if (state.race) p.push(['race', state.race]);
   const qs = p.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
   history.replaceState(history.state, '', location.pathname + (qs ? `?${qs}` : ''));
@@ -41,6 +42,8 @@ function readUrl(years) {
   const fe = slider(u.get('fee'), 20, 150, 10); if (fe != null) state.maxFee = fe;
   state.q = u.get('q') ?? '';
   state.newOnly = u.get('new') === '1' && !$('#new-only').hidden;
+  if (SORTS.includes(u.get('sort'))) state.sort = u.get('sort');
+  $('#sort').value = state.sort;
   document.querySelectorAll('[data-class]').forEach((b) => b.setAttribute('aria-pressed', state.classes.has(b.dataset.class)));
   document.querySelectorAll('[data-swim]').forEach((b) => b.setAttribute('aria-pressed', state.swims.has(b.dataset.swim)));
   $('#new-only').setAttribute('aria-pressed', state.newOnly);
@@ -69,15 +72,29 @@ function filtered() {
     .sort((a, b) => a.edition.date.localeCompare(b.edition.date));
 }
 
-const tba = () => (state.year == null ? [] : tbaRows(events, state.year).filter(matches)
-  .sort((a, b) => a.edition.date.localeCompare(b.edition.date)));
+// Idea 0017: list order. Fee = cost.min, Travel = travel.minutes, ascending; missing values last;
+// ties and the missing ones by date.
+const SORT_KEY = { fee: (r) => r.cost?.min, travel: (r) => r.travel?.minutes };
+const byDate = (a, b) => a.edition.date.localeCompare(b.edition.date);
+function ordered(list) {
+  const key = SORT_KEY[state.sort];
+  if (!key) return [...list].sort(byDate);
+  return [...list].sort((a, b) => {
+    const x = key(a), y = key(b);
+    if (x == null || y == null) return x == null && y == null ? byDate(a, b) : x == null ? 1 : -1;
+    return x - y || byDate(a, b);
+  });
+}
+
+const tba = () => (state.year == null ? [] : ordered(tbaRows(events, state.year).filter(matches)));
 
 function render() {
   const list = filtered();
-  app.innerHTML = state.view === 'list' ? renderList(list, tba())
+  app.innerHTML = state.view === 'list' ? renderList(ordered(list), tba(), state.sort !== 'date')
     : state.view === 'map' ? renderMap(list, `${import.meta.env.BASE_URL}map-nrw.jpg`)
     : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
+  $('#sort-field').hidden = state.view !== 'list'; // idea 0017: list only
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
   // Idea 0014: the mobile "Filters" button counts every active filter separately.
   const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < 240 ? 1 : 0)
@@ -155,6 +172,7 @@ $('#filters-toggle').addEventListener('click', (e) => {
   const open = $('.toolbar').classList.toggle('open');
   e.currentTarget.setAttribute('aria-expanded', open);
 });
+$('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.target.value) ? e.target.value : 'date'; render(); });
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

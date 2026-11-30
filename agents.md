@@ -60,7 +60,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | Path | Role | ADR |
 |------|------|-----|
 | `index.html` | Hero markup, toolbar, `#app`, detail `<dialog>` | 0002, 0008 |
-| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), URL query state (`view year dist swim travel fee q new race`, `replaceState`), event wiring, initial data load | 0002, 0007, 0012 |
+| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), URL query state (`view year dist swim travel fee q new sort race`, `replaceState`), event wiring, initial data load | 0002, 0007, 0012 |
 | `src/views.js` | `renderList`, `renderCalendar`, `renderMap`, `renderDetail` — return HTML strings | 0007, 0018 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
 | `src/util.js` | Date/cost/travel formatting, `esc()` | — |

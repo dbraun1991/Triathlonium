@@ -1,6 +1,6 @@
 # 0017: Liste sortieren nach Datum, Preis oder Fahrzeit
 
-Status: Agent Ready · Value: 4 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 4 · Stand: 2026-12-01
 Quelle: User, 2026-12-01
 Berührt: index.html, src/main.js, src/views.js, src/style.css, agents.md
 Konflikte: –
@@ -32,4 +32,27 @@ Wer das günstigste oder das nächstgelegene Rennen sucht, will die Liste danach
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-01.
+
+- `index.html`: `<label class="field" id="sort-field">Sort <select id="sort">` (Date / Fee / Travel)
+  in der Filterzeile hinter der Suche — auf dem Handy also unter „Filters“ (die eingeklappte
+  Toolbar aus Idee 0014 bleibt bei 118 px).
+- `src/main.js`: `ordered()` sortiert nach Datum oder aufsteigend nach `cost.min` / `travel.minutes`,
+  fehlende Werte ans Ende, Gleichstand und Leerwerte nach Datum; gilt für Liste und TBA-Gruppe.
+  `#sort-field` nur in der Listenansicht sichtbar. URL-Parameter `sort=fee|travel` in
+  `writeUrl`/`readUrl` (ungültig → ignoriert). Kein `localStorage`.
+- `src/views.js`: `renderList(rows, tba, flat)` — bei Fee/Travel ohne Monatsüberschriften; jede
+  Karte nennt dann das Datum in der Ortszeile („Sun 20 Jun · Lage · 2:40 h by train“,
+  `fmtDate`-Standardformat, bei Absage durchgestrichen). TBA-Gruppe bleibt am Ende.
+- `src/style.css`: Stil für `#sort`, `[hidden]` für das Feld, Abstand der flachen Liste.
+- `agents.md`: Module Layout nennt die Sortierung und `sort`.
+
+Prüfung (Headless Chrome per DevTools-Protokoll, Werte gegen `events.json` geprüft):
+- Date: Monatsüberschriften wie bisher, URL sauber.
+- Fee: 33 Karten aufsteigend (27, 29, 30, 32, 34 …), 6 ohne Preis am Ende; nur Überschrift „Date TBA“;
+  TBA intern 25 … 65, dann 2 ohne Preis; URL `?sort=fee`.
+- Travel: aufsteigend (0, 25, 30 …), 2 ohne Fahrzeit am Ende; TBA 40 … 200, dann 1 ohne; `?sort=travel`.
+- Auswahl sichtbar in List, ausgeblendet in Calendar und Map.
+- Laden mit `?sort=fee` → Auswahl „fee“, flache Liste; `?sort=bogus` → Date, URL sauber.
+- `localStorage` nur `view`. 375 px: kein horizontales Scrollen, Toolbar eingeklappt 118 px.
+- `npm run build` grün.

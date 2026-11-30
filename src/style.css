@@ -85,6 +85,9 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .checked { margin: 0; font-size: .78rem; color: var(--muted); }
 .field { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
 .field output { min-width: 4.5em; color: var(--text); font-variant-numeric: tabular-nums; }
+#sort { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+#sort-field[hidden] { display: none; }
+.month.flat { margin-top: 20px; }
 .search { flex: 0 1 260px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 .icon-btn { border: 1px solid var(--line); background: var(--surface); width: 36px; height: 36px; border-radius: 50%; }
 #theme { position: absolute; right: 0; top: 50%; translate: 0 -50%; }

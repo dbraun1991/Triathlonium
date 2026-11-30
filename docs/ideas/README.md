@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover über einen Pin | 6 | nur CSS + Markup |
 | [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | feste Breite + playbackRate |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status per Form | 5 | nur CSS |
 | [0015](0015-sprachumschalter.md) | Sprachumschalter EN/DE | 5 | ADR-0020; nach 0016 und 0017 |
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0018](0018-karte-name-beim-hover.md) | Karte: Name beim Hover | 6 | 2026-12-01 · sofortiges Label bei Hover/Fokus, klappt an Rändern nach innen |
 | [0016](0016-filter-im-link.md) | Ansicht und Filter im Link | 6 | 2026-12-01 · Query-Parameter inkl. `race`, `replaceState` |
 | [0014](0014-toolbar-mobil-kompakt.md) | Toolbar auf dem Handy kompakter | 6 | 2026-12-01 · „Filters (n)“-Knopf, 364 → 118 px |
 | [0013](0013-kalender-renntage-sichtbar.md) | Kalender: Renntage am Wochenende farbig | 7 | 2026-12-01 · dunklere Distanztöne (≥ 5:1), Wochenende 5 % |

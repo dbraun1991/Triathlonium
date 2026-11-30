@@ -119,9 +119,23 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 /* ---------- map (ADR-0018) ---------- */
 .map { position: relative; max-width: 760px; margin: 20px auto 0; }
 .map img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
-.pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border-radius: 50%;
-  border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .45); cursor: pointer; background: var(--muted); transition: transform .12s; }
-.pin:hover, .pin:focus-visible { transform: scale(1.4); z-index: 3; outline: 2px solid #14202e; outline-offset: 1px; }
+.pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pin .dot { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .45); transition: transform .12s; } /* colour: .st-<status> */
+.pin:focus-visible { outline: none; z-index: 4; }
+.pin:focus-visible .dot { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: 1px; }
+/* Idea 0018: label shown at once on hover (mouse only) and keyboard focus; not scaled with the dot. */
+.pin-label { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; width: max-content; max-width: 200px;
+  padding: 4px 8px; border-radius: 8px; background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgb(0 0 0 / .25); font-size: .75rem; line-height: 1.3; text-align: left; pointer-events: none; }
+.pin-label b { display: block; font-size: .8rem; }
+.pin.lab-l .pin-label { left: -4px; translate: 0 0; } .pin.lab-r .pin-label { left: auto; right: -4px; translate: 0 0; }
+.pin.lab-b .pin-label { bottom: auto; top: calc(100% + 6px); }
+.pin:focus-visible .pin-label { display: block; }
+@media (hover: hover) {
+  .pin:hover { z-index: 4; } .pin:hover .dot { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: 1px; }
+  .pin:hover .pin-label { display: block; }
+}
 .st-confirmed { background: #1a9d5a; } .st-tentative { background: #d98a00; } .st-unverified { background: #5b6b7d; } .st-cancelled { background: #c0392b; }
 .home-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 2px; pointer-events: none; z-index: 2; }
 .home-pin b { font-size: 1.2rem; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5)); }

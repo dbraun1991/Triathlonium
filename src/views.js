@@ -85,7 +85,12 @@ const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
 export function renderMap(rows, img) {
   const pins = rows.filter((r) => r.geo).map((r) => {
     const label = esc(`${r.name}, ${r.location} — ${fmtDate(r.edition.date)} (${r.edition.status})`);
-    return `<button class="pin st-${esc(r.edition.status)}" data-id="${esc(r.id)}" style="left:${+r.geo.x}%;top:${+r.geo.y}%" title="${label}" aria-label="${label}"></button>`;
+    // Idea 0018: instant label on hover/focus instead of a native title; it folds inwards near
+    // the map edges (h: left/right/centre, v: below near the top) so it stays inside the map.
+    const h = r.geo.x < 30 ? 'lab-l' : r.geo.x > 70 ? 'lab-r' : '', v = r.geo.y < 25 ? 'lab-b' : '';
+    return `<button class="pin ${h} ${v}" data-id="${esc(r.id)}" style="left:${+r.geo.x}%;top:${+r.geo.y}%" aria-label="${label}">`
+      + `<span class="dot st-${esc(r.edition.status)}"></span>`
+      + `<span class="pin-label" aria-hidden="true"><b>${esc(r.name)}</b>${esc(r.location)} · ${esc(fmtDate(r.edition.date))}</span></button>`;
   }).join('');
   return `<figure class="map">
       <img src="${esc(img)}" alt="Map of North Rhine-Westphalia with one pin per race" width="659" height="651" />

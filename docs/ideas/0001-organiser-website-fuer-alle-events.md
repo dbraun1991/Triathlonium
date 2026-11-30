@@ -1,6 +1,6 @@
 # 0001: Organiser-Website für alle Events
 
-Status: In Arbeit (Runner, 2026-11-30 23:41) · Value: 6 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 6 · Stand: 2026-11-30
 Quelle: Hauptsitzung, Re-Check 2026-11-30 (docs/data-review.md)
 Berührt: data/organisers.json (neu), scripts/build-data.mjs, README.md, agents.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: URLs in eigener Datei `data/organisers.json`, Basisdatei bleibt unverändert (User, 2026-11-30)
@@ -34,4 +34,28 @@ Die sollen in die Daten, damit Nutzer und der nächste Re-Check sie direkt haben
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-11-30.
+
+- `data/organisers.json` (neu): 37 Einträge. Die 13 „Working organiser URLs“ aus
+  `docs/data-review.md` (mit `https://` ergänzt) plus die Veranstalter-`source_url`s aus
+  `data/2027.json`. Ausgelassen: Zeitung/Aggregator/Radio (Sassenberg die-glocke.de, Borken
+  running.life, IRONMAN Duisburg radioduisburg.de). Bei zwei Veranstalter-News-Artikeln nur die
+  Startseite genommen (Harsewinkel `trispeed.de/`, Köln `koeln-triathlon.com/`), Bochum nach der
+  data-review-Liste als Startseite.
+- `scripts/build-data.mjs`: liest `data/organisers.json` nach den Overlays; unbekannter Name →
+  Build-Fehler. Ein explizites `url` (in `new_events` oder `updates`) hat Vorrang; ein neues Event
+  ohne beides fällt wie bisher auf seine `source_url` zurück.
+- `README.md` (Tabelle „The data“) und `agents.md` (Data flow) nennen die Datei.
+
+Prüfung:
+- `npm run build` grün (46 Events).
+- `public/data/events.json`: jedes Event aus `organisers.json` hat genau diese `url` (Skript-Vergleich);
+  38 von 46 Events haben jetzt eine URL.
+- Unbekannter Name in einer Kopie der Daten → `organisers.json: unknown event "Gibtsnicht"`.
+- Vorrang: in einer Kopie `url` bei Enni-Triathlon Moers gesetzt → diese URL landet im Output.
+- `git diff data/triathlons-nrw-2026.json` leer.
+- Button im Detaildialog: `src/views.js:82` rendert ihn bei gesetztem `url`; im Browser nicht geprüft.
+
+Nicht abgedeckt (nicht in den Kriterien): ohne URL bleiben Aquarius-(Wo)Man, IRONMAN 70.3 Duisburg,
+Riesenbeck, Sassenberg, Siegburg, Borken, Minden und Sparkassen-Triathlon Dortmund — für Dortmund
+stünde `sparkassen-triathlon-dortmund.de` als `source_url` in `data/2026.json`.

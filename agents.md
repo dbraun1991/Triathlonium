@@ -34,6 +34,7 @@ repo variable `VITE_API_URL` to the Worker URL.
 ```
 data/triathlons-nrw-2026.json   spreadsheet export, events keyed by name (base, do not restructure)
 data/2026.json, data/2027.json  overlays: { year, updates{}, new_events{} }   (one file per year)
+data/organisers.json            { <event name>: organiser website url }  (overlay url wins)
         |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate)
         v
 public/data/events.json  (gitignored)      worker/seed.sql (gitignored)

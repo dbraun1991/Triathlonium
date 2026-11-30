@@ -40,12 +40,26 @@ for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort(
     if (events.has(name)) throw new Error(`${f}: "${name}" already exists`);
     const { date, status, source_url, note, url, edition, travel: t, ...rest } = n;
     events.set(name, {
-      id: slug(name), name, ...rest, url: url ?? source_url ?? null,
+      id: slug(name), name, ...rest, url: url ?? null, fallbackUrl: source_url ?? null,
       travel: t ? travel(t) : { text: null, km: null, minutes: null },
       cost: rest.cost ?? null, course: rest.course ?? {}, distances: rest.distances ?? {},
       editions: { [y]: { date: date ?? null, status, edition: edition ?? null, source_url: source_url ?? null, note: note ?? null } },
     });
   }
+}
+
+// Organiser websites (idea 0001): data/organisers.json = { <event name>: url }. Kept apart from
+// the base file, which stays untouched (ADR-0006). An explicit `url` in an overlay wins; a new
+// event without either falls back to its source_url.
+const organisers = JSON.parse(readFileSync('data/organisers.json', 'utf8'));
+for (const [name, url] of Object.entries(organisers)) {
+  const ev = events.get(name);
+  if (!ev) throw new Error(`organisers.json: unknown event "${name}"`);
+  if (!ev.url) ev.url = url;
+}
+for (const e of events.values()) {
+  if (!e.url && e.fallbackUrl) e.url = e.fallbackUrl;
+  delete e.fallbackUrl;
 }
 
 // Derived from the free-text swim venue (ADR-0012): pool | open-water | null.

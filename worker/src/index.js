@@ -52,6 +52,9 @@ export default {
     for (const r of ed.results)
       byId.get(r.event_id).editions[r.year] = {
         date: r.date, status: r.status, edition: r.edition_no, source_url: r.source_url,
+        // ADR-0017: only present when set, as in public/data/events.json
+        ...(r.registration_opens ? { registration_opens: r.registration_opens } : {}),
+        ...(r.sold_out ? { sold_out: true } : {}),
       };
     for (const r of di.results) {
       const d = { swim_km: r.swim_km, bike_km: r.bike_km, run_km: r.run_km };

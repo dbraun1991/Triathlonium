@@ -95,9 +95,12 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
    / "expected" / aggregator-only → `tentative` with a `note`.
 3. Never invent a date. If nothing is found, leave the year out.
 4. Put the edition number in `edition` when the source states it.
-5. Set `researched` in the overlay file to today's date.
-6. Run `npm run data:build` — it fails on unknown names or duplicate ids
-   or a missing/invalid `researched`.
+5. Record `registration_opens` (`YYYY-MM-DD`) only when the source states a fixed day
+   ("voraussichtlich" → `note` only), and `sold_out: true` when the organiser or a news
+   report says it is fully booked; say in `note` what is sold out (ADR-0017).
+6. Set `researched` in the overlay file to today's date.
+7. Run `npm run data:build` — it fails on unknown names or duplicate ids
+   or a missing/invalid `researched` / `registration_opens`.
 
 ## Features & Future Work
 

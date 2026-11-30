@@ -24,7 +24,8 @@
       "status": "confirmed",
       "source_url": "https://www.injoy-triathlon-hagen.de/",
       "edition": 35,
-      "note": "The date appears only in the organiser's event logo on the homepage, not in the text. Registration opens 1 Dec 2026."
+      "note": "The date appears only in the organiser's event logo on the homepage, not in the text. Registration opens 1 Dec 2026.",
+      "registration_opens": "2026-12-01"
     },
     "Steinfurter Volksbank Triathlon": {
       "date": "2027-05-23",
@@ -38,7 +39,8 @@
       "status": "confirmed",
       "source_url": "https://www.volkstriathlon.de/Home/Site1.html",
       "edition": 24,
-      "note": "Organiser first announced 22 May 2027, then moved it to Saturday 29 May 2027. Registration opens 23 Dec 2026, 12:00."
+      "note": "Organiser first announced 22 May 2027, then moved it to Saturday 29 May 2027. Registration opens 23 Dec 2026, 12:00.",
+      "registration_opens": "2026-12-23"
     },
     "Bonn Triathlon": {
       "date": "2027-06-06",
@@ -119,7 +121,8 @@
       "date": "2027-07-17",
       "status": "confirmed",
       "source_url": "https://moehnesee-triathlon.de/",
-      "note": "Organiser page lists it as \"Möhnesee Triathlon\" and reports 2027 as fully booked."
+      "note": "Organiser page lists it as \"Möhnesee Triathlon\" and reports 2027 as fully booked.",
+      "sold_out": true
     },
     "Sassenberger Triathlon": {
       "date": "2027-08-01",
@@ -138,7 +141,8 @@
       "date": "2027-08-22",
       "status": "confirmed",
       "source_url": "https://www.krefeld05.de/de/eventlocation/events/covestro-triathlon/",
-      "note": "Registration opens 1 Jan 2027. A week earlier than the aggregator forecast (29 Aug)."
+      "note": "Registration opens 1 Jan 2027. A week earlier than the aggregator forecast (29 Aug).",
+      "registration_opens": "2027-01-01"
     },
     "Menden Cross-Triathlon": {
       "date": "2027-08-28",
@@ -150,7 +154,8 @@
       "date": "2027-08-29",
       "status": "confirmed",
       "source_url": "https://www.radioduisburg.de/artikel/ironman-703-duisburg-2027-in-rekordzeit-ausverkauft-2753446",
-      "note": "Regular slots sold out within 24 hours of registration opening. Source is a news report."
+      "note": "Regular slots sold out within 24 hours of registration opening. Source is a news report.",
+      "sold_out": true
     },
     "Nibelungen-Triathlon": {
       "date": "2027-09-05",
@@ -188,7 +193,8 @@
       "status": "confirmed",
       "source_url": "https://www.triathlon-wesel.de/",
       "edition": 16,
-      "note": "Registration opens 1 Feb 2027, 12:00. Also hosts the NRW sprint championship and a shortened middle distance."
+      "note": "Registration opens 1 Feb 2027, 12:00. Also hosts the NRW sprint championship and a shortened middle distance.",
+      "registration_opens": "2027-02-01"
     },
     "Stadtwerke-Ratingen-Triathlon": {
       "date": "2027-09-12",

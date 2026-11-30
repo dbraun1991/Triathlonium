@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0007](0007-anmeldestart-und-ausgebucht.md) | Anmeldestart und „Sold out“ | 8 | ADR-0017 |
 | [0008](0008-kartenansicht-osm.md) | Kartenansicht (OSM) als dritter Reiter | 7 | ADR-0018, Vorbild ChristmasMarket |
 | [0010](0010-design-review.md) | Design-Review im echten Browser | 5 | wartet auf 0005, 0007, 0008; ändert keinen Code |
 | [0005](0005-date-tba-karten-anklickbar.md) | „Date TBA“-Karten anklickbar | 4 | Detaildialog mit Vorjahresdaten |
@@ -92,6 +91,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0007](0007-anmeldestart-und-ausgebucht.md) | Anmeldestart und „Sold out“ | 8 | 2026-11-30 · 4 Anmeldestarts, 2 ausgebucht; Badges in Liste/Kalender/Detail |
 | [0002](0002-status-cancelled.md) | Status „cancelled“ | 4 | 2026-11-30 · ITH-Hennesee 2026 abgesagt, durchgestrichen in Liste/Kalender/Detail |
 | [0003](0003-date-tba.md) | Undatierte Jahre als „Date TBA“ | 5 | 2026-11-30 · Gruppe am Listenende, 13 Events für 2027, Karten nicht anklickbar |
 | [0004](0004-dates-last-checked.md) | „Dates last checked“ über der Liste | 6 | 2026-11-30 · Zeile im Toolbar, `researched` über JSON und Worker/D1 |

@@ -1,6 +1,6 @@
 # 0007: Anmeldestart und „Sold out“ je Rennen
 
-Status: Agent Ready · Value: 8 · Stand: 2026-11-30
+Status: Umgesetzt · Value: 8 · Stand: 2026-11-30
 Quelle: User, 2026-11-30 (Re-Check fand viele Anmeldestarts und ausgebuchte Rennen)
 Berührt: scripts/build-data.mjs, migrations/0003_registration.sql (neu), worker/src/index.js, src/views.js, src/style.css, data/2027.json, agents.md, README.md
 Konflikte: ADR 0009 (Quellenregel) — gelöst: [ADR-0017](../adrs/0017-registration-opens-and-sold-out.md) folgt derselben Regel
@@ -37,4 +37,27 @@ soll sehen, wann die Anmeldung öffnet und was schon ausgebucht ist. Felder laut
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-11-30.
+
+- `scripts/build-data.mjs`: `registration()` prüft und übernimmt `registration_opens` (gültiges
+  `YYYY-MM-DD`) und `sold_out` (nur `true`) aus `updates` und `new_events`; die Felder stehen nur
+  dann in der Edition, wenn sie gesetzt sind. `seed.sql`: `editions` mit 8 Werten
+  (`registration_opens`, `sold_out` 1/NULL).
+- `migrations/0003_registration.sql` (neu): zwei `ALTER TABLE editions ADD COLUMN`.
+- `worker/src/index.js`: gibt beide Felder nur bei gesetztem Wert zurück — gleiche Form wie das JSON.
+- `data/2027.json`: `registration_opens` bei Hagen, Oelde, Covestro, Wesel; `sold_out: true` bei
+  IRONMAN 70.3 Duisburg und Möhnesee; Willich unverändert.
+- `src/views.js`: Badges „Sold out“ und „Registration opens Tue 1 Dec“ (nur wenn das Datum nach heute
+  liegt, `fmtDate`-Standardformat, über `esc()`) in Liste, Tagesdialog des Kalenders und Detaildialog;
+  Kalender-Tooltip mit „(sold out)“ wie bei „(cancelled)“.
+- `src/style.css`: `.s-soldout` (#6c3483) und `.s-reg` (#0f766e), weiße Schrift, in beiden Themes gleich.
+- `agents.md`: neuer Schritt 5 (Regeln aus ADR-0017), folgende Schritte umnummeriert.
+- `README.md`: Zeile in „The data“.
+
+Prüfung:
+- `npm run build` grün; `events.json` enthält genau die 6 Einträge; `seed.sql` hat die neuen Spalten.
+- In Datenkopien scheitert der Build bei `"1.12.2026"`, `sold_out: false` und `sold_out: "yes"`.
+- Worker mit Fake-D1: Edition mit Werten → `registration_opens` + `sold_out: true`; ohne → keine Schlüssel.
+- Ansichten in Node mit echten Daten: Liste 2× „Sold out“, 4× „Registration opens …“; Tagesdialog,
+  Detail und Kalender-Tooltip wie oben; vergangenes `registration_opens` erscheint nicht.
+- Im Browser nicht geprüft (Aussehen der Badges, dunkles Theme). `db:*` nicht ausgeführt.

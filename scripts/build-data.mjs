@@ -31,6 +31,14 @@ for (const [name, e] of Object.entries(base)) {
 const validIso = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
   && new Date(`${s}T00:00:00Z`).toJSON()?.slice(0, 10) === s;
 let researched = null;
+// ADR-0017: optional registration_opens (ISO date) and sold_out (only true), kept only when set.
+function registration(f, name, u) {
+  if (u.registration_opens != null && !validIso(u.registration_opens))
+    throw new Error(`${f}: "${name}" registration_opens is not a valid YYYY-MM-DD date`);
+  if (u.sold_out !== undefined && u.sold_out !== true)
+    throw new Error(`${f}: "${name}" sold_out may only be true`);
+  return { ...(u.registration_opens ? { registration_opens: u.registration_opens } : {}), ...(u.sold_out ? { sold_out: true } : {}) };
+}
 for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort()) {
   const o = JSON.parse(readFileSync(`data/${f}`, 'utf8'));
   const y = String(o.year);
@@ -41,18 +49,18 @@ for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort(
     if (!ev) throw new Error(`${f}: unknown event "${name}" in updates`);
     // ADR-0016: a cancellation needs a source that announces it.
     if (u.status === 'cancelled' && !u.source_url) throw new Error(`${f}: "${name}" is cancelled without source_url`);
-    ev.editions[y] = { date: u.date ?? null, status: u.status, edition: u.edition ?? null, source_url: u.source_url ?? null, note: u.note ?? null };
+    ev.editions[y] = { date: u.date ?? null, status: u.status, edition: u.edition ?? null, source_url: u.source_url ?? null, note: u.note ?? null, ...registration(f, name, u) };
     if (u.url) ev.url = u.url;
   }
   for (const [name, n] of Object.entries(o.new_events ?? {})) {
     if (events.has(name)) throw new Error(`${f}: "${name}" already exists`);
-    const { date, status, source_url, note, url, edition, travel: t, ...rest } = n;
+    const { date, status, source_url, note, url, edition, travel: t, registration_opens, sold_out, ...rest } = n;
     if (status === 'cancelled' && !source_url) throw new Error(`${f}: "${name}" is cancelled without source_url`);
     events.set(name, {
       id: slug(name), name, ...rest, url: url ?? null, fallbackUrl: source_url ?? null,
       travel: t ? travel(t) : { text: null, km: null, minutes: null },
       cost: rest.cost ?? null, course: rest.course ?? {}, distances: rest.distances ?? {},
-      editions: { [y]: { date: date ?? null, status, edition: edition ?? null, source_url: source_url ?? null, note: note ?? null } },
+      editions: { [y]: { date: date ?? null, status, edition: edition ?? null, source_url: source_url ?? null, note: note ?? null, ...registration(f, name, n) } },
     });
   }
 }
@@ -96,7 +104,7 @@ for (const e of list) {
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
     c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
-    sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url].map(q).join(', ')});`);
+    sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))
     sql.push(`INSERT INTO distances VALUES (${[e.id, k, d.swim_km, d.bike_km, d.run_km,
       d.bike_laps == null ? null : String(d.bike_laps), d.run_laps == null ? null : String(d.run_laps)].map(q).join(', ')});`);

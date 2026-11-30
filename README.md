@@ -35,6 +35,7 @@ generated from `data/` by `npm run data:build`.
 |------|----------|
 | `data/triathlons-nrw-2026.json` | 43 events from the original spreadsheet, keyed by event name |
 | `data/2027.json` | 2027 dates researched from organiser websites (31 confirmed, 2 tentative incl. 1 new event; last re-check 2026-11-30) |
+| `data/<year>.json` editions | may also carry `registration_opens` (date) and `sold_out: true` ([ADR-0017](docs/adrs/0017-registration-opens-and-sold-out.md)), shown as a badge |
 | `data/organisers.json` | Organiser website per event (event name → URL), shown as "Organiser website" in the detail view |
 | `docs/data-review.md` | Things a human should check — including a few spreadsheet dates that look wrong |
 

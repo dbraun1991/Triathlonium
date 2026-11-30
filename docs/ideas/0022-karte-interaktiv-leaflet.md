@@ -2,8 +2,8 @@
 
 Status: Agent Ready · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („make the map interactionable“; Wahl: Leaflet + Live-OSM-Kacheln, kein Clustering)
-Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), public/map-nrw.jpg (löschen), scripts/mkmap.py (löschen), agents.md, README.md
-Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 abgelöst
+Berührt: package.json, package-lock.json, src/map.js (neu), src/views.js, src/main.js, src/style.css, src/i18n.js, scripts/build-data.mjs (nur Kommentar), agents.md, README.md
+Konflikte: ADR 0002 (keine Laufzeit-Abhängigkeit) — gelöst: [ADR-0021](../adrs/0021-interactive-map-leaflet-osm-tiles.md), Ausnahme nur für die Karte · ADR 0018 (statisches Bild) — gelöst: von ADR-0021 teilweise abgelöst, Bild bleibt Offline-Fallback
 Hängt ab von: Idee 0015 (i18n `t()`, ändert dieselben Dateien), Idee 0020 (Pin-Formen, die hier übernommen werden)
 
 ## Idee
@@ -50,13 +50,22 @@ zoomen und verschieben kann. Regeln laut ADR-0021.
 - Legende unter der Karte wie bisher (Formen aus 0020), inkl. Hinweis „keine Rennen“ bei leerer Liste.
 - Zoom-Knöpfe haben übersetzte `title`/`aria-label` (EN/DE über `t()`). Der i18n-Check bleibt grün.
 - Dunkles Theme: Kacheln bleiben hell. Knöpfe, Label und Legende passen sich an.
-- Ohne Netz zu OSM bleibt die Karte grau, aber die Pins funktionieren, und die Seite hat keinen JS-Fehler.
+
+**Offline-Fallback (User, 2026-12-01: „keep the static image as offline fallback“)**
+- `public/map-nrw.jpg` liegt als `L.imageOverlay` auf `MAP_BOUNDS` **unter** den Kacheln. Laden die
+  Kacheln nicht (kein Netz, OSM gesperrt), ist NRW trotzdem zu sehen, nicht grau. Die Pins sitzen
+  auf dem Bild an der richtigen Stelle (Stichprobe: Duisburg-Home-Pin und zwei Rennen).
+- Schlägt das dynamische `import()` von Leaflet fehl, zeigt der Map-Reiter die bisherige statische
+  Ansicht (Bild + Prozent-Pins mit `geo.x/y`, `HOME_PIN`, Hover-Label, Klick → Detail). Das ist
+  der heutige `renderMap`, der dafür erhalten bleibt. Kein JS-Fehler, keine leere Fläche.
+- Beides im Browser geprüft: Kachel-Requests blockiert → Bild sichtbar, Leaflet-Chunk blockiert →
+  statische Ansicht. Ergebnis im Bericht.
 
 **Aufräumen und Doku**
-- `public/map-nrw.jpg`, `scripts/mkmap.py` und `HOME_PIN` (Prozentwerte) entfallen.
-  `MAP_BOUNDS` in `scripts/build-data.mjs` bleibt. Der Kommentar dort verweist auf ADR-0021 statt auf
-  `mkmap.py`. `geo.x/y` bleiben in Daten, Worker und D1 unverändert (keine Migration, keine `db:*`-Skripte).
-- `agents.md` (Modultabelle, Datenfluss, Zeile „map view (Leaflet + OSM)“ unter Future Work
+- `public/map-nrw.jpg`, `scripts/mkmap.py`, `HOME_PIN` und `geo.x/y` bleiben (Fallback).
+  `MAP_BOUNDS` in `scripts/build-data.mjs` bleibt und muss weiter zu `mkmap.py` passen. Der Kommentar
+  dort nennt zusätzlich ADR-0021 (Startansicht + Overlay). Daten, Worker und D1 bleiben unverändert.
+- `agents.md` (Modultabelle inkl. Rolle von Bild/`mkmap.py` als Fallback, Zeile „map view (Leaflet + OSM)“ unter Future Work
   streichen, Leaflet als einzige Laufzeit-Abhängigkeit unter Conventions) und `README.md`
   (Zeile zu `locations.json`/Kartenbild) auf den neuen Stand bringen.
 - Im Browser geprüft (z. B. headless Chrome): Zoom ins Ruhrgebiet trennt die Pins, Klick öffnet den

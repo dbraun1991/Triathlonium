@@ -1,8 +1,8 @@
 # ADR-0021: Interactive map with Leaflet and live OpenStreetMap tiles
 
 - Status: Accepted
-- Date: 2026-12-01
-- Supersedes: [ADR-0018](0018-map-view-static-osm-image.md) (static image, "no map library"; the Map tab itself stays)
+- Date: 2026-12-01 (revised the same day before implementation: static image kept as offline fallback)
+- Supersedes: [ADR-0018](0018-map-view-static-osm-image.md) in part ("no map library"; the static image stays as fallback)
 - Amends: [ADR-0002](0002-vanilla-js-no-framework.md) (one runtime dependency, for the map only)
 
 ## Context
@@ -22,15 +22,20 @@ also ruled out cluster bubbles: zooming is enough to separate pins.
   sensible zoom range.
 - Pins stay one per filtered race and open the existing detail dialog. They keep their pixel size
   while the map zooms. No clustering.
-- `public/map-nrw.jpg` and `scripts/mkmap.py` are removed. `MAP_BOUNDS` in `build-data` stays and
-  sets the initial view (all of NRW). `geo.lat/lon` are the pin positions. `geo.x/y` stay in the
-  data and D1 for now (no migration) but the frontend no longer uses them.
+- The static image `public/map-nrw.jpg` (and `scripts/mkmap.py`) **stays as the offline fallback**:
+  - It lies under the tile layer as a Leaflet image overlay on `MAP_BOUNDS`, so when tiles fail
+    to load or there is no network, NRW is still visible instead of grey.
+  - If Leaflet itself cannot be loaded (the dynamic import fails), the Map tab shows the old static
+    view from ADR-0018 (image + percent pins `geo.x/y`).
+- `MAP_BOUNDS` in `build-data` stays. It sets the initial view and the overlay bounds, and it must
+  still match `mkmap.py`. `geo.lat/lon` position the Leaflet pins.
 
 ## Consequences
 
 - Zoom, pan and pinch work, and the Ruhr area becomes readable.
-- The map now needs a network connection to OSM. Without one, the tiles are empty but the pins
-  and the rest of the site keep working.
+- Without a connection to OSM, the map falls back to the zoom-8 image: it is blurry when zoomed in,
+  but NRW and all pins stay usable.
+- Two map paths must be kept working (Leaflet and the static fallback).
 - A third-party request (OSM tile servers) on the Map tab. Visitors' IPs reach OSM.
 - Leaflet updates are our responsibility (pinned version, CSS imported from the package).
 

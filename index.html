@@ -60,10 +60,14 @@
         <input type="range" id="travel" min="30" max="240" step="15" value="240" />
         <output id="travel-out">any</output>
       </label>
-      <label class="field"><span data-i18n="filter.maxFee">Max fee</span>
-        <input type="range" id="fee" min="20" max="150" step="10" value="150" />
-        <output id="fee-out">any</output>
-      </label>
+      <!-- idea 0028: a div, not a label, so clicks on the bar chart do nothing -->
+      <div class="field fee-field" role="group" aria-labelledby="fee-label"><span id="fee-label" data-i18n="filter.maxFee">Max fee</span>
+        <span class="fee-track">
+          <span class="fee-hist" id="fee-hist" aria-hidden="true"></span>
+          <input type="range" id="fee" min="25" max="100" step="1" value="100" aria-labelledby="fee-label" />
+        </span>
+        <output id="fee-out" for="fee">any</output>
+      </div>
       <input class="search" id="q" type="search" placeholder="Search name or town…" aria-label="Search" data-i18n-placeholder="filter.search" data-i18n-aria="filter.searchAria" />
       <label class="field" id="sort-field"><span data-i18n="sort.label">Sort</span>
         <select id="sort">

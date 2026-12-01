@@ -57,4 +57,64 @@ Dasselbe Muster wie beim Startgeld (Idee 0028), jetzt für die Fahrzeit: ein kle
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.** Ergebnis der Prüfung: **es passt**, alle Grenzen sind eingehalten. Dafür
+wurde die Reihenfolge in der Filterreihe geändert (siehe unten).
+
+Geändert:
+- `src/main.js`:
+  - `renderFee` (Idee 0028) ist zu `renderBars()` verallgemeinert: eine Komponente für beide Regler,
+    mit optionalem Zusatzbalken „100+“.
+  - `renderSliders()` zählt bei jedem `render()` beide Diagramme. `matches(r, skip)` lässt jeweils
+    den eigenen Filter weg, also aktualisieren sich die Diagramme gegenseitig.
+  - Fahrzeit: `TRAVEL_MIN = 15`, `TRAVEL_BIN = 10`. `travelAny` ist die größte Autominute aller
+    Events, aufgerundet auf 30 (heute 158 → 180) und nach dem Laden gesetzt.
+  - 🚲 zählt zur ersten Klasse, Events ohne Zeit zählen nicht.
+  - Anzeige „≤ 0:47 h · 24 races“ (Einzahl `travelHitsOne`).
+  - Link: ganze Minuten, Werte ab 180 = any (nicht geschrieben), unter 15 → 15, Nicht-Zahlen ignoriert.
+  - Ein gemeinsamer `keydown` für Bild↑/↓: 5 € bzw. 10 min.
+- `index.html`:
+  - Das Fahrzeitfeld ist wie das Startgeld ein `div` mit Diagramm, `step=1`, `min=15`.
+  - Beide Regler stecken in einem Block `.ranges`, sodass sie immer in derselben Reihe stehen.
+  - **Suche und Sortierung stehen jetzt vor den Reglern** (vorher dahinter). So nimmt die erste
+    Reihe sie auf, und nur eine Reihe wird höher. Damit ändert sich auch die Tab-Reihenfolge:
+    Chips → Suche → Sortierung → Fahrzeit → Startgeld → Sprache.
+- `src/style.css`: Die Klassen sind auf `hist-field` / `hist-track` / `hist` verallgemeinert.
+  `#travel-out` ist 10em breit (fest, für „≤ 2:59 h · 46 carreras“), `#fee-out` bleibt 9em.
+  Auf dem Handy stehen die Regler untereinander.
+- `src/i18n.js`: `filter.travelMax` ersetzt durch `filter.travelHits` / `filter.travelHitsOne` in en/de/fr/es.
+- `README.md`: Feature-Zeile „Drive-time filter“.
+
+Test: `npm run build` grün (i18n 97 Schlüssel gleich).
+
+Geprüft (Chrome headless, `vite preview`, 2027):
+- **Toolbar-Höhe bei 1280 px**, verglichen mit vor Idee 0028 (EN/DE 182, FR/ES 221 px, gemessen
+  mit sichtbarem „New only“-Chip):
+  - ohne Chip: EN 193 (+11), DE 193 (+11), FR 193 (−28), ES 243 (+22)
+  - mit eingeblendetem Chip: EN 193, DE 193, ES 232 (+11)
+  - Grenze +28 überall eingehalten.
+  - Beide Regler liegen in derselben Reihe (Oberkante beide 681 px).
+  - Feldbreiten: Fahrzeit EN 322 / DE 391 px, Startgeld EN 297 / DE 341 px (wie nach 0028).
+  - Kein horizontales Scrollen.
+- **Handy 375 px** (ES, Filter aufgeklappt, hell und dunkel): Beide Spuren sind 300 px breit,
+  `scrollWidth` = 375.
+- **Screenshots** (beschrieben):
+  - Desktop ES hell: Reihe 2 = „Ordenar“, Fahrzeit mit Diagramm, Startgeld mit Diagramm; die Sprachen in Reihe 3 (wie vorher).
+  - Desktop FR dunkel: Reihe 2 = beide Regler + Sprachen.
+  - Handy dunkel: Label und Wert in einer Zeile, darunter Diagramm und Spur, beide Regler untereinander.
+- **Tastatur:**
+  - ← von any ergibt 179 (`?travel=179`).
+  - Bild↓ 169, Bild↑ 179.
+  - 20× Bild↓ endet bei 15 („≤ 0:15 h · 1 race“, nur IRONMAN 🚲).
+- **Link:**
+  - `travel=90` → 90 („24 races“)
+  - `240` und `180` → any (nicht geschrieben)
+  - `179` bleibt
+  - `5` → 15
+  - `abc` → any
+- **Diagramm:**
+  - 17 Klassen à 10 min (die letzte 175–180).
+  - Bei 45 min beginnt der Balken 45–55 genau an der Daumenmitte (298,8 px).
+  - Eine Startgeld-Änderung ändert die Fahrzeit-Balken (und umgekehrt, siehe Handy-Screenshot).
+- Idee 0026 ist noch nicht umgesetzt, darum gilt alles für das Auto.
+
+Nicht geprüft: echtes Touch-Gerät, Firefox/Safari (Daumenbreite).

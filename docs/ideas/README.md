@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0030](0030-anmeldestart-feld-mit-uhrzeit.md) | Feld „Anmeldung“ (Datum/Uhrzeit/unbekannt) in Tagesdialog + Detail | 8 | – |
 | [0031](0031-anmeldestart-recherche-2027.md) | Recherche Anmeldestart + Uhrzeit, Saison 2027 | 8 | nach 0030 |
 | [0032](0032-anmeldetermine-als-liste-uxcheck.md) | UI/UX-Prüfung: Anmeldetermine als Liste (Varianten + Empfehlung) | 8 | nach 0030, 0031; kein Code |
 | [0029](0029-fahrzeit-histogramm-minuten-regler.md) | Fahrzeit-Filter: Balkendiagramm + Regler in ganzen Minuten | 7 | nach 0023 und 0028; Runner prüft Passform |
@@ -95,6 +94,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0030](0030-anmeldestart-feld-mit-uhrzeit.md) | Feld „Anmeldung“ (Datum, Uhrzeit oder „unbekannt“) | 8 | 2026-12-01 · Fälle 1–5 im Browser geprüft (EN/DE), Uhrzeit Berlin in 3 Zeitzonen |
 | [0028](0028-startgeld-histogramm-euro-regler.md) | Startgeld-Filter: Balkendiagramm + Regler in ganzen Euro | 8 | 2026-12-01 · passt: Toolbar +11 px (EN/DE) / +22 px (FR/ES), Feld +30 px, Handy-Spur 300 px |
 | [0019](0019-sprachen-fr-es.md) | Französisch und Spanisch | 4 | 2026-12-01 · Tabellen maschinell übersetzt, Auswahl auf dem Handy |
 | [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet) | 7 | 2026-12-01 · eigener Chunk, Haupt-Chunk +2,08 kB, Offline-Rückfälle geprüft |

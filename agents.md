@@ -105,7 +105,8 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 3. Never invent a date. If nothing is found, leave the year out.
 4. Put the edition number in `edition` when the source states it.
 5. Record `registration_opens` (`YYYY-MM-DD`) only when the source states a fixed day
-   ("voraussichtlich" → `note` only), and `sold_out: true` when the organiser or a news
+   ("voraussichtlich" → `note` only); write `YYYY-MM-DDTHH:MM` (local time Europe/Berlin)
+   when the source also states the opening time (ADR-0024). Set `sold_out: true` when the organiser or a news
    report says it is fully booked; say in `note` what is sold out (ADR-0017).
 6. Set `changed` to today's date when you record a date for the first time, change its `date`
    or `status`, or add a new event (ADR-0019). Other edits (note, fees, edition number,

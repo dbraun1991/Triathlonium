@@ -1,4 +1,4 @@
-import { monthName, classLabel, esc, fmtDate, fmtTravel, fmtCost, fmtKm, parseDate, todayIso } from './util.js';
+import { monthName, classLabel, esc, fmtDate, fmtTravel, fmtCost, fmtKm, parseDate, todayIso, berlinInstant, fmtTime } from './util.js';
 import { t } from './i18n.js'; // all UI copy (ADR-0020); data stays as it is
 
 const badges = (r) => Object.keys(r.distances).map((k) => `<span class="dist d-${k}">${esc(classLabel(k))}</span>`).join('');
@@ -13,9 +13,32 @@ const cancelled = (r) => r.edition.status === 'cancelled';
 const strike = (r, html) => (cancelled(r) ? `<s>${html}</s>` : html);
 // ADR-0017: "Sold out" badge; registration hint only while the opening day is still ahead.
 const soldOut = (r) => (r.edition.sold_out ? `<span class="badge s-soldout">${esc(t('badge.soldOut'))}</span>` : '');
-const regOpens = (r) => (r.edition.registration_opens && r.edition.registration_opens > todayIso()
-  ? `<span class="badge s-reg">${esc(t('badge.regOpens', { date: fmtDate(r.edition.registration_opens) }))}</span>` : '');
+// ADR-0024: the badge stays date-only, also when the value carries a time.
+const regDay = (r) => r.edition.registration_opens?.slice(0, 10);
+const regOpens = (r) => (regDay(r) && regDay(r) > todayIso()
+  ? `<span class="badge s-reg">${esc(t('badge.regOpens', { date: fmtDate(regDay(r)) }))}</span>` : '');
 const reg = (r) => soldOut(r) + regOpens(r);
+// Idea 0030 / ADR-0024: "Registration" field, in this order: sold out, opens at date + time (still
+// ahead, to the minute), opens on date with time unknown (today or later), open since, unknown.
+// Not shown for "Date TBA" (last year's edition) and cancelled races.
+const REG_DATE = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
+function regField(r) {
+  const e = r.edition, v = e.registration_opens;
+  if (e.sold_out) return { text: t('badge.soldOut') };
+  if (!v) return { text: t('reg.unknown'), unknown: true };
+  const day = v.slice(0, 10);
+  if (v.includes('T')) {
+    const at = berlinInstant(v);
+    if (at > new Date()) return { text: t('reg.opensAt', { date: fmtDate(day, REG_DATE), time: fmtTime(at) }) };
+  } else if (day >= todayIso()) return { text: t('reg.opensDay', { date: fmtDate(day, REG_DATE) }) };
+  return { text: t('reg.openSince', { date: fmtDate(day, { day: 'numeric', month: 'short', year: 'numeric' }) }) };
+}
+const regValue = (f) => (f.unknown ? `<span class="reg-unknown">${esc(f.text)}</span>` : esc(f.text));
+const regLine = (r) => {
+  if (cancelled(r)) return '';
+  const f = regField(r);
+  return `<p class="reg-line${f.unknown ? ' reg-unknown' : ''}">${esc(t('reg.line', { value: f.text }))}</p>`;
+};
 // ADR-0019: isNew is set in main.js (changed === latest researched).
 const fresh = (r) => (r.isNew ? `<span class="badge s-new">${esc(t('badge.new'))}</span>` : '');
 const byTrain = (r) => esc(t('list.byTrain', { time: fmtTravel(r.travel) }));
@@ -122,7 +145,7 @@ export function renderDay(iso, list) {
   return `<form method="dialog"><button class="icon-btn close" aria-label="${esc(t('detail.close'))}">✕</button></form>
     <h2>${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
     <div class="day-list">${list.map((r) => `<button class="card" data-id="${esc(r.id)}">
-      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p></div></button>`).join('')}</div>`;
+      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>${regLine(r)}</div></button>`).join('')}</div>`;
 }
 
 /** `tbaYear`: r is last year's edition of a race with no date in tbaYear yet (idea 0005). */
@@ -143,6 +166,7 @@ export function renderDetail(r, tbaYear = null) {
     <dl>
       <dt>${esc(t('detail.from'))}</dt><dd>${esc(r.travel?.text ?? '—')}</dd>
       <dt>${esc(t('detail.fee'))}</dt><dd>${fmtCost(r.cost)}</dd>
+      ${tbaYear || cancelled(r) ? '' : `<dt>${esc(t('detail.reg'))}</dt><dd>${regValue(regField(r))}</dd>`}
       ${r.course?.swim ? `<dt>${esc(t('detail.swim'))}</dt><dd>${esc(r.course.swim)}${r.swim_type ? ` — ${esc(swimText(r))}` : ''}</dd>` : ''}
       ${r.course?.bike ? `<dt>${esc(t('detail.bike'))}</dt><dd>${esc(r.course.bike)}</dd>` : ''}
       ${r.course?.run ? `<dt>${esc(t('detail.run'))}</dt><dd>${esc(r.course.run)}</dd>` : ''}

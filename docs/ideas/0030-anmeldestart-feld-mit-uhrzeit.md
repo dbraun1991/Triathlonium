@@ -1,6 +1,6 @@
 # 0030: Feld „Anmeldung“ (Datum, Uhrzeit oder „unbekannt“) im Tagesdialog und Detail
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („bitte in der monats kachel (zoom) den anmeldetermin (datum & uhrzeit / unknown) als feld hinzufügen“; geklärt: gemeint sind Tagesdialog und Detail aus dem Kalender) · [ADR-0024](../adrs/0024-registration-opens-with-time.md)
 Berührt: scripts/build-data.mjs, src/views.js, src/util.js, src/i18n.js, src/style.css, agents.md, README.md
 Konflikte: ADR 0017 (nur Datum, nur als Badge) — gelöst: [ADR-0024](../adrs/0024-registration-opens-with-time.md)
@@ -56,4 +56,54 @@ Datenformat erlaubt dafür eine optionale Uhrzeit.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+Geändert:
+- `scripts/build-data.mjs`: `validRegOpens` lässt `YYYY-MM-DD` (wie bisher über `validIso`) oder
+  `YYYY-MM-DDTHH:MM` zu. Die Stunde muss 00–23 sein, die Minute 00–59, das Datum ein echtes Datum.
+  Sonst gibt es einen Abbruch mit derselben Art Meldung. Der Wert geht unverändert als String in JSON
+  und `seed.sql`; der Worker reicht ihn ebenfalls nur durch. Keine Migration, kein `db:*`.
+- `src/util.js`: `berlinInstant(iso)` rechnet eine Berliner Ortszeit in einen Zeitpunkt um
+  (Offset über `Intl`, auch bei Sommerzeit). `fmtTime(date)` gibt die Uhrzeit in Europe/Berlin
+  in der Locale aus.
+- `src/views.js`: `regField()` mit der Reihenfolge ausgebucht → ab Datum + Uhrzeit (minutengenau
+  in der Zukunft) → ab Datum (Uhrzeit unbekannt) (heute oder später) → offen seit → unbekannt.
+  - Detail: eigene `<dt>/<dd>` direkt nach „Entry fee“; „unknown“ gedämpft.
+  - Tagesdialog: Zeile `.reg-line` unter den Badges.
+  - Entfällt bei „Date TBA“ (`tbaYear`) und bei `cancelled`.
+  - Die Badge (ADR-0017) nutzt jetzt nur den Datumsteil (`slice(0, 10)`). Verhalten und Anzeige
+    bleiben gleich; ohne das wäre ein Wert mit Uhrzeit als ungültiges Datum erschienen.
+  - Alles über `esc()`.
+- `src/i18n.js`: `detail.reg`, `reg.line`, `reg.opensAt`, `reg.opensDay`, `reg.openSince`,
+  `reg.unknown` in en/de/fr/es. „Ausgebucht“ nutzt `badge.soldOut`.
+- `src/style.css`: `.reg-line`, `.reg-unknown` (gedämpft).
+- `agents.md`: Recherche-Schritt 5 mit `YYYY-MM-DDTHH:MM` und ADR-0024. Der ADR-Bereich stand schon auf 0001–0024.
+- `README.md`: Feature-Zeile „Registration field“.
+
+Test: `npm run build` grün (i18n 93 Schlüssel gleich).
+
+Geprüft:
+- **Validierung** (Werte vorübergehend in `data/2027.json`, danach `git checkout`):
+  - Abgelehnt: `2027-02-30`, `T24:00`, `T10:60`, `T9:00`, Leerzeichen statt `T`, `T10:00:00`.
+  - Angenommen: `T23:59`, `T00:00`.
+  - Die vier bestehenden Werte bauen unverändert.
+- **Im Browser** (Chrome headless, EN und DE, 2027):
+  - Fall 1 Detail BHTC Möhnesee: „Sold out“ / „Ausgebucht“.
+  - Fall 3 Hagen (heute, 2026-12-01): „opens Tue, 1 Dec 2026 (time unknown)“ /
+    „ab Di., 1. Dez. 2026 (Uhrzeit unbekannt)“.
+  - Fall 5 ELE: „unknown“ / „unbekannt“, gedämpft.
+  - Fall 4 und Fall 2 nur mit vorübergehenden lokalen Werten, nicht eingecheckt:
+    - Covestro `2026-11-15` → „open since 15 Nov 2026“ / „offen seit 15. Nov. 2026“.
+    - Wesel `2027-02-01T10:00` → „opens Mon, 1 Feb 2027, 10:00“ / „ab Mo., 1. Feb. 2027, 10:00 Uhr“.
+  - Tagesdialog 23. 5. 2027 (3 Rennen): je eine Zeile „Anmeldung: …“ unter den Badges (unbekannt / ab … / unbekannt). Screenshot gesehen.
+  - Die Zeile steht im Detail jeweils direkt nach „Entry fee“.
+  - „Date TBA“-Detail ohne Feld.
+- **Uhrzeit und Zeitzone:**
+  - Browser-Zeitzone Berlin, New York und Tokio: Wesel (Winter) und `2027-07-01T10:00` (Sommer)
+    zeigen immer „10:00“.
+  - `2026-12-01T00:01` → „open since“ (minutengenau vorbei).
+  - Die Badge zeigt nur das Datum.
+  - Umrechnung zusätzlich in Node mit TZ=UTC und New York geprüft, auch an den Sommerzeitgrenzen.
+- Abgesagte Rennen: In den Daten gibt es keines (2027). Der Ausschluss ist nur im Code geprüft, nicht im Browser.
+- Die Datumsformate kommen aus der Locale. en-GB setzt ein Komma nach dem Wochentag
+  („Tue, 1 Dec 2026“); das Beispiel in den Kriterien steht ohne Komma.

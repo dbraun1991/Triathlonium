@@ -39,10 +39,13 @@ function changed(f, name, u, researched) {
   if (u.changed > researched) throw new Error(`${f}: "${name}" changed ${u.changed} is after researched ${researched}`);
   return { changed: u.changed };
 }
-// ADR-0017: optional registration_opens (ISO date) and sold_out (only true), kept only when set.
+// ADR-0017: optional registration_opens and sold_out (only true), kept only when set.
+// ADR-0024: registration_opens is YYYY-MM-DD or YYYY-MM-DDTHH:MM (Berlin wall time, hour 00-23, minute 00-59).
+const validRegOpens = (s) => typeof s === 'string' && (validIso(s)
+  || (/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(s) && validIso(s.slice(0, 10))));
 function registration(f, name, u) {
-  if (u.registration_opens != null && !validIso(u.registration_opens))
-    throw new Error(`${f}: "${name}" registration_opens is not a valid YYYY-MM-DD date`);
+  if (u.registration_opens != null && !validRegOpens(u.registration_opens))
+    throw new Error(`${f}: "${name}" registration_opens is not a valid YYYY-MM-DD or YYYY-MM-DDTHH:MM value`);
   if (u.sold_out !== undefined && u.sold_out !== true)
     throw new Error(`${f}: "${name}" sold_out may only be true`);
   return { ...(u.registration_opens ? { registration_opens: u.registration_opens } : {}), ...(u.sold_out ? { sold_out: true } : {}) };

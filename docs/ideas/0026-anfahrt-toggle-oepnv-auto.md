@@ -1,9 +1,9 @@
 # 0026: Anfahrt umschaltbar — Auto (Standard) oder ÖPNV
 
-Status: Agent Ready · Value: 2 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 2 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („anfahrt toggle (öffi/auto) .. startpunkt bleibt gleich .. default bleibt auto“) · [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md)
 Berührt: scripts/transit-times.mjs (neu), data/travel-transit.json (neu), scripts/build-data.mjs, migrations/0007_transit.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/map.js, src/util.js, src/i18n.js, src/style.css, index.html, agents.md, README.md
-Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt
+Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt · Idee 0034 (Regler als Min/Max-Bereich, Beschriftung ohne „Max“, `travelmin=`) · Idee 0029/0034 (Events ohne Fahrzeit bleiben sichtbar) · Idee 0027/0037 (Tabellenspalte Travel, Filter in km)
 Hängt ab von: Idee 0023 (Autozeiten, `travel`-Feld, Detailzeilen), Idee 0024 (Karten-Färbung, folgt dem Modus), Idee 0025 (Home-Konstante)
 
 ## Idee
@@ -97,7 +97,22 @@ die Autozeiten (Regeln laut ADR-0023).
 
 ## Offene Fragen
 
-–
+- **Runner, 2026-12-01:** Seit heute sind 0034 (Min/Max-Regler) und 0037 (Tabellenfilter in km) umgesetzt.
+  Die Kriterien von 0026 widersprechen ihnen oder lassen offen, was gilt. Nichts geändert.
+  1. **Beschriftung:** 0026 verlangt „Max drive“ / „Max transit“ (DE „Max. Fahrzeit (Auto)“ / „Max. Fahrzeit (ÖPNV)“).
+     0034 hat die Feldbeschriftung bewusst ohne „Max“ gemacht: EN „Drive“, DE „Fahrzeit“.
+     Vorschlag: EN „Drive“ / „Transit“, DE „Fahrzeit“ / „ÖPNV-Zeit“, FR „Trajet“ / „Transports“, ES „Viaje“ / „Transporte“.
+  2. **Untergrenze:** Der Regler ist jetzt ein Bereich mit `travel=` und `travelmin=`. Gilt im ÖPNV-Modus beides für die
+     ÖPNV-Minuten? Was passiert mit einer gesetzten Untergrenze, wenn sie über dem neuen rechten Ende liegt?
+     Vorschlag: beide Grenzen gelten für den aktiven Modus und rasten am rechten Ende ein.
+     🚲 zählt in beiden Modi als 0 min (Regel aus 0034).
+  3. **Events ohne Wert:** 0026 sagt „fallen bei gesetztem Filter heraus (wie heute ohne Fahrzeit)“. **Heute** bleiben
+     Events ohne Fahrzeit aber **sichtbar** (0029/0034, wie beim Startgeld).
+     Welche Regel gilt im ÖPNV-Modus? Vorschlag: sichtbar wie heute, dann ist es überall gleich.
+  4. **Tabelle (0027/0037):** Die Spalte Travel zeigt „🚗 42 km · 0:35“, sortiert nach Auto-Minuten und filtert seit 0037
+     nach km. 0026 sagt dazu nichts. Folgt die Spalte dem Modus? Vorschlag: Zelle und Sortierung nach dem aktiven Modus
+     (ÖPNV „🚆 1:20 · 2×“). Der km-Filter bleibt ans Auto gebunden und gilt im ÖPNV-Modus weiter für die Straßen-km.
+     Alternative: im ÖPNV-Modus ausgeblendet.
 
 **Entschieden (User, 2026-12-01):** „ÖPNV zurückstellen oder leicht approx, der runner soll es zuerst
 über einen anderen dienst versuchen - low value“. Daraus: Value 5 → 2; erst Transitous, dann VRR EFA,

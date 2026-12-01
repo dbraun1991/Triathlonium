@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs (Fahrzeit-Radius?) | 5 | nur Bericht, keine Daten/kein Code |
 | [0040](0040-ausgebuchte-ausblenden.md) | Filter „Ausgebuchte und abgesagte ausblenden“ | 6 | Chip, Standard aus, `bookable=1` |
 | [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | Handy: Zeile 1, nur Flagge (User 2026-12-01) |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |

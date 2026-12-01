@@ -161,8 +161,8 @@ export function renderCalendar(rows, year) {
 
 // Static map (ADR-0018): pre-rendered OSM image, one pin per filtered race at the percent position
 // from build-data. Since ADR-0021 only the fallback when Leaflet cannot be loaded. HOME_PIN is
-// printed by scripts/mkmap.py.
-const HOME_PIN = { left: 25.59, top: 50.4 };
+// printed by scripts/mkmap.py: Duisburg-Neudorf 51.4260, 6.7910 (idea 0025, HOME in src/map.js).
+const HOME_PIN = { left: 25.99, top: 50.57 };
 const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
 export function renderMap(rows, img) {
   const pins = rows.filter((r) => r.geo).map((r) => {
@@ -176,7 +176,7 @@ export function renderMap(rows, img) {
   }).join('');
   return `<figure class="map">
       <img src="${esc(img)}" alt="${esc(t('map.alt'))}" width="659" height="651" />
-      <span class="home-pin" style="left:${HOME_PIN.left}%;top:${HOME_PIN.top}%" title="${esc(t('map.homeTitle'))}"><b>🏠</b><small>Duisburg</small></span>
+      <span class="home-pin lab-l" style="left:${HOME_PIN.left}%;top:${HOME_PIN.top}%" role="img" aria-label="${esc(`Duisburg-Neudorf — ${t('map.homeHint')}`)}"><b>🏠</b><span class="pin-label" aria-hidden="true"><b>Duisburg-Neudorf</b>${esc(t('map.homeHint'))}</span></span>
       ${pins}
       <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(t('map.contributors'))}</a></figcaption>
     </figure>

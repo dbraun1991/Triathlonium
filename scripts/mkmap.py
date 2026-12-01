@@ -16,7 +16,7 @@ W_LON, E_LON, N_LAT, S_LAT = 5.85, 9.47, 52.54, 50.31   # all of NRW
 OUT = 'public/map-nrw.jpg'
 CACHE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/triathlonium-osm-tiles')
 UA = 'Triathlonium static map build (open-source hobby project, low volume)'
-HOME = ('Duisburg Hbf', 51.4297, 6.7762)  # reference point of the travel times
+HOME = ('Duisburg-Neudorf', 51.4260, 6.7910)  # start of the car times (ADR-0022, idea 0025)
 
 
 def px(lat, lon):

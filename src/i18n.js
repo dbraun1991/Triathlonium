@@ -87,9 +87,9 @@ export const en = {
   'load.error': 'Could not load race data. Try reloading.',
 
   'map.alt': 'Map of North Rhine-Westphalia with one pin per race',
-  'map.homeTitle': 'Duisburg Hbf — travel times are from here',
+  'map.homeHint': 'Travel times start here', // idea 0025: hover label of the home pin
   'map.contributors': 'OpenStreetMap contributors',
-  'map.legendHome': '🏠 Duisburg (travel times)',
+  'map.legendHome': '🏠 Duisburg-Neudorf (travel times)',
   'map.none': ' — no races match these filters',
   'map.pinAria': '{name}, {location} — {date} ({status})',
   'map.zoomIn': 'Zoom in',
@@ -209,9 +209,9 @@ export const de = {
   'load.error': 'Renndaten konnten nicht geladen werden. Bitte neu laden.',
 
   'map.alt': 'Karte von Nordrhein-Westfalen mit einer Markierung pro Rennen',
-  'map.homeTitle': 'Duisburg Hbf — Ausgangspunkt der Anreisezeiten',
+  'map.homeHint': 'Startpunkt der Fahrzeiten',
   'map.contributors': 'OpenStreetMap-Mitwirkende',
-  'map.legendHome': '🏠 Duisburg (Anreise ab hier)',
+  'map.legendHome': '🏠 Duisburg-Neudorf (Fahrzeiten ab hier)',
   'map.none': ' — keine Rennen passen zu diesen Filtern',
   'map.pinAria': '{name}, {location} — {date} ({status})',
   'map.zoomIn': 'Vergrößern',
@@ -332,9 +332,9 @@ export const fr = {
   'load.error': 'Impossible de charger les courses. Veuillez recharger la page.',
 
   'map.alt': 'Carte de la Rhénanie-du-Nord-Westphalie avec un repère par course',
-  'map.homeTitle': 'Duisburg Hbf — point de départ des temps de trajet',
+  'map.homeHint': 'Point de départ des temps de trajet',
   'map.contributors': 'contributeurs OpenStreetMap',
-  'map.legendHome': '🏠 Duisburg (départ des trajets)',
+  'map.legendHome': '🏠 Duisburg-Neudorf (départ des trajets)',
   'map.none': ' — aucune course ne correspond à ces filtres',
   'map.pinAria': '{name}, {location} — {date} ({status})',
   'map.zoomIn': 'Zoomer',
@@ -454,9 +454,9 @@ export const es = {
   'load.error': 'No se pudieron cargar las carreras. Vuelve a cargar la página.',
 
   'map.alt': 'Mapa de Renania del Norte-Westfalia con un marcador por carrera',
-  'map.homeTitle': 'Duisburg Hbf — punto de partida de los tiempos de viaje',
+  'map.homeHint': 'Punto de partida de los tiempos de viaje',
   'map.contributors': 'colaboradores de OpenStreetMap',
-  'map.legendHome': '🏠 Duisburg (punto de partida)',
+  'map.legendHome': '🏠 Duisburg-Neudorf (punto de partida)',
   'map.none': ' — ninguna carrera coincide con estos filtros',
   'map.pinAria': '{name}, {location} — {date} ({status})',
   'map.zoomIn': 'Acercar',

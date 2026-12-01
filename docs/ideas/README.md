@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
-| [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |
 
 ## In Arbeit
@@ -90,6 +89,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | 2026-12-01 · beide Kartenvarianten, Pin unter den Rennpins |
 | [0027](0027-liste-als-tabelle.md) | Liste wahlweise als Tabelle | 5 | 2026-12-01 · sortier-/filterbare Spalten, Link-Zustand, sticky Kopf, 375 px im Container |
 | [0029](0029-fahrzeit-histogramm-minuten-regler.md) | Fahrzeit-Filter: Balkendiagramm + Regler in ganzen Minuten | 7 | 2026-12-01 · passt: beide Regler in einer Reihe, Toolbar max. +22 px; Suche/Sortierung jetzt vor den Reglern |
 | [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (OSRM, Rad-Regel ≤ 5 km) | 7 | 2026-12-01 · 45 Autowerte, IRONMAN 🚲, Zug nur noch im Detail |

@@ -72,7 +72,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
 | `scripts/car-times.mjs` | Run by hand, **never unprompted** — only when venues are added or their coordinates change: one OSRM route per venue from Duisburg-Neudorf (1 request/s), writes `data/travel-car.json`; venues ≤ 5 km straight-line are skipped (by bike). `HOME`/`BIKE_KM` = build-data | 0022 |
-| `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the Duisburg pin position; bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
+| `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the home pin position (Duisburg-Neudorf, idea 0025); bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
 | `public/map-nrw.jpg` | Committed NRW image: offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
 | `migrations/0001_init.sql` | D1 schema (`events`, `editions`, `distances`) | 0003 |
 | `.github/workflows/deploy-pages.yml` | Build + deploy to Pages | 0004 |

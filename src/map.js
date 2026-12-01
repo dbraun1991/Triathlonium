@@ -11,7 +11,9 @@ let t, esc, fmtDate;
 // bounds of the offline image overlay public/map-nrw.jpg (cropped exactly to them).
 const MAP_BOUNDS = L.latLngBounds([50.31, 5.85], [52.54, 9.47]);
 const MAX_BOUNDS = MAP_BOUNDS.pad(0.25); // a little room around NRW, not much more
-const HOME = [51.4297, 6.7762]; // Duisburg Hbf, reference point of the travel times
+// Idea 0025: home = Duisburg-Neudorf, start of the car times (ADR-0022) — the one place for it in the frontend.
+// (scripts/build-data.mjs and scripts/car-times.mjs hold the same point; views.js HOME_PIN = its % position.)
+export const HOME = [51.4260, 6.7910];
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 let map = null, pins = null, img = '';
@@ -52,10 +54,15 @@ function create(box) {
     minZoom: 7, maxZoom: 16,
     attribution: `© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(t('map.contributors'))}</a>`,
   }).addTo(map);
-  L.marker(HOME, {
-    interactive: false, keyboard: false,
-    icon: L.divIcon({ className: 'home-marker', html: '<b>🏠</b><small>Duisburg</small>', iconSize: [96, 24], iconAnchor: [12, 12] }),
+  // Idea 0025: only 🏠; name and hint as the pin label of idea 0018 on mouse hover. Below the race pins
+  // (zIndexOffset), not focusable, a click does nothing; on touch screens no label at all.
+  const homeText = `Duisburg-Neudorf — ${t('map.homeHint')}`;
+  const home = L.marker(HOME, {
+    interactive: true, keyboard: false, zIndexOffset: -1000, bubblingMouseEvents: true,
+    icon: L.divIcon({ className: 'home-marker', html: `<b role="img" aria-label="${esc(homeText)}">🏠</b>`, iconSize: [24, 24], iconAnchor: [12, 12] }),
   }).addTo(map);
+  if (matchMedia('(hover: hover)').matches)
+    home.bindTooltip(`<b>Duisburg-Neudorf</b>${esc(t('map.homeHint'))}`, { className: 'pin-tip', direction: 'auto', opacity: 1 });
   pins = L.layerGroup().addTo(map);
   if (keepView) { map.setView(keepView.center, keepView.zoom); keepView = null; } else map.fitBounds(MAP_BOUNDS);
   const el = map.getContainer();

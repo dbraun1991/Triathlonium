@@ -172,4 +172,4 @@ on the organiser sites. Car times by `scripts/car-times.mjs` to the venue.
   - Gelreman: organiser address on the Rijkerswoerdse Plassen.
 - **Swim type not detected** (`swim_type` is null, so these races disappear under the pool / open-water chips):
   High Tech (pond), Eibergen (river Berkel), Zutphen (Vispoortgracht), Wijchen and Geldrop (water not stated).
-  The regex in `build-data` knows only German water words; see idea 0046.
+  The regex in `build-data` knows only German water words; see idea 0047.

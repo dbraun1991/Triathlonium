@@ -84,7 +84,7 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
-| [0046](0046-schwimmart-niederlaendisch-fluss.md) | Schwimmart auch für Fluss/Teich/Gracht/NL-Begriffe erkennen | – | Runner, bei 0045 |
+| [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart auch für Fluss/Teich/Gracht/NL-Begriffe erkennen | – | Runner, bei 0045 |
 
 ## Umgesetzt
 

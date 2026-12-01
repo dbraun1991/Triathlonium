@@ -85,7 +85,7 @@ Geändert:
 
 Weitere Hinweise:
 - Tageslizenz steht in der `note`, wo der Veranstalter sie nennt: Gelreman, Stein.
-- Neue Rohidee **0046**: Die Schwimmart wird für Fluss, Teich, Gracht und niederländische Begriffe nicht erkannt
+- Neue Rohidee **0047** (zuerst 0046): Die Schwimmart wird für Fluss, Teich, Gracht und niederländische Begriffe nicht erkannt
   (High Tech, Eibergen, Zutphen).
 - Die Locatie-Seite von Geldrop wurde vom Berechtigungs-Classifier dieser Sitzung abgelehnt („Unsanctioned
   Communication“). Ich habe sie nicht anders abgerufen; deshalb hat Geldrop keine Venue.

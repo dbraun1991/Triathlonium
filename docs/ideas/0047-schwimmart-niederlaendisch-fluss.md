@@ -1,7 +1,7 @@
-# 0046: Schwimmart auch für Fluss, Teich, Gracht und niederländische Begriffe erkennen
+# 0047: Schwimmart auch für Fluss, Teich, Gracht und niederländische Begriffe erkennen
 
 Status: Rohidee · Value: – · Stand: 2026-12-01
-Quelle: Runner, 2026-12-01, bei Idee 0045
+Quelle: Runner, 2026-12-01, bei Idee 0045 (zuerst als 0046 angelegt; umbenannt, weil die Hauptsitzung 0046 parallel vergeben hat)
 Berührt: scripts/build-data.mjs (`swimType`)
 Konflikte: –
 Hängt ab von: –

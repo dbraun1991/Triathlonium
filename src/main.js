@@ -9,7 +9,8 @@ const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
 const FEE_ANY = 100, FEE_BIN = 5, TRAVEL_MIN = 15, TRAVEL_BIN = 10;
 const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false,
-  layout: 'cards', tsort: null, tdir: 'asc', tf: {} }; // idea 0027: list as table, its sort and column filters
+  layout: 'cards', tsort: null, tdir: 'asc', tf: {},
+  drive: false, rings: false }; // idea 0024: map layers // idea 0027: list as table, its sort and column filters
 let rows = [], events = [], defaultYear = null, researched = null;
 // Idea 0028: fee slider in whole euros from the cheapest known fee (rounded down to 5 €) to 100 € = any.
 let feeMin = 25;
@@ -63,6 +64,8 @@ function writeUrl() {
     if (state.tsort && state.tdir === 'desc') p.push(['tdir', 'desc']);
     for (const k of TABLE_COLS) if (state.tf[k]) p.push([`f.${k}`, state.tf[k]]);
   }
+  if (state.drive) p.push(['drive', 1]); // idea 0024
+  if (state.rings) p.push(['rings', 1]);
   if (state.race) p.push(['race', state.race]);
   if (state.langInUrl) p.push(['lang', getLang()]); // set once the visitor switched (ADR-0020)
   const qs = p.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
@@ -91,6 +94,7 @@ function readUrl(years) {
   $('#travel').value = Math.min(state.maxTravel, travelAny);
   $('#fee').value = state.maxFee;
   $('#q').value = state.q;
+  state.drive = u.get('drive') === '1'; state.rings = u.get('rings') === '1'; // idea 0024
   // Idea 0027: table layout, sort and column filters; invalid values are dropped.
   if (u.get('layout') === 'table') state.layout = 'table';
   if (TABLE_COLS.includes(u.get('tsort'))) { state.tsort = u.get('tsort'); state.tdir = u.get('tdir') === 'desc' ? 'desc' : 'asc'; }
@@ -236,9 +240,12 @@ const loadMap = () => (mapLoading ??= import('./map.js')
 function renderMapView(list) {
   if (mapFailed) { app.innerHTML = renderMap(list, MAP_IMG); return; }
   let box = app.querySelector('#lmap');
-  if (!box) { app.innerHTML = renderMapShell(list.length); box = app.querySelector('#lmap'); }
-  else app.querySelector('.map-legend').outerHTML = renderMapLegend(list.length);
-  if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate }); else loadMap();
+  // Idea 0024: the layer switches live in the Leaflet map; the static fallback ignores drive/rings.
+  const layers = mapMod ? { drive: state.drive, rings: state.rings } : {};
+  if (!box) { app.innerHTML = renderMapShell(list.length, layers); box = app.querySelector('#lmap'); }
+  else app.querySelector('.legends').innerHTML = renderMapLegend(list.length, layers);
+  if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate },
+    { ...layers, onToggle: (k, on) => { state[k] = on; render(); } }); else loadMap();
 }
 
 function render() {

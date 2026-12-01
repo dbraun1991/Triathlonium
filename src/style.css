@@ -282,3 +282,16 @@ footer { border-top: 1px solid var(--line); padding: 24px clamp(12px, 3vw, 32px)
   .rtable thead th:nth-child(2), .rtable thead td:nth-child(2) { z-index: 4; }
 }
 
+/* ---------- idea 0024: map layers (drive-time colours, distance rings) ---------- */
+.lmap { --ring: #444; }
+:root[data-theme='dark'] .lmap { --ring: #ddd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .lmap { --ring: #ddd; } }
+.lmap .home-ring { stroke: var(--ring); }
+.lmap .ring-label { width: max-content !important; translate: -50% -50%; font-size: .7rem; font-weight: 700; color: var(--ring);
+  text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; }
+.lmap .map-layers { background: var(--surface); color: var(--text); padding: 4px 8px; font-size: .78rem; display: grid; gap: 2px; }
+.lmap .map-layers label { display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+.lmap .map-layers input { margin: 0; accent-color: var(--accent); }
+.map-legend .swatch { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.map-legend .ring-swatch { width: 18px; height: 0; border-top: 2px dashed var(--muted); display: inline-block; }
+

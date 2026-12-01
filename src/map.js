@@ -16,13 +16,21 @@ const MAX_BOUNDS = MAP_BOUNDS.pad(0.25); // a little room around NRW, not much m
 export const HOME = [51.4260, 6.7910];
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-let map = null, pins = null, img = '';
+let map = null, pins = null, rings = null, img = '', layers = { drive: false, rings: false, onToggle: () => {} };
 
-/** Shows the map in `box` with one pin per row; keeps zoom and position when only rows change. */
-export function show(box, rows, onOpen, image, helpers) {
+// Idea 0024: drive-time colours (sequential, near = dark); by bike = nearest, no time = grey.
+export const DRIVE_STEPS = [[30, '#3b0f70'], [60, '#8c2981'], [90, '#de4968'], [Infinity, '#fe9f6d']];
+const driveColour = (tr) => (tr?.bike ? DRIVE_STEPS[0][1] : tr?.minutes == null ? '#9a9a9a' : DRIVE_STEPS.find(([m]) => tr.minutes <= m)[1]);
+const RING_KM = [25, 50, 100, 150];
+
+/** Shows the map in `box` with one pin per row; keeps zoom and position when only rows change.
+ *  `opts` (idea 0024): { drive, rings, onToggle(key, on) } for the two switchable layers. */
+export function show(box, rows, onOpen, image, helpers, opts = {}) {
   img = image; ({ t, esc, fmtDate } = helpers);
+  layers = { ...layers, ...opts };
   if (map && map.getContainer() !== box) destroy();
   if (!map) create(box);
+  setRings();
   setPins(rows, onOpen);
 }
 
@@ -31,7 +39,7 @@ export function destroy() {
   if (!map) return null;
   const view = { center: map.getCenter(), zoom: map.getZoom() };
   map.remove();
-  map = pins = null;
+  map = pins = rings = null;
   return view;
 }
 
@@ -64,10 +72,37 @@ function create(box) {
   if (matchMedia('(hover: hover)').matches)
     home.bindTooltip(`<b>Duisburg-Neudorf</b>${esc(t('map.homeHint'))}`, { className: 'pin-tip', direction: 'auto', opacity: 1 });
   pins = L.layerGroup().addTo(map);
+  // Idea 0024: ring labels in their own pane above the rings (overlay pane, 400) and below the pins (600).
+  map.createPane('ringLabels').style.zIndex = 450;
+  map.getPane('ringLabels').style.pointerEvents = 'none';
+  // Two layer switches, top right (the zoom buttons are top left); plain checkboxes, keyboard as usual.
+  const Layers = L.Control.extend({
+    onAdd() {
+      const box = L.DomUtil.create('div', 'leaflet-bar map-layers');
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', t('map.layersAria'));
+      box.innerHTML = [['drive', 'map.driveToggle'], ['rings', 'map.ringsToggle']].map(([k, key]) =>
+        `<label><input type="checkbox" data-layer="${k}"${layers[k] ? ' checked' : ''} /> ${esc(t(key))}</label>`).join('');
+      L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+      box.addEventListener('change', (e) => layers.onToggle(e.target.dataset.layer, e.target.checked));
+      return box;
+    },
+  });
+  new Layers({ position: 'topright' }).addTo(map);
   if (keepView) { map.setView(keepView.center, keepView.zoom); keepView = null; } else map.fitBounds(MAP_BOUNDS);
   const el = map.getContainer();
   el.addEventListener('click', () => map?.scrollWheelZoom.enable());
   el.addEventListener('mouseleave', () => map?.scrollWheelZoom.disable());
+}
+
+// Idea 0024: dashed straight-line circles around home, not interactive, under the pins.
+function setRings() {
+  if (rings) { rings.remove(); rings = null; }
+  if (!layers.rings) return;
+  rings = L.layerGroup(RING_KM.flatMap((km) => [
+    L.circle(HOME, { radius: km * 1000, className: 'home-ring', weight: 1.5, dashArray: '6 4', fill: false, interactive: false }),
+    L.marker([HOME[0] + km / 111.2, HOME[1]], { pane: 'ringLabels', interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'ring-label', html: `${km} km`, iconSize: null }) }),
+  ])).addTo(map);
 }
 
 function setPins(rows, onOpen) {
@@ -78,11 +113,14 @@ function setPins(rows, onOpen) {
     const marker = L.marker([r.geo.lat, r.geo.lon], {
       keyboard: true, riseOnHover: true,
       // Same inside as before, so the pin shapes of idea 0020 apply; fixed pixel size at every zoom.
-      icon: L.divIcon({ className: 'pin', html: `<span class="dot st-${esc(r.edition.status)}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
+      // Idea 0024: with "Drive time" on, the drive colour replaces the orange (--pin); shapes stay.
+      icon: L.divIcon({ className: 'pin', html: `<span class="dot st-${esc(r.edition.status)}"${layers.drive ? ` style="--pin:${driveColour(r.travel)}"` : ''}></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
     });
+    const drive = !layers.drive ? '' : r.travel?.bike ? ' · 🚲' : r.travel?.minutes == null ? ' · 🚗 —'
+      : ` · 🚗 ${r.travel.minutes / 60 | 0}:${String(r.travel.minutes % 60).padStart(2, '0')}`;
     // Label of idea 0018 as a Leaflet tooltip: opens at once on hover and on keyboard focus;
     // `auto` keeps it left/right inside the map, top/bottom is chosen when it opens.
-    marker.bindTooltip(`<b>${esc(r.name)}</b>${esc(r.location)} · ${esc(fmtDate(r.edition.date))}`,
+    marker.bindTooltip(`<b>${esc(r.name)}</b>${esc(r.location)} · ${esc(fmtDate(r.edition.date))}${drive}`,
       { className: 'pin-tip', direction: 'auto', opacity: 1, offset: [0, 0] });
     marker.on('tooltipopen', (e) => {
       const y = map.latLngToContainerPoint(marker.getLatLng()).y, h = map.getSize().y;

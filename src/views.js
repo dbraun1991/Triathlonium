@@ -184,12 +184,16 @@ export function renderMap(rows, img) {
 }
 
 /** Legend under both map variants: pin shapes of idea 0020, home pin, "no races" hint. */
-export const renderMapLegend = (n) =>
-  `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`;
+// Idea 0024: with the Leaflet layers on, the drive-time steps and the ring meaning are added.
+const LEGEND_DRIVE = [['#3b0f70', '≤ 30 min'], ['#8c2981', '≤ 60 min'], ['#de4968', '≤ 90 min'], ['#fe9f6d', '> 90 min']];
+export const renderMapLegend = (n, layers = {}) =>
+  `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`
+  + (layers.drive ? `<p class="map-legend"><span>${esc(t('map.legendDrive'))}</span>${LEGEND_DRIVE.map(([c, l]) => `<span><i class="swatch" style="background:${c}"></i>${l}</span>`).join('')}</p>` : '')
+  + (layers.rings ? `<p class="map-legend"><span><i class="ring-swatch"></i>${esc(t('map.legendRings'))}</span></p>` : '');
 
 /** Interactive map (ADR-0021): only the container and legend; src/map.js fills the container. */
-export const renderMapShell = (n) =>
-  `<div class="map lmap" id="lmap" role="region" aria-label="${esc(t('map.alt'))}"></div>${renderMapLegend(n)}`;
+export const renderMapShell = (n, layers) =>
+  `<div class="map lmap" id="lmap" role="region" aria-label="${esc(t('map.alt'))}"></div><div class="legends">${renderMapLegend(n, layers)}</div>`;
 
 /** Shown when a day has more than one race. */
 export function renderDay(iso, list) {

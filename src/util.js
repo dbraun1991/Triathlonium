@@ -7,7 +7,10 @@ export const classLabel = (k) => t(`class.${k}`);
 export const parseDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 export const fmtDate = (iso, opts = { weekday: 'short', day: 'numeric', month: 'short' }) =>
   parseDate(iso).toLocaleDateString(locale(), opts);
-export const fmtTravel = (t) => (t?.minutes == null ? '—' : `${Math.floor(t.minutes / 60)}:${String(t.minutes % 60).padStart(2, '0')} h`);
+// ADR-0022: travel = car from home. "62 km · 0:45", the same in every language; "—" when unknown.
+// Venues within cycling reach (travel.bike) are labelled by the caller.
+const hmm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+export const fmtDrive = (t) => (t?.minutes == null ? '—' : `${t.km != null ? `${t.km} km · ` : ''}${hmm(t.minutes)}`);
 export const fmtCost = (c) =>
   !c ? '—' : `${c.approx ? '~' : ''}${c.min === c.max ? c.min : `${c.min}–${c.max}`} €${c.surcharge_eur ? ` (+${c.surcharge_eur.join('/')})` : ''}`;
 export const fmtKm = (n) => (n == null ? '?' : n.toLocaleString(locale()));

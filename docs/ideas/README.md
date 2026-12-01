@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0029](0029-fahrzeit-histogramm-minuten-regler.md) | Fahrzeit-Filter: Balkendiagramm + Regler in ganzen Minuten | 7 | nach 0023 und 0028; Runner prüft Passform |
-| [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (Rad-nahe Events: „by bike“) | 7 | nach 0015 |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (OSRM, Rad-Regel ≤ 5 km) | 7 | 2026-12-01 · 45 Autowerte, IRONMAN 🚲, Zug nur noch im Detail |
 | [0032](0032-anmeldetermine-als-liste-uxcheck.md) | UX-Prüfung: Anmeldetermine als Liste | 8 | 2026-12-01 · Ergebnis: Empfehlung C (eigener Reiter), wartet auf User-Entscheidung — [Review](../registration-list-review.md) |
 | [0031](0031-anmeldestart-recherche-2027.md) | Recherche Anmeldestart 2027 | 8 | 2026-12-01 · 32/33 Seiten erreichbar, 15 Starts (10 mit Uhrzeit), 2× ausgebucht neu |
 | [0030](0030-anmeldestart-feld-mit-uhrzeit.md) | Feld „Anmeldung“ (Datum, Uhrzeit oder „unbekannt“) | 8 | 2026-12-01 · Fälle 1–5 im Browser geprüft (EN/DE), Uhrzeit Berlin in 3 Zeitzonen |

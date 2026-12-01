@@ -89,7 +89,7 @@ function matches(r, skipFee = false) {
   const q = state.q.trim().toLowerCase();
   return (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
     (!state.swims.size || state.swims.has(r.swim_type)) &&
-    (state.maxTravel >= 240 || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) &&
+    (state.maxTravel >= 240 || r.travel?.bike || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) && // ADR-0022: car minutes; by bike passes
     // idea 0012: cheapest start only (cost.min); unknown fee stays visible
     (skipFee || state.maxFee >= FEE_ANY || r.cost == null || r.cost.min <= state.maxFee) &&
     (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)) &&
@@ -103,7 +103,8 @@ function filtered() {
 
 // Idea 0017: list order. Fee = cost.min, Travel = travel.minutes, ascending; missing values last;
 // ties and the missing ones by date.
-const SORT_KEY = { fee: (r) => r.cost?.min, travel: (r) => r.travel?.minutes };
+// ADR-0022: travel = car minutes; venues by bike come first.
+const SORT_KEY = { fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : r.travel?.minutes) };
 const byDate = (a, b) => a.edition.date.localeCompare(b.edition.date);
 function ordered(list) {
   const key = SORT_KEY[state.sort];

@@ -108,6 +108,27 @@ for (const [name, { lat, lon }] of Object.entries(locations)) {
     y: pct((mercY(north) - mercY(lat)) / (mercY(north) - mercY(south))) };
 }
 
+// ADR-0022 (idea 0023): travel = driving time by car from home, computed once by
+// scripts/car-times.mjs into data/travel-car.json. The parsed train value of the base export (or an
+// overlay `travel`) moves to `train`. Venues within BIKE_KM straight-line of home are "by bike" and
+// have no car time. HOME and BIKE_KM must match scripts/car-times.mjs.
+const HOME = { lat: 51.4260, lon: 6.7910 }; // Duisburg-Neudorf (idea 0025)
+const BIKE_KM = 5;
+const rad = (d) => (d * Math.PI) / 180;
+const haversineKm = (a, b) => 2 * 6371 * Math.asin(Math.sqrt(Math.sin(rad(b.lat - a.lat) / 2) ** 2
+  + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2));
+const car = JSON.parse(readFileSync('data/travel-car.json', 'utf8'));
+for (const name of Object.keys(car)) if (!events.has(name)) throw new Error(`travel-car.json: unknown event "${name}"`);
+for (const [name, e] of events) {
+  e.train = e.travel;
+  const bike = !!e.geo && haversineKm(HOME, e.geo) <= BIKE_KM;
+  const c = car[name];
+  if (bike && c) throw new Error(`travel-car.json: "${name}" is within ${BIKE_KM} km of home (by bike) and must not have a car time`);
+  if (e.geo && !bike && !c) throw new Error(`travel-car.json: "${name}" has coordinates but no car time — run node scripts/car-times.mjs`);
+  if (c && (!Number.isInteger(c.km) || !Number.isInteger(c.minutes))) throw new Error(`travel-car.json: "${name}" needs integer km and minutes`);
+  e.travel = bike ? { bike: true, km: null, minutes: null, text: null } : { km: c?.km ?? null, minutes: c?.minutes ?? null, text: null };
+}
+
 // Derived from the free-text swim venue (ADR-0012): pool | open-water | null.
 const swimType = (v) => !v ? null
   : /badesee|see\b|kanal|rhein|hafen|talsperre|regattabahn/i.test(v) ? 'open-water'
@@ -132,7 +153,7 @@ for (const e of list) {
     ? JSON.stringify({ surcharge_eur: c.surcharge_eur, surcharge_note: c.surcharge_note }) : null;
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
     c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type,
-    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y].map(q).join(', ')});`);
+    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
     sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null, d.changed].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))

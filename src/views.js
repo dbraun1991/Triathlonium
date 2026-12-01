@@ -1,4 +1,4 @@
-import { monthName, classLabel, esc, fmtDate, fmtTravel, fmtCost, fmtKm, parseDate, todayIso, berlinInstant, fmtTime } from './util.js';
+import { monthName, classLabel, esc, fmtDate, fmtDrive, fmtCost, fmtKm, parseDate, todayIso, berlinInstant, fmtTime } from './util.js';
 import { t } from './i18n.js'; // all UI copy (ADR-0020); data stays as it is
 
 const badges = (r) => Object.keys(r.distances).map((k) => `<span class="dist d-${k}">${esc(classLabel(k))}</span>`).join('');
@@ -41,7 +41,8 @@ const regLine = (r) => {
 };
 // ADR-0019: isNew is set in main.js (changed === latest researched).
 const fresh = (r) => (r.isNew ? `<span class="badge s-new">${esc(t('badge.new'))}</span>` : '');
-const byTrain = (r) => esc(t('list.byTrain', { time: fmtTravel(r.travel) }));
+// ADR-0022 (idea 0023): cards show the car time, or "by bike" close to home.
+const drive = (r) => esc(r.travel?.bike ? t('travel.bike') : r.travel?.minutes == null ? '—' : `🚗 ${fmtDrive(r.travel)}`);
 const empty = () => `<p class="empty">${esc(t('list.empty'))}</p>`;
 
 /** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
@@ -58,7 +59,7 @@ export function renderList(rows, tba = [], flat = false) {
         <time class="date"><b>${strike(r, parseDate(r.edition.date).getDate())}</b><small>${strike(r, fmtDate(r.edition.date, { weekday: 'short' }))}</small></time>
         <div class="body">
           <h3>${esc(r.name)}</h3>
-          <p class="where">${flat ? `${strike(r, fmtDate(r.edition.date))} · ` : ''}${esc(r.location)} · ${byTrain(r)}</p>
+          <p class="where">${flat ? `${strike(r, fmtDate(r.edition.date))} · ` : ''}${esc(r.location)} · ${drive(r)}</p>
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
@@ -74,7 +75,7 @@ const renderTba = (tba) => (!tba.length ? '' : `
         <small class="last-year">${esc(t('tba.lastYear', { date: fmtDate(r.edition.date) }))}</small>
         <div class="body">
           <h3>${esc(r.name)}</h3>
-          <p class="where">${esc(r.location)} · ${byTrain(r)}</p>
+          <p class="where">${esc(r.location)} · ${drive(r)}</p>
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
@@ -164,7 +165,9 @@ export function renderDetail(r, tbaYear = null) {
       : `${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)}${fresh(r)}`} · ${src}</p>
     <table class="dist-table">${rows || `<tr><td>${esc(t('detail.noDistances'))}</td></tr>`}</table>
     <dl>
-      <dt>${esc(t('detail.from'))}</dt><dd>${esc(r.travel?.text ?? '—')}</dd>
+      ${r.travel?.bike ? `<dt>${esc(t('detail.byBike'))}</dt><dd>${esc(t('detail.bikeNear'))}</dd>`
+        : `<dt>${esc(t('detail.byCar'))}</dt><dd>${esc(fmtDrive(r.travel))}</dd>`}
+      ${r.train?.text ? `<dt>${esc(t('detail.byTrain'))}</dt><dd>${esc(r.train.text)}</dd>` : ''}
       <dt>${esc(t('detail.fee'))}</dt><dd>${fmtCost(r.cost)}</dd>
       ${tbaYear || cancelled(r) ? '' : `<dt>${esc(t('detail.reg'))}</dt><dd>${regValue(regField(r))}</dd>`}
       ${r.course?.swim ? `<dt>${esc(t('detail.swim'))}</dt><dd>${esc(r.course.swim)}${r.swim_type ? ` — ${esc(swimText(r))}` : ''}</dd>` : ''}

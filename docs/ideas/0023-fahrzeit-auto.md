@@ -1,6 +1,6 @@
 # 0023: Fahrzeit mit dem Auto statt Zug (alle Events, per Skript)
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („please always travel times by car“; Startpunkt Duisburg-Neudorf, User 2026-12-01; Rad-Regel, User 2026-12-01: „Ein Event, welches in 20 min per Rad erreichbar ist (dies ist nötig), benötigt keine Anfahrt per Öffi/Auto.“)
 Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), data/2026.json, data/2027.json (nur `note`), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [ADR-0022](../adrs/0022-travel-time-by-car.md), Zugwert bleibt in der Basisdatei und wird nur umgehängt · Idee 0009 — gelöst: verworfen, durch diese Idee ersetzt
@@ -95,4 +95,66 @@ Regeln laut ADR-0022.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+Neu:
+- `scripts/car-times.mjs`: Entwurf übernommen, ergänzt um die Rad-Regel (`BIKE_KM = 5`, Haversine;
+  rad-nahe Orte werden nicht abgefragt). Kopfkommentar mit Zweck, Aufruf und Regeln.
+- `data/travel-car.json`: 45 Werte aus dem OSRM-Lauf des Entwurfs (`.runner/0023-entwurf-travel-car.json`),
+  ohne IRONMAN, wie erlaubt. Kein neuer OSRM-Abruf.
+- `migrations/0006_train.sql`: `train_text`, `train_km`, `train_min`, `travel_bike`.
+
+Geändert:
+- `scripts/build-data.mjs`:
+  - `HOME`/`BIKE_KM` wie im Skript.
+  - Aus dem bisherigen Zugwert wird `train`. `travel` ist jetzt der Autowert `{ km, minutes, text: null }`,
+    bei rad-nahen Events `{ bike: true, km: null, minutes: null, text: null }`.
+  - Abbruch bei unbekanntem Namen, bei fehlendem Wert für einen Ort mit Koordinaten, bei Autowert für
+    ein rad-nahes Event und bei nicht ganzzahligen Werten.
+  - Die Seed-Zeile `events` ist um die vier Spalten erweitert.
+- `worker/src/index.js`: `travel` mit `bike` aus `travel_bike`, dazu `train`. Gleiche Form wie das
+  statische JSON. Kein `db:*` ausgeführt.
+- `src/util.js`: `fmtTravel` ersetzt durch `fmtDrive` („110 km · 1:17“).
+- `src/views.js`:
+  - Karten und Tagesdialog zeigen „🚗 110 km · 1:17“ bzw. „🚲 by bike“.
+  - Detail: „By car“ bzw. „By bike — close to home“, darunter „By train“ mit dem Zugtext wörtlich,
+    nur wenn vorhanden.
+- `src/main.js`: Der Filter lässt rad-nahe Events immer durch. Die Sortierung „Travel“ nutzt die
+  Autominuten, Rad zuerst.
+- `index.html` und `src/i18n.js`: „Max drive“ / „Max. Fahrzeit (Auto)“ / FR / ES; neue Schlüssel
+  `travel.bike`, `detail.byCar`, `detail.byBike`, `detail.bikeNear`, `detail.byTrain` in allen vier
+  Tabellen. `list.byTrain` und `detail.from` sind entfernt.
+- Notizen: Der Satz zur fehlenden Fahrzeit ist aus Menden und Wuppertal (2026) sowie Enni Moers (2027)
+  entfernt. Kein `changed`.
+- `agents.md`: Datenfluss, Modultabelle, Recherche-Schritt 8 (neues Event → Koordinaten +
+  Skript); Schritt 9 = `data:build` mit der neuen Prüfung.
+- `README.md`: Datenzeile `travel-car.json` (Auto ab Duisburg-Neudorf, ohne Verkehr, OSRM/OSM-Attribution),
+  Einleitung. Die überholte offene Frage „Is Duisburg still the reference point …“ ist entfernt.
+
+Test: `npm run build` grün (i18n 96 Schlüssel gleich).
+
+Geprüft:
+- **Plausibilität** (Stichproben):
+  - Moers 17 km / 0:19
+  - Aachen 110 km / 1:17
+  - Bielefeld 167 km / 1:42
+  - Maximum Höxter 158 min (< 4 h)
+  - IRONMAN 2,4 km Luftlinie → Rad, nicht in der Datei
+- **Fehlerfälle `build-data`** (Datei vorübergehend geändert und zurückgesetzt): IRONMAN mit Autowert,
+  fehlendes „Bonn Triathlon“ und unbekanntes „Foo“ brechen jeweils mit klarer Meldung ab.
+- **Im Browser** (Chrome headless; EN 1280 hell, DE 375 dunkel):
+  - Karten: „Aachen · 🚗 110 km · 1:17“, „Duisburg · 🚲 by bike / mit dem Rad“.
+  - Detail ABRAXAS: „By car 110 km · 1:17“ + „By train 112 km / 1:20 Zug“.
+  - Detail Enni: nur „By car“, weil es keinen Zugwert gibt.
+  - Detail IRONMAN: „By bike: close to home“.
+  - Filter heißt „Max drive“ / „Max. Fahrzeit (Auto)“. Bei 60 min bleiben 14 Rennen 2027, alle
+    ≤ 0:56 plus IRONMAN (Rad); `?travel=60`.
+  - Sortierung Travel: IRONMAN zuerst, dann Ratingen 0:18, Moers 0:19 …
+  - Karte mit `travel=60`: 14 Pins + Home, keine Konsolenfehler.
+
+Hinweise:
+- IRONMAN zeigt im Detail weiter „By train: 0 km / 0:00“, wörtlich aus der Basisdatei (Kriterium: Zugzeile,
+  wenn vorhanden).
+- Der Home-Pin der Karte und seine Texte (`map.homeTitle`, `map.legendHome`) nennen weiter Duisburg Hbf.
+  Das gehört zu Idee 0025 (Home-Pin Neudorf).
+- `src/data.js` musste nicht geändert werden.

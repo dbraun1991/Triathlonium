@@ -41,7 +41,9 @@ export default {
       byId.set(r.id, {
         id: r.id, name: r.name, location: r.location, url: r.url, ...(r.format ? { format: r.format } : {}), swim_type: r.swim_type,
         ...(r.lat == null ? {} : { geo: { lat: r.lat, lon: r.lon, x: r.map_x, y: r.map_y } }), // ADR-0018
-        travel: { text: r.travel_text, km: r.travel_km, minutes: r.travel_min },
+        // ADR-0022: travel = car (bike: true within cycling reach), train = value of the base export
+        travel: { ...(r.travel_bike ? { bike: true } : {}), km: r.travel_km, minutes: r.travel_min, text: r.travel_text },
+        train: { text: r.train_text, km: r.train_km, minutes: r.train_min },
         cost: r.cost_min == null ? null : {
           min: r.cost_min, max: r.cost_max, ...(r.cost_approx ? { approx: true } : {}), ...sur,
         },

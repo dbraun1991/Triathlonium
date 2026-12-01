@@ -1,8 +1,8 @@
 # Triathlonium
 
 A fun, colourful overview of triathlons in North Rhine-Westphalia — browse
-them as a **list** or on a **full-year calendar**, filter by distance, travel
-time and text, and open any race for its swim/bike/run distances, fees and
+them as a **list** or on a **full-year calendar**, filter by distance, driving
+time, fee and text, and open any race for its swim/bike/run distances, fees and
 organiser link. Data covers 2025–2027; every date shows how trustworthy it is.
 
 **Live demo**: https://dbraun1991.github.io/Triathlonium/
@@ -41,6 +41,7 @@ generated from `data/` by `npm run data:build`.
 | `data/2027.json` | 2027 dates researched from organiser websites (31 confirmed, 2 tentative incl. 1 new event; last re-check 2026-11-30) |
 | `data/<year>.json` editions | may also carry `registration_opens` (date) and `sold_out: true` ([ADR-0017](docs/adrs/0017-registration-opens-and-sold-out.md)), shown as a badge, and `changed` (re-check date; "New" badge + "New only" filter, [ADR-0019](docs/adrs/0019-changed-date-and-new-badge.md)) |
 | `data/locations.json` | Venue coordinates per event (OSM/Nominatim) for the **Map** tab — an interactive Leaflet map with live OpenStreetMap tiles ([ADR-0021](docs/adrs/0021-interactive-map-leaflet-osm-tiles.md)). The image `public/map-nrw.jpg`, made once by `scripts/mkmap.py` ([ADR-0018](docs/adrs/0018-map-view-static-osm-image.md)), is the offline fallback |
+| `data/travel-car.json` | Travel time = **driving time by car from Duisburg-Neudorf**, km and minutes per venue, free-flow without traffic. Computed once by `scripts/car-times.mjs` with the [OSRM](https://project-osrm.org/) demo server on OpenStreetMap data (© OpenStreetMap contributors). Venues within 5 km are shown as "🚲 by bike". The train time from the original spreadsheet is still shown in the race detail ([ADR-0022](docs/adrs/0022-travel-time-by-car.md)) |
 | `data/organisers.json` | Organiser website per event (event name → URL), shown as "Organiser website" in the detail view |
 | `docs/data-review.md` | Things a human should check — including a few spreadsheet dates that look wrong |
 
@@ -58,7 +59,6 @@ forecast) or `unverified` (from the spreadsheet, not checked) — see
 
 ## Open questions for the maintainer
 
-- Is Duisburg still the reference point for travel times?
 - Keep the emoji athletes or commission proper SVG icons?
 
 ## For AI agents

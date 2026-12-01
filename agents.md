@@ -37,6 +37,8 @@ data/triathlons-nrw-2026.json   spreadsheet export, events keyed by name (base, 
 data/2026.json, data/2027.json  overlays: { year, updates{}, new_events{} }   (one file per year)
 data/organisers.json            { <event name>: organiser website url }  (overlay url wins)
 data/locations.json             { <event name>: { lat, lon } }  -> geo {lat, lon, x%, y%} for the Map tab
+data/travel-car.json            { <event name>: { km, minutes } }  car from Duisburg-Neudorf (scripts/car-times.mjs, OSRM)
+                                -> travel {km, minutes} (or {bike: true} within 5 km); base train value -> train (ADR-0022)
         |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate)
         v
 public/data/events.json  (gitignored)      worker/seed.sql (gitignored)
@@ -64,11 +66,12 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `src/views.js` | `renderList`, `renderCalendar`, `renderMapShell` (+ legend), `renderDetail` — return HTML strings; `renderMap` = static map, only the fallback when Leaflet fails to load | 0007, 0018, 0021 |
 | `src/map.js` | Interactive Map tab: Leaflet + live OSM tiles, pins as `divIcon`, tooltips; loaded with `import()` only when the tab opens (own chunk) | 0021 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
-| `src/util.js` | Date/cost/travel formatting, `esc()` | — |
+| `src/util.js` | Date/cost/drive-time formatting (`fmtDrive`, ADR-0022), `esc()` | — |
 | `src/i18n.js` | UI string tables `en` / `de`, `t(key, params)`, active language and locale; `scripts/check-i18n.mjs` checks the keys in `npm run build` | 0020 |
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
+| `scripts/car-times.mjs` | Run by hand, **never unprompted** — only when venues are added or their coordinates change: one OSRM route per venue from Duisburg-Neudorf (1 request/s), writes `data/travel-car.json`; venues ≤ 5 km straight-line are skipped (by bike). `HOME`/`BIKE_KM` = build-data | 0022 |
 | `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the Duisburg pin position; bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
 | `public/map-nrw.jpg` | Committed NRW image: offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
 | `migrations/0001_init.sql` | D1 schema (`events`, `editions`, `distances`) | 0003 |
@@ -112,13 +115,16 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
    or `status`, or add a new event (ADR-0019). Other edits (note, fees, edition number,
    registration) leave it alone.
 7. Set `researched` in the overlay file to today's date.
-8. Run `npm run data:build` — it fails on unknown names or duplicate ids
-   or a missing/invalid `researched` / `registration_opens` / `changed`.
+8. New event: add its venue coordinates to `data/locations.json` and run
+   `node scripts/car-times.mjs` (ADR-0022) so it gets a car time.
+9. Run `npm run data:build` — it fails on unknown names or duplicate ids
+   or a missing/invalid `researched` / `registration_opens` / `changed`, or a venue with coordinates
+   but no car time in `data/travel-car.json`.
 
 ## Features & Future Work
 
 - Fill missing 2027 dates (see `docs/data-review.md` for the open list).
-- Distances/fees/travel time for new events (Enni-Triathlon Moers has none yet).
+- Distances/fees for new events (Enni-Triathlon Moers has none yet).
 - ICS export / "add to calendar" per race.
 - Upload the swim/bike/run icons as real SVG instead of emoji (ADR-0008).
 - Scheduled re-check of organiser pages (a GitHub Action opening PRs).

@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "researched": "2026-11-30",
+  "researched": "2026-12-01",
   "updates": {
     "ABRAXAS-Triathlon": {
       "date": "2027-05-02",
@@ -11,13 +11,15 @@
       "date": "2027-05-16",
       "status": "confirmed",
       "source_url": "https://drensteinfurt-triathlon.de/",
-      "edition": 5
+      "edition": 5,
+      "registration_opens": "2026-05-16T13:00"
     },
     "ELE-Triathlon": {
       "date": "2027-05-23",
       "status": "confirmed",
       "source_url": "https://www.sv13.de/index.php/ele-triathlon/ele-triathlon-01",
-      "note": "Announced 15 Oct 2026; registration is open."
+      "note": "Announced 15 Oct 2026; registration is open. Registration start: https://www.sv13.de/index.php/component/content/article/ele-triathlon-am-23-5-2027-anmeldung-ab-heute-offen?catid=25&Itemid=101",
+      "registration_opens": "2026-10-15"
     },
     "Hagener IINJOY Triathlon": {
       "date": "2027-05-23",
@@ -41,23 +43,29 @@
       "source_url": "https://www.volkstriathlon.de/Home/Site1.html",
       "edition": 24,
       "note": "Organiser first announced 22 May 2027, then moved it to Saturday 29 May 2027. Registration opens 23 Dec 2026, 12:00.",
-      "registration_opens": "2026-12-23"
+      "registration_opens": "2026-12-23T12:00"
     },
     "Bonn Triathlon": {
       "date": "2027-06-06",
       "status": "confirmed",
-      "source_url": "https://www.bonn-triathlon.de/"
+      "source_url": "https://www.bonn-triathlon.de/",
+      "registration_opens": "2026-10-25T18:00",
+      "sold_out": true,
+      "note": "Sold out: all individual places within 15 minutes, then all relay places too; a start-place exchange and a lottery for returned places follow. Registration start: https://www.bonn-triathlon.de/2026/09/27/bist-du-2027-dabei/ — sold out: https://www.bonn-triathlon.de/2026/10/26/ryzon-bonn-triathlon-2027-ausgebucht/"
     },
     "Reiling-Triathlon Harsewinkel": {
       "date": "2027-06-06",
       "status": "confirmed",
       "source_url": "https://trispeed.de/2026/09/15/save-the-date-triathlon-am-6-6-2027/",
-      "edition": 36
+      "edition": 36,
+      "registration_opens": "2026-12-01",
+      "note": "Registration start: https://trispeed.de/2026/11/30/36-reiling-triathlon-harsewinkel-am-6-6-2027-anmeldung-startet-am-1-12/"
     },
     "Aasee Triathlon": {
       "date": "2027-06-13",
       "status": "confirmed",
-      "source_url": "https://www.aasee-triathlon.de/"
+      "source_url": "https://www.aasee-triathlon.de/",
+      "registration_opens": "2026-12-13T12:00"
     },
     "indeland Triathlon": {
       "date": "2027-06-20",
@@ -68,13 +76,15 @@
     "Sparda Münster City Triathlon": {
       "date": "2027-06-20",
       "status": "confirmed",
-      "source_url": "https://muenster-triathlon.de/"
+      "source_url": "https://muenster-triathlon.de/",
+      "registration_opens": "2027-02-01T18:00"
     },
     "Steinbecker Triathlon": {
       "date": "2027-06-20",
       "status": "confirmed",
       "source_url": "https://www.steinbeck-triathlon.de/",
-      "edition": 34
+      "edition": 34,
+      "registration_opens": "2026-11-01"
     },
     "Lipperlandtriathlon": {
       "date": "2027-06-20",
@@ -92,7 +102,8 @@
       "date": "2027-06-27",
       "status": "confirmed",
       "source_url": "https://www.niederrhein-triathlon.de/",
-      "edition": 9
+      "edition": 9,
+      "registration_opens": "2026-12-01T20:00"
     },
     "Bielefelder Triathlon": {
       "date": "2027-06-27",
@@ -106,7 +117,8 @@
       "date": "2027-07-04",
       "status": "confirmed",
       "source_url": "https://www.wasser-freizeit.de/veranstaltungen/saerbecker-triathlon",
-      "edition": 45
+      "edition": 45,
+      "registration_opens": "2027-01-01T00:01"
     },
     "10K-Triathlon Verl": {
       "date": "2027-07-11",
@@ -117,8 +129,9 @@
       "date": "2027-07-11",
       "status": "confirmed",
       "source_url": "https://bochum-triathlon.de/ausschreibung/",
-      "note": "Homepage states 11.7.2027 without qualifier; the Ausschreibung is marked \"vorläufig\" (as of 2 Oct 2026, changes reserved).",
-      "changed": "2026-11-30"
+      "note": "Homepage states 11.7.2027 without qualifier; the Ausschreibung is marked \"vorläufig\" (as of 2 Oct 2026, changes reserved). Registration start: https://bochum-triathlon.de/anmeldung/",
+      "changed": "2026-11-30",
+      "registration_opens": "2026-12-01"
     },
     "BHTC Moehnesee Triathlon": {
       "date": "2027-07-17",
@@ -132,7 +145,7 @@
       "status": "confirmed",
       "source_url": "https://www.die-glocke.de/lokalsport/kreis-warendorf/artikel/39-sassenberger-triathlon-steigt-am-1-august-2027-1785762366",
       "edition": 39,
-      "note": "Source is a local newspaper report (Die Glocke), not the organiser page."
+      "note": "Source is a local newspaper report (Die Glocke), not the organiser page. The same report says the registration portal opens on 1 Feb 2027; not stated by the organiser itself, so not recorded as registration start."
     },
     "Stadtwerke Borken Triathlon": {
       "date": "2027-08-14",
@@ -144,8 +157,8 @@
       "date": "2027-08-22",
       "status": "confirmed",
       "source_url": "https://www.krefeld05.de/de/eventlocation/events/covestro-triathlon/",
-      "note": "Registration opens 1 Jan 2027. A week earlier than the aggregator forecast (29 Aug).",
-      "registration_opens": "2027-01-01",
+      "note": "Registration opens 1 Jan 2027. A week earlier than the aggregator forecast (29 Aug). Registration start (10:00): https://www.krefeld05.de/_cache/downloads/6565-6b221ae8b1/cms/Abteilungen/Triathlon/Ausschreibung-2027.pdf",
+      "registration_opens": "2027-01-01T10:00",
       "changed": "2026-11-30"
     },
     "Menden Cross-Triathlon": {
@@ -172,7 +185,9 @@
       "status": "confirmed",
       "source_url": "https://www.koeln-triathlon.com/deutsche-meisterschaft-auf-der-mitteldistanz-erstmals-in-koeln/",
       "edition": 6,
-      "note": "Now branded \"Köln Triathlon\". The 2027 middle distance is the German championship (elite and age groups)."
+      "note": "Now branded \"Köln Triathlon\". The 2027 middle distance is the German championship (elite and age groups). Sold out: the organiser reported the 2027 race fully booked on 25 Nov 2026 (two competitions already on 19 Nov); places only via the start-place exchange. Registration start: https://www.koeln-triathlon.com/anmeldung-fuer-den-koeln-triathlon-2027-startet-am-18-november/ — sold out: https://www.koeln-triathlon.com/koeln-triathlon-2027-bereits-ausgebucht-so-frueh-wie-noch-nie/",
+      "registration_opens": "2026-11-18T11:11",
+      "sold_out": true
     },
     "Weserberglandtriathlon Höxter": {
       "date": "2027-09-05",
@@ -199,7 +214,7 @@
       "source_url": "https://www.triathlon-wesel.de/",
       "edition": 16,
       "note": "Registration opens 1 Feb 2027, 12:00. Also hosts the NRW sprint championship and a shortened middle distance.",
-      "registration_opens": "2027-02-01",
+      "registration_opens": "2027-02-01T12:00",
       "changed": "2026-11-30"
     },
     "Stadtwerke-Ratingen-Triathlon": {

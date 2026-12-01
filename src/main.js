@@ -228,7 +228,7 @@ function tableOrder(list) {
   });
 }
 // Column filters; fee/travel "max" keep unknown values visible like the toolbar (idea 0012), by bike
-// passes every travel value. "Date TBA" rows have no month and no status this year.
+// passes every travel value. Idea 0037: the travel filter is in km (the column sorts by minutes). "Date TBA" rows have no month and no status this year.
 function tableMatch(r, undated = false) {
   const f = state.tf;
   return (!f.date || (!undated && +r.edition.date.slice(5, 7) === +f.date))
@@ -237,7 +237,7 @@ function tableMatch(r, undated = false) {
     && (!f.dist || f.dist in r.distances)
     && (!f.swim || r.swim_type === f.swim)
     && (!f.fee || r.cost == null || r.cost.min <= +f.fee)
-    && (!f.travel || r.travel?.bike || r.travel?.minutes == null || r.travel.minutes <= +f.travel)
+    && (!f.travel || r.travel?.bike || r.travel?.km == null || r.travel.km <= +f.travel)
     && (!f.status || (!undated && r.edition.status === f.status));
 }
 function fillTable(list) {

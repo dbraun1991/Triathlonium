@@ -106,7 +106,7 @@ export function renderTableShell({ year, tsort, tdir, filters, choices }) {
     name: txt('name'), location: txt('location'),
     dist: sel('dist', choices.dist.map((k) => [k, classLabel(k)])),
     swim: sel('swim', choices.swim.map((k) => [k, t(SWIM_KEY[k])])),
-    fee: num('fee', '€'), travel: num('travel', 'min'),
+    fee: num('fee', '€'), travel: num('travel', 'km'), // idea 0037: km, "min" read like minimum
     status: sel('status', choices.status.map((k) => [k, statusText(k)])),
   };
   const head = TABLE_COLS.map((k) => {

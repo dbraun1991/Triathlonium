@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
-| [0037](0037-tabelle-anfahrt-filter-km.md) | Tabelle: Spaltenfilter Travel in km („max km“) | 3 | nach 0034 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | erst Transitous, dann VRR EFA, sonst Näherung Zug + 10 min (ADR-0023 überarbeitet) |
 
 ## In Arbeit
@@ -91,6 +90,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0037](0037-tabelle-anfahrt-filter-km.md) | Tabelle: Spaltenfilter Travel in km („max km“) | 3 | 2026-12-01 · `f.travel` = km, Sortierung bleibt nach Minuten |
 | [0034](0034-regler-min-max-startgeld-fahrzeit.md) | Startgeld- und Fahrzeit-Regler mit zwei Griffen (Min/Max) | 6 | 2026-12-01 · zwei gestapelte Range-Inputs, `feemin=`/`travelmin=`, Chrome + Firefox geprüft |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Pins nach Fahrzeit färben und km-Ringe | 6 | 2026-12-01 · zwei Schalter in der Karte, `drive=1`/`rings=1`, Fallback ohne Schalter |
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | 2026-12-01 · beide Kartenvarianten, Pin unter den Rennpins |

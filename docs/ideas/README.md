@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs (Fahrzeit-Radius?) | 5 | nur Bericht, keine Daten/kein Code |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 
 ## In Arbeit
@@ -91,6 +90,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs? | 5 | 2026-12-01 · Ergebnis: Empfehlung B90 (NRW + außerhalb ≤ 90 min Auto, 14 Rennen), wartet auf User-Entscheidung — [Bericht](../scope-beyond-nrw-review.md) |
 | [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | 2026-12-01 · Desktop „🇬🇧 EN“ vor `#theme`, Handy nur Flagge in Zeile 1, Filters↔Theme 10 px |
 | [0040](0040-ausgebuchte-ausblenden.md) | Filter „Ausgebucht/abgesagt ausblenden“ | 6 | 2026-12-01 · Chip neben New only, `bookable=1`, auch Countdown |
 | [0039](0039-bug-seite-springt-beim-filtern.md) | Bug: Seite springt beim Filtern | 7 | 2026-12-01 · Mindesthöhe `#app` + Rücksprung an den Listenanfang, Toolbar 0 px Abweichung |

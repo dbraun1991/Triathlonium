@@ -1,6 +1,6 @@
 # 0041: Einschätzung — Rennen außerhalb NRWs aufnehmen? (Recherche + Bewertung, kein Code)
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („würdest du weitere hinzuziehen (außerhalb NRWs) wenn ja, welche? Gib dem runner eine aufgabe dies einzuschätzen“)
 Berührt: docs/scope-beyond-nrw-review.md (neu), docs/ideas/0041-scope-ausserhalb-nrw-einschaetzen.md. **Keine** Änderung an `data/`, `src/`, `scripts/` oder ADRs.
 Konflikte: ADR-0011 (Scope: nur NRW) — keiner für diese Idee, sie ändert nichts; eine spätere Erweiterung braucht ein neues ADR auf Entscheidung des Users
@@ -68,4 +68,35 @@ niederländische Grenzregion (Limburg, Gelderland, Overijssel) und das westliche
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.** Ergebnis: [docs/scope-beyond-nrw-review.md](../scope-beyond-nrw-review.md), auf Englisch.
+**Empfehlung B90** (NRW bleibt vollständig, dazu Rennen außerhalb bis 90 min Auto). Das wartet auf die Entscheidung
+des Users. Keine Änderung an `data/`, `src/`, `scripts/` oder ADRs; kein ADR, keine Umsetzungs-Idee.
+
+Vorgehen:
+- **Kandidaten** aus den running.life-Regionskalendern: Gelderland, Overijssel, Limburg NL, Utrecht, Niedersachsen,
+  Rheinland-Pfalz, Hessen, Belgien (alle Seiten).
+  - Noord-Brabant lieferte HTTP 404; ersatzweise per Websuche.
+  - Weitere Suchen: Nijmegen/Arnhem/Winterswijk, Emsland, Ostbelgien, Westerwald.
+  - Ergebnis: 47 Triathlons mit Sprint-, Kurz- oder Mitteldistanz.
+- **Fahrzeiten:** Wegwerf-Skript im Scratchpad (Nominatim-Geocode des Orts, dann OSRM wie `car-times.mjs`;
+  ≤ 1 Anfrage/s, generischer User-Agent).
+  - Ergebnis: 0 Rennen ≤ 60 min, 14 bei 61–90 min, 23 bei 91–120 min, 10 über 120 min.
+- **Veranstalterprüfung** der 14 Rennen ≤ 90 min:
+  - 8 bestätigt: Weert, High Tech Triathlon, Gelreman, Nordhorn, Apeldoorn, Wijchen, Eibergen, Rijntocht.
+  - 4 nicht erreichbar oder falsche Domain: Stein, Ostbelgien, Lichtenvoorde, Geldrop.
+  - 2 nicht abgerufen: Zutphen, Holten.
+  - Mehr als die Hälfte war erreichbar. Die Lücke ist im Bericht benannt, alles andere ist „calendar only“.
+- **Vergleich NRW** (`events.json`): 14 der 46 NRW-Rennen liegen über 90 min, 4 über 120 min.
+- **Varianten** mit Zahlen:
+  - A: 0 zusätzliche Rennen.
+  - B60: 0.
+  - B90: 14 (12 NL, 1 DE, 1 BE).
+  - B120: 37.
+  - C (nur deutsche Nachbarländer): 1 bei 90 min, 6 bei 120 min.
+  - D (Radius statt Grenze): +14 / −14.
+- **Folgen** mit Dateien: Name/Texte, `MAP_BOUNDS` West 5,85 → ≈ 5,3, Kartenbild, `new_events`, Rechercheaufwand,
+  Sprache, Tageslizenz, Filter.
+- Am Ende stehen 6 offene Entscheidungen für den User.
+
+Test: `npm run build` grün (unverändert). Arbeitsbaum: nur der Bericht, diese Datei und der Index geändert.
+Das Wegwerf-Skript liegt außerhalb des Repos.

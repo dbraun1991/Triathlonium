@@ -51,7 +51,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | File | Role |
 |------|------|
 | `README.md` | Human overview, live demo, how to run and go live |
-| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0023) |
+| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0024) |
 | `docs/data-review.md` | Open data questions: suspect spreadsheet dates, leads, exclusions |
 | `docs/plan.md` | Roadmap |
 

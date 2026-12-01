@@ -30,3 +30,4 @@ in its metadata header only.
 | [0021](0021-interactive-map-leaflet-osm-tiles.md) | Interactive map: Leaflet + live OSM tiles, only runtime dependency; static image as offline fallback (supersedes 0018 in part, amends 0002) |
 | [0022](0022-travel-time-by-car.md) | Travel time = driving time by car (OSRM, computed once by script); train time kept as secondary |
 | [0023](0023-travel-mode-toggle-car-transit.md) | Travel mode toggle: car (default) or public transport from the same start point, transit times by script (amends 0022) |
+| [0024](0024-registration-opens-with-time.md) | Registration start may carry a time; always shown as a field (amends 0017) |

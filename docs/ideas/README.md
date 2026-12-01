@@ -69,6 +69,8 @@ flowchart TD
 | [0028](0028-startgeld-histogramm-euro-regler.md) | Startgeld-Filter: Balkendiagramm + Regler in ganzen Euro | 8 | Rückläufer; Runner prüft Passform im Browser |
 | [0029](0029-fahrzeit-histogramm-minuten-regler.md) | Fahrzeit-Filter: Balkendiagramm + Regler in ganzen Minuten | 7 | nach 0023 und 0028; Runner prüft Passform |
 | [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (Rad-nahe Events: „by bike“) | 7 | nach 0015 |
+| [0030](0030-anmeldestart-feld-mit-uhrzeit.md) | Feld „Anmeldung“ (Datum/Uhrzeit/unbekannt) in Tagesdialog + Detail | 6 | – |
+| [0031](0031-anmeldestart-recherche-2027.md) | Recherche Anmeldestart + Uhrzeit, Saison 2027 | 6 | nach 0030 |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |

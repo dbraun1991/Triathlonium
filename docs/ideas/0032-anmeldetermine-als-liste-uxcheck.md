@@ -1,6 +1,6 @@
 # 0032: UI/UX-Prüfung: Anmeldetermine als Liste („Wann öffnet welche Anmeldung?“)
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („Anmeldedaten auch als liste zur verfügung stellen - hier UI/UX task um die integration zu checken. ggf in listenansicht sinnvoll, verweis auf anderen task, recherchetask, hohe prio“)
 Berührt: docs/registration-list-review.md (neu), docs/ideas/0032-anmeldetermine-als-liste-uxcheck.md. **Kein Code**: Prototypen nur lokal, danach zurückgesetzt.
 Konflikte: –
@@ -47,4 +47,26 @@ danach legt die Hauptsitzung die Umsetzungs-Idee an (wie bei Idee 0010 → `docs
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.** Ergebnis: [docs/registration-list-review.md](../registration-list-review.md),
+**Empfehlung C** (eigener Reiter „Registrations“), wartet auf die Entscheidung des Users.
+
+- Die Prototypen A, C und D liefen als Wegwerf-JS, das über das DevTools-Protokoll in die laufende
+  Seite (`vite preview`, Chrome headless) eingespielt wurde. In `src/` gab es keine Änderung; der
+  Code lag nur im Session-Scratchpad.
+- Screenshots je Variante bei 1280 und 375 px (hell) angesehen und im Review beschrieben. Kein
+  horizontales Scrollen (`scrollWidth` = Viewport).
+- B nur als ASCII-Skizze, weil Idee 0027 noch nicht umgesetzt ist.
+- Datendichte nach 0031:
+  - 15/33 Starts bekannt, 10 davon mit Uhrzeit
+  - 10 Starts noch bevorstehend, 6 davon in 30 Tagen
+  - 4 ausgebucht, 16 unbekannt
+  - 11 der 15 Starts liegen im Vorjahr. Deshalb ist D schwach.
+- Befunde:
+  - A verwechselt Renn- und Anmeldedatum: Die Datumskachel zeigt das Renndatum, die Reihenfolge folgt
+    der Anmeldung. Außerdem steht der Start doppelt da (Badge + Zeile).
+  - C ist klar. Auf dem Handy läuft der vierte Reiter allerdings unter den Theme-Button, der Name muss
+    kürzer werden.
+- Offene Entscheidungen für den User stehen im Review (Name, Bedeutung des Jahres, Gruppen,
+  Link, Zeitzonen-Hinweis, „bald“-Fenster).
+- `npm run build` grün und unverändert. Der Arbeitsbaum ist außer den zwei Dateien (plus Index) sauber.
+- Keine Umsetzungs-Idee angelegt (wie gefordert).

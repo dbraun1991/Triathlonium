@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0048](0048-karte-ringe-kontrast-dunkel.md) | Karte: Kontrast der Entfernungsringe im Dark Mode | 4 | Kacheln bleiben hell, Ringe `#ddd` — messen, dann themeunabhängig |
 | [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart: alles außer Pool = Freiwasser, NL-Wörter, Art des Gewässers | 5 | ADR-0026 |
 
 ## In Arbeit

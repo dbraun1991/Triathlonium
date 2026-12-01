@@ -40,6 +40,8 @@ data/2026.json, data/2027.json  overlays: { year, updates{}, new_events{} }   (o
 data/organisers.json            { <event name>: organiser website url }  (overlay url wins)
 data/locations.json             { <event name>: { lat, lon } }  -> geo {lat, lon, x%, y%} for the Map tab
 data/travel-car.json            { <event name>: { km, minutes } }  car from Duisburg-Neudorf (scripts/car-times.mjs, OSRM)
+data/travel-transit.json        { source, reference, events: { <name>: { minutes, transfers } | null } }  public transport
+                                (scripts/transit-times.mjs, Transitous) -> transit + transit_reference (ADR-0023)
                                 -> travel {km, minutes} (or {bike: true} within 5 km); base train value -> train (ADR-0022)
         |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate)
         v
@@ -64,7 +66,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | Path | Role | ADR |
 |------|------|-----|
 | `index.html` | Hero markup, toolbar, `#app`, detail `<dialog>` | 0002, 0008 |
-| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), URL query state (`view year dist swim travel fee q new sort race`, plus `layout tsort tdir f.*` for the table, `replaceState`), table sort/column filters (`tableOrder`, `tableMatch`), event wiring, initial data load | 0002, 0007, 0012 |
+| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), travel mode car/transit (ADR-0023), URL query state (`view year dist swim travel travelmin fee feemin q new bookable sort mode race`, plus `layout tsort tdir f.*` for the table, `replaceState`), table sort/column filters (`tableOrder`, `tableMatch`), event wiring, initial data load | 0002, 0007, 0012 |
 | `src/views.js` | `renderList`, `renderTableShell` + `renderTableRows` (list as table, idea 0027), `renderCalendar`, `renderMapShell` (+ legend), `renderDetail` — return HTML strings; `renderMap` = static map, only the fallback when Leaflet fails to load | 0007, 0018, 0021 |
 | `src/map.js` | Interactive Map tab: Leaflet + live OSM tiles, pins as `divIcon`, tooltips; loaded with `import()` only when the tab opens (own chunk) | 0021 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
@@ -73,6 +75,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
 | `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
+| `scripts/transit-times.mjs` | Run by hand, **never unprompted** — same occasions as car-times: one Transitous request per venue from Duisburg-Neudorf (1 request/s, arrival by 09:00 on the next non-holiday Sunday, walks ≤ 30 min), writes `data/travel-transit.json`; `--approx` = train time + 10 min without network | 0023 |
 | `scripts/car-times.mjs` | Run by hand, **never unprompted** — only when venues are added or their coordinates change: one OSRM route per venue from Duisburg-Neudorf (1 request/s), writes `data/travel-car.json`; venues ≤ 5 km straight-line are skipped (by bike). `HOME`/`BIKE_KM` = build-data | 0022 |
 | `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the home pin position (Duisburg-Neudorf, idea 0025); bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
 | `public/map-nrw.jpg` | Committed NRW + border-region image (west edge 5.3 °E, ADR-0025): offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
@@ -120,10 +123,11 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
    registration) leave it alone.
 7. Set `researched` in the overlay file to today's date.
 8. New event: add its venue coordinates to `data/locations.json` and run
-   `node scripts/car-times.mjs` (ADR-0022) so it gets a car time.
+   `node scripts/car-times.mjs` (ADR-0022) and `node scripts/transit-times.mjs` (ADR-0023) so it gets
+   a car and a public-transport time.
 9. Run `npm run data:build` — it fails on unknown names or duplicate ids
    or a missing/invalid `researched` / `registration_opens` / `changed`, or a venue with coordinates
-   but no car time in `data/travel-car.json`.
+   but no car time in `data/travel-car.json` or no entry in `data/travel-transit.json`.
 
 ## Features & Future Work
 

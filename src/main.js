@@ -1,14 +1,14 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
 import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay,
-  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel, driveShape, regionBadge } from './views.js';
+  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel, driveShape, regionBadge, setTravel } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 import { t, setLang, getLang, LANGS, locale } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
 const FEE_ANY = 100, FEE_BIN = 5, TRAVEL_MIN = 15, TRAVEL_BIN = 10;
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, minTravel: 0, minFee: 0, q: '', newOnly: false, bookable: false, race: null, sort: 'date', langInUrl: false,
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), mode: 'car', maxTravel: Infinity, maxFee: FEE_ANY, minTravel: 0, minFee: 0, q: '', newOnly: false, bookable: false, race: null, sort: 'date', langInUrl: false,
   layout: 'cards', tsort: null, tdir: 'asc', tf: {},
   drive: false, rings: false }; // idea 0024: map layers // idea 0027: list as table, its sort and column filters
 let rows = [], events = [], defaultYear = null, researched = null;
@@ -17,6 +17,12 @@ let feeMin = 25;
 // Idea 0029: drive slider in whole minutes from 15 to the longest car time (all years) rounded up to
 // 30 min = any (today 180).
 let travelAny = 240;
+// ADR-0023 (idea 0026): travel mode car (default) | transit. The slider's right end per mode; the filter,
+// sort, bar chart, table column and map shapes use the minutes of the active mode.
+const MODES = ['car', 'transit'];
+const anyFor = { car: 240, transit: 240 };
+let transitRef = null;
+const tmin = (r) => (state.mode === 'transit' ? r.transit?.minutes : r.travel?.minutes);
 
 // Idea 0016: view, year, filters and the open race live in the query string (shareable link).
 // Only values that differ from the default are written; replaceState adds no history entries.
@@ -75,6 +81,7 @@ function writeUrl() {
     if (state.tsort && state.tdir === 'desc') p.push(['tdir', 'desc']);
     for (const k of TABLE_COLS) if (state.tf[k]) p.push([`f.${k}`, state.tf[k]]);
   }
+  if (state.mode !== 'car') p.push(['mode', state.mode]); // idea 0026
   if (state.drive) p.push(['drive', 1]); // idea 0024
   if (state.rings) p.push(['rings', 1]);
   if (state.race) p.push(['race', state.race]);
@@ -91,6 +98,8 @@ function readUrl(years) {
   if (years.includes(+u.get('year'))) state.year = +u.get('year');
   for (const k of (u.get('dist') ?? '').split(',')) if (CLASSES.includes(k)) state.classes.add(k);
   for (const k of (u.get('swim') ?? '').split(',')) if (SWIMS.includes(k)) state.swims.add(k);
+  if (MODES.includes(u.get('mode'))) state.mode = u.get('mode'); // idea 0026; unknown = car
+  setSliderEnd(); state.maxTravel = travelAny; // default "any" at the right end of the active mode
   // idea 0029: whole minutes; from the right end on = any, below 15 = 15 (old links like travel=90 still work)
   if (/^\d+$/.test(u.get('travel') ?? '')) state.maxTravel = Math.min(travelAny, Math.max(TRAVEL_MIN, +u.get('travel')));
   // idea 0028: whole euros; >= 100 = any, below the left end = left end (old links like fee=40 still work)
@@ -141,7 +150,7 @@ function matches(r, skip = null) {
 // no time stays visible.
 function inTravel(r) {
   if (r.travel?.bike) return !travelLo();
-  const m = r.travel?.minutes;
+  const m = tmin(r); // idea 0026: active mode; no value stays visible
   return m == null || ((!travelHi() || m <= state.maxTravel) && (!travelLo() || m >= state.minTravel));
 }
 // Idea 0012: cheapest start only (cost.min); unknown fee stays visible. Idea 0034: within [min, max].
@@ -161,7 +170,7 @@ function filtered() {
 // Idea 0017: list order. Fee = cost.min, Travel = travel.minutes, ascending; missing values last;
 // ties and the missing ones by date.
 // ADR-0022: travel = car minutes; venues by bike come first.
-const SORT_KEY = { fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : r.travel?.minutes) };
+const SORT_KEY = { fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : tmin(r)) }; // idea 0026: active mode
 const byDate = (a, b) => a.edition.date.localeCompare(b.edition.date);
 function ordered(list) {
   const key = SORT_KEY[state.sort];
@@ -201,7 +210,7 @@ function renderSliders(hits) {
   for (const r of rows) {
     if (r.year !== state.year) continue;
     if (r.cost != null && matches(r, 'fee')) fee[Math.min(fee.length - 1, Math.max(0, Math.floor((r.cost.min - feeMin) / FEE_BIN)))]++;
-    const m = r.travel?.bike ? TRAVEL_MIN : r.travel?.minutes;
+    const m = r.travel?.bike ? TRAVEL_MIN : tmin(r);
     if (m != null && matches(r, 'travel')) travel[Math.min(travel.length - 1, Math.max(0, Math.floor((m - TRAVEL_MIN) / TRAVEL_BIN)))]++;
   }
   renderBars($('#fee-hist'), { min: feeMin, max: FEE_ANY, bin: FEE_BIN, lo: Math.max(state.minFee, feeMin), hi: state.maxFee,
@@ -220,7 +229,7 @@ const TABLE_KEY = {
   date: (r) => r.edition.date, name: (r) => r.name, location: (r) => r.location,
   dist: (r) => { const k = Object.keys(r.distances).map((x) => DIST_RANK[x]).filter((x) => x != null); return k.length ? Math.min(...k) : null; },
   swim: (r) => (r.swim_type ? swimLabel(r.swim_type) : null),
-  fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : r.travel?.minutes), // ADR-0022: by bike first
+  fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : tmin(r)), // ADR-0022: by bike first; idea 0026: active mode
   status: (r) => statusLabel(r.edition.status),
 };
 // Empty values last in both directions; ties by date.
@@ -282,7 +291,7 @@ function renderMapView(list) {
   if (mapFailed) { app.innerHTML = renderMap(list, MAP_IMG); return; }
   let box = app.querySelector('#lmap');
   // Idea 0024: the layer switches live in the Leaflet map; the static fallback ignores drive/rings.
-  const layers = mapMod ? { drive: state.drive, rings: state.rings } : {};
+  const layers = mapMod ? { drive: state.drive, rings: state.rings, mode: state.mode } : {};
   if (!box) { app.innerHTML = renderMapShell(list.length, layers); box = app.querySelector('#lmap'); }
   else app.querySelector('.legends').innerHTML = renderMapLegend(list.length, layers);
   if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate, driveShape, regionBadge },
@@ -300,7 +309,18 @@ function keepPlace(update) {
 }
 const refilter = () => keepPlace(render);
 
+// Idea 0026: the slider's right end follows the mode; labels and handles follow too.
+function setSliderEnd() {
+  travelAny = anyFor[state.mode];
+  $('#travel').max = $('#travel-min').max = travelAny;
+}
 function render() {
+  setTravel(state.mode, transitRef);
+  const transit = state.mode === 'transit';
+  $('#travel-label').textContent = t(transit ? 'filter.transit' : 'filter.travel');
+  $('#travel-min').setAttribute('aria-label', t(transit ? 'filter.transitMinAria' : 'filter.travelMinAria'));
+  $('#travel').setAttribute('aria-label', t(transit ? 'filter.transitMaxAria' : 'filter.travelMaxAria'));
+  document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === state.mode));
   const list = filtered();
   renderSliders(list.length);
   if (state.view !== 'map') mapMod?.destroy(); // map.remove() before its container goes away
@@ -400,6 +420,17 @@ $('#bookable').addEventListener('click', (e) => {
 $('#new-only').addEventListener('click', (e) => {
   state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); refilter();
 });
+// Idea 0026: travel mode switch. Bounds that were "not set" stay so; set bounds snap to the new right end.
+document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.mode === state.mode) return;
+  const loFree = !travelLo(), hiFree = !travelHi();
+  state.mode = b.dataset.mode;
+  setSliderEnd();
+  state.maxTravel = hiFree ? travelAny : Math.min(state.maxTravel, travelAny);
+  state.minTravel = loFree ? TRAVEL_MIN : Math.min(state.minTravel, state.maxTravel);
+  $('#travel').value = state.maxTravel; $('#travel-min').value = Math.max(state.minTravel, TRAVEL_MIN);
+  refilter();
+}));
 // Idea 0034: min and max handle; they cannot pass each other (min <= max, equal allowed).
 for (const [lo, hi, kLo, kHi] of [['#fee-min', '#fee', 'minFee', 'maxFee'], ['#travel-min', '#travel', 'minTravel', 'maxTravel']]) {
   $(lo).addEventListener('input', (e) => { e.target.value = state[kLo] = Math.min(+e.target.value, +$(hi).value); refilter(); });
@@ -471,9 +502,13 @@ try {
   const fees = events.map((e) => e.cost?.min).filter((v) => v != null);
   if (fees.length) feeMin = Math.min(FEE_ANY - FEE_BIN, Math.floor(Math.min(...fees) / FEE_BIN) * FEE_BIN);
   $('#fee').min = $('#fee-min').min = feeMin;
-  const mins = events.map((e) => e.travel?.minutes).filter((v) => v != null);
-  if (mins.length) travelAny = Math.max(TRAVEL_MIN + 30, Math.ceil(Math.max(...mins) / 30) * 30);
-  $('#travel').max = $('#travel-min').max = travelAny; state.maxTravel = Math.min(state.maxTravel, travelAny);
+  // Idea 0029/0026: right end = longest time of each mode over all years, rounded up to 30 min.
+  for (const [k, get] of [['car', (e) => e.travel?.minutes], ['transit', (e) => e.transit?.minutes]]) {
+    const mins = events.map(get).filter((v) => v != null);
+    if (mins.length) anyFor[k] = Math.max(TRAVEL_MIN + 30, Math.ceil(Math.max(...mins) / 30) * 30);
+  }
+  transitRef = loaded.transitReference;
+  setSliderEnd(); state.maxTravel = Math.min(state.maxTravel, travelAny);
   if (researched) $('#checked').hidden = false;
   const years = [...new Set(rows.map((r) => r.year))].sort();
   const upcoming = rows.filter((r) => r.edition.date >= todayIso()).map((r) => r.year).sort()[0];

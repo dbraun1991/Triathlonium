@@ -136,6 +136,22 @@ for (const [name, e] of events) {
   e.travel = bike ? { bike: true, km: null, minutes: null, text: null } : { km: c?.km ?? null, minutes: c?.minutes ?? null, text: null };
 }
 
+// ADR-0023 (idea 0026): public-transport time from home, computed once by scripts/transit-times.mjs into
+// data/travel-transit.json ({ source, reference, events: { <name>: { minutes, transfers[, approx] } | null } }).
+// Venues by bike are not asked (they show "by bike" in both modes); every other venue with coordinates
+// needs a key (null = no connection found). The reference time goes to the top of the JSON.
+const transitFile = JSON.parse(readFileSync('data/travel-transit.json', 'utf8'));
+if (!['transitous', 'vrr-efa', 'approx'].includes(transitFile.source)) throw new Error('travel-transit.json: unknown source');
+const transitReference = transitFile.source === 'approx' ? null : transitFile.reference ?? null;
+for (const name of Object.keys(transitFile.events)) if (!events.has(name)) throw new Error(`travel-transit.json: unknown event "${name}"`);
+for (const [name, e] of events) {
+  const has = Object.hasOwn(transitFile.events, name);
+  if (e.geo && !e.travel.bike && !has) throw new Error(`travel-transit.json: "${name}" has coordinates but no transit entry — run node scripts/transit-times.mjs`);
+  const v = has ? transitFile.events[name] : null;
+  if (v && !Number.isInteger(v.minutes)) throw new Error(`travel-transit.json: "${name}" needs integer minutes`);
+  e.transit = v ? { minutes: v.minutes, transfers: v.transfers ?? null, ...(v.approx ? { approx: true } : {}) } : null;
+}
+
 // Derived from the free-text swim venue (ADR-0012): pool | open-water | null.
 const swimType = (v) => !v ? null
   : /badesee|see\b|kanal|rhein|hafen|talsperre|regattabahn/i.test(v) ? 'open-water'
@@ -149,18 +165,20 @@ for (const e of list) { if (ids.has(e.id)) throw new Error(`duplicate id ${e.id}
 // public/data/ and worker/ hold only gitignored output, so a fresh checkout (CI) lacks them.
 mkdirSync('public/data', { recursive: true });
 mkdirSync('worker', { recursive: true });
-writeFileSync('public/data/events.json', JSON.stringify({ generated: new Date().toISOString(), researched, events: list }, null, 1));
+writeFileSync('public/data/events.json', JSON.stringify({ generated: new Date().toISOString(), researched, transit_reference: transitReference, transit_source: transitFile.source, events: list }, null, 1));
 
 // ---- D1 seed ----
 const q = (v) => (v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const sql = ['DELETE FROM meta;', 'DELETE FROM distances;', 'DELETE FROM editions;', 'DELETE FROM events;',
-  `INSERT INTO meta VALUES ('researched', ${q(researched)});`];
+  `INSERT INTO meta VALUES ('researched', ${q(researched)});`,
+  `INSERT INTO meta VALUES ('transit_reference', ${q(transitReference)});`, `INSERT INTO meta VALUES ('transit_source', ${q(transitFile.source)});`];
 for (const e of list) {
   const c = e.cost, sur = c && (c.surcharge_eur || c.surcharge_note)
     ? JSON.stringify({ surcharge_eur: c.surcharge_eur, surcharge_note: c.surcharge_note }) : null;
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
     c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type,
-    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null, e.region].map(q).join(', ')});`);
+    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null, e.region,
+    e.transit?.minutes, e.transit?.transfers, e.transit?.approx ? 1 : null].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
     sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null, d.changed].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))

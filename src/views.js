@@ -49,7 +49,33 @@ const regLine = (r) => {
 // ADR-0019: isNew is set in main.js (changed === latest researched).
 const fresh = (r) => (r.isNew ? `<span class="badge s-new">${esc(t('badge.new'))}</span>` : '');
 // ADR-0022 (idea 0023): cards show the car time, or "by bike" close to home.
-const drive = (r) => esc(r.travel?.bike ? t('travel.bike') : r.travel?.minutes == null ? '—' : `🚗 ${fmtDrive(r.travel)}`);
+// ADR-0023 (idea 0026): the travel mode (car | transit) and the timetable reference, set by main.js.
+let mode = 'car', transitRef = null;
+export const setTravel = (m, ref) => { mode = m; transitRef = ref; };
+const hm = (m) => `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`;
+// Short text of the active mode: car "🚗 62 km · 0:45" (0023), transit "🚆 1:20 · 2×" / "direct",
+// estimate "🚆 ≈ 1:20"; no value "—"; by bike in both modes.
+export const travelText = (r) => {
+  if (r.travel?.bike) return t('travel.bike');
+  if (mode === 'transit') {
+    const x = r.transit;
+    if (!x) return '—';
+    if (x.approx) return `🚆 ≈ ${hm(x.minutes)}`;
+    return `🚆 ${hm(x.minutes)}${x.transfers == null ? '' : ` · ${x.transfers === 0 ? t('travel.direct') : t('travel.transfersShort', { n: x.transfers })}`}`;
+  }
+  return r.travel?.minutes == null ? '—' : `🚗 ${fmtDrive(r.travel)}`;
+};
+const drive = (r) => esc(travelText(r));
+// Detail line "By public transport": "1:20 · 2 transfers" / "≈ 1:20", plus the small reference note.
+function transitDetail(r) {
+  const x = r.transit;
+  if (!x) return '—';
+  const time = x.approx ? `≈ ${hm(x.minutes)}` : `${hm(x.minutes)}${x.transfers == null ? ''
+    : ` · ${x.transfers === 0 ? t('travel.direct') : x.transfers === 1 ? t('detail.transferOne') : t('detail.transfers', { n: x.transfers })}`}`;
+  const note = x.approx ? t('detail.transitApprox')
+    : transitRef ? t('detail.transitNote', { date: fmtDate(transitRef.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) }) : '';
+  return `${esc(time)}${note ? `<br><small>${esc(note)}</small>` : ''}`;
+}
 const empty = () => `<p class="empty">${esc(t('list.empty'))}</p>`;
 
 /** `tba`: rows of last year's edition for events without a date this year (idea 0003). */
@@ -205,7 +231,7 @@ export const driveShape = (shape, status) => `<svg class="shape st-${esc(status)
   + `<g class="halo">${SHAPES[shape]}</g><g class="body">${SHAPES[shape]}</g>${status === 'cancelled' ? '<path class="x" d="M-4-4 4 4M4-4-4 4"/>' : ''}</svg>`;
 export const renderMapLegend = (n, layers = {}) =>
   `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`
-  + (layers.drive ? `<p class="map-legend"><span>${esc(t('map.legendDrive'))}</span>${LEGEND_DRIVE.map(([s, l]) => `<span>${driveShape(s, 'confirmed')}${l}</span>`).join('')}</p>` : '')
+  + (layers.drive ? `<p class="map-legend"><span>${esc(t(layers.mode === 'transit' ? 'map.legendTransit' : 'map.legendDrive'))}</span>${LEGEND_DRIVE.map(([s, l]) => `<span>${driveShape(s, 'confirmed')}${l}</span>`).join('')}</p>` : '')
   + (layers.rings ? `<p class="map-legend"><span><i class="ring-swatch"></i>${esc(t('map.legendRings'))}</span></p>` : '');
 
 /** Interactive map (ADR-0021): only the container and legend; src/map.js fills the container. */
@@ -237,8 +263,7 @@ export function renderDetail(r, tbaYear = null) {
     <table class="dist-table">${rows || `<tr><td>${esc(t('detail.noDistances'))}</td></tr>`}</table>
     <dl>
       ${r.travel?.bike ? `<dt>${esc(t('detail.byBike'))}</dt><dd>${esc(t('detail.bikeNear'))}</dd>`
-        : `<dt>${esc(t('detail.byCar'))}</dt><dd>${esc(fmtDrive(r.travel))}</dd>`}
-      ${r.train?.text ? `<dt>${esc(t('detail.byTrain'))}</dt><dd>${esc(r.train.text)}</dd>` : ''}
+        : `<dt>${esc(t('detail.byCar'))}</dt><dd>${esc(fmtDrive(r.travel))}</dd><dt>${esc(t('detail.byTransit'))}</dt><dd>${transitDetail(r)}</dd>`}
       <dt>${esc(t('detail.fee'))}</dt><dd>${fmtCost(r.cost)}</dd>
       ${tbaYear || cancelled(r) ? '' : `<dt>${esc(t('detail.reg'))}</dt><dd>${regValue(regField(r))}</dd>`}
       ${r.course?.swim ? `<dt>${esc(t('detail.swim'))}</dt><dd>${esc(r.course.swim)}${r.swim_type ? ` — ${esc(swimText(r))}` : ''}</dd>` : ''}

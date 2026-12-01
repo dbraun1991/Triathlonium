@@ -1,0 +1,226 @@
+{
+  "source": "transitous",
+  "reference": "2026-12-06T09:00",
+  "events": {
+    "10K-Triathlon Verl": {
+      "minutes": 183,
+      "transfers": 3
+    },
+    "Aasee Triathlon": {
+      "minutes": 102,
+      "transfers": 0
+    },
+    "ABRAXAS-Triathlon": {
+      "minutes": 130,
+      "transfers": 1
+    },
+    "Aquarius-(Wo)Man": {
+      "minutes": 143,
+      "transfers": 2
+    },
+    "BHTC Moehnesee Triathlon": {
+      "minutes": 152,
+      "transfers": 3
+    },
+    "Bielefelder Triathlon": {
+      "minutes": 131,
+      "transfers": 0
+    },
+    "Bonn Triathlon": {
+      "minutes": 101,
+      "transfers": 1
+    },
+    "Carglass Köln Triathlon": {
+      "minutes": 65,
+      "transfers": 1
+    },
+    "Covestro Triathlon": {
+      "minutes": 92,
+      "transfers": 1
+    },
+    "Dalkeman": {
+      "minutes": 134,
+      "transfers": 2
+    },
+    "Drensteinfurt Triathlon": {
+      "minutes": 158,
+      "transfers": 2
+    },
+    "ELE-Triathlon": {
+      "minutes": 72,
+      "transfers": 1
+    },
+    "Enni-Triathlon Moers": {
+      "minutes": 54,
+      "transfers": 0
+    },
+    "Gelreman": {
+      "minutes": 129,
+      "transfers": 1
+    },
+    "gochNESSTRIathlon": {
+      "minutes": 109,
+      "transfers": 1
+    },
+    "Hagener IINJOY Triathlon": {
+      "minutes": 92,
+      "transfers": 2
+    },
+    "Herbrand Niederrhein Triathlon N3T": {
+      "minutes": 128,
+      "transfers": 3
+    },
+    "High Tech Triathlon": {
+      "minutes": 172,
+      "transfers": 2
+    },
+    "Hückelswagener Triathlon": {
+      "minutes": 194,
+      "transfers": 5
+    },
+    "indeland Triathlon": {
+      "minutes": 174,
+      "transfers": 3
+    },
+    "ITH-Hennesee-Triathlon": {
+      "minutes": 173,
+      "transfers": 3
+    },
+    "Kamener Sparkassentriathlon": {
+      "minutes": 83,
+      "transfers": 0
+    },
+    "Kindelsberg Triathlon": {
+      "minutes": 201,
+      "transfers": 3
+    },
+    "Lichtenvoordse Cross Triathlon": {
+      "minutes": 163,
+      "transfers": 3
+    },
+    "Lipperlandtriathlon": {
+      "minutes": 159,
+      "transfers": 2
+    },
+    "Menden Cross-Triathlon": {
+      "minutes": 112,
+      "transfers": 2
+    },
+    "Nibelungen-Triathlon": {
+      "minutes": 97,
+      "transfers": 2
+    },
+    "Nordhorner Triathlon": {
+      "minutes": 209,
+      "transfers": 3
+    },
+    "Oelder Triathlon": {
+      "minutes": 109,
+      "transfers": 0
+    },
+    "Reiling-Triathlon Harsewinkel": {
+      "minutes": 135,
+      "transfers": 2
+    },
+    "Rheiner Channel Triathlon": {
+      "minutes": 135,
+      "transfers": 1
+    },
+    "Riesenbecker-Polyvlies-Triathlon": {
+      "minutes": 202,
+      "transfers": 3
+    },
+    "Rijntocht": {
+      "minutes": 145,
+      "transfers": 1
+    },
+    "Saerbecker Triathlon": {
+      "minutes": 165,
+      "transfers": 3
+    },
+    "Sassenberger Triathlon": {
+      "minutes": 205,
+      "transfers": 3
+    },
+    "Siegburger Triathlon": {
+      "minutes": 78,
+      "transfers": 0
+    },
+    "Sparda Münster City Triathlon": {
+      "minutes": 105,
+      "transfers": 0
+    },
+    "Sparkassen-Triathlon Dortmund": {
+      "minutes": 84,
+      "transfers": 1
+    },
+    "Stadstriathlon Weert": {
+      "minutes": 138,
+      "transfers": 4
+    },
+    "Stadstriatlon Zutphen": {
+      "minutes": 151,
+      "transfers": 1
+    },
+    "Stadtwerke Borken Triathlon": {
+      "minutes": 103,
+      "transfers": 1
+    },
+    "Stadtwerke-Bochum-Triathlon": {
+      "minutes": 51,
+      "transfers": 0
+    },
+    "Stadtwerke-Ratingen-Triathlon": {
+      "minutes": 66,
+      "transfers": 1
+    },
+    "Steinbecker Triathlon": {
+      "minutes": 231,
+      "transfers": 3
+    },
+    "Steinfurter Volksbank Triathlon": {
+      "minutes": 175,
+      "transfers": 2
+    },
+    "Tri-4-Fun Triathlon SVKT 07 Minden": {
+      "minutes": 163,
+      "transfers": 1
+    },
+    "Triathlon Eibergen": {
+      "minutes": 221,
+      "transfers": 5
+    },
+    "Triathlon Stein": {
+      "minutes": 164,
+      "transfers": 5
+    },
+    "Triathlon Wijchen": {
+      "minutes": 202,
+      "transfers": 2
+    },
+    "Vredener Sparkassen Triathlon": {
+      "minutes": 149,
+      "transfers": 2
+    },
+    "Wasserstraßer Volks- und Staffeltriathlon": {
+      "minutes": 196,
+      "transfers": 4
+    },
+    "Weseler Sparkassentriathlon": {
+      "minutes": 96,
+      "transfers": 2
+    },
+    "Weserberglandtriathlon Höxter": {
+      "minutes": 221,
+      "transfers": 3
+    },
+    "Willicher Triathlon": {
+      "minutes": 76,
+      "transfers": 2
+    },
+    "Wuppertaler Sparkassen Crosstriathlon": {
+      "minutes": 77,
+      "transfers": 2
+    }
+  }
+}

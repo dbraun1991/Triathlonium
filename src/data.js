@@ -9,7 +9,8 @@ async function get(url) {
 }
 
 /** Both paths give `{ events, researched }`; researched = date of the last re-check or null (idea 0004). */
-const pick = (d) => ({ events: d.events, researched: d.researched ?? null });
+const pick = (d) => ({ events: d.events, researched: d.researched ?? null,
+  transitReference: d.transit_reference ?? null, transitSource: d.transit_source ?? null }); // ADR-0023
 
 export async function loadEvents() {
   if (API) {

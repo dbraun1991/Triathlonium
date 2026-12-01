@@ -16,12 +16,14 @@ const MAX_BOUNDS = MAP_BOUNDS.pad(0.25); // a little room around NRW, not much m
 export const HOME = [51.4260, 6.7910];
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-let map = null, pins = null, rings = null, img = '', layers = { drive: false, rings: false, onToggle: () => {} };
+let map = null, pins = null, rings = null, img = '', layers = { drive: false, rings: false, mode: 'car', onToggle: () => {} };
 
 // Idea 0024: drive-time steps in minutes. Idea 0038: each step is a pin shape (the status stays the fill);
 // by bike = nearest step, no time = diamond.
 export const DRIVE_STEPS = [[30, 'circle', '≤ 30 min'], [60, 'square', '≤ 60 min'], [90, 'triangle', '≤ 90 min'], [Infinity, 'star', '> 90 min']];
-const driveStep = (tr) => (tr?.bike ? DRIVE_STEPS[0] : tr?.minutes == null ? null : DRIVE_STEPS.find(([m]) => tr.minutes <= m));
+// ADR-0023 (idea 0026): the minutes of the active travel mode choose the shape; by bike = nearest step.
+const minutes = (r) => (layers.mode === 'transit' ? r.transit?.minutes : r.travel?.minutes);
+const driveStep = (r) => (r.travel?.bike ? DRIVE_STEPS[0] : minutes(r) == null ? null : DRIVE_STEPS.find(([m]) => minutes(r) <= m));
 const RING_KM = [25, 50, 100, 150];
 
 /** Shows the map in `box` with one pin per row; keeps zoom and position when only rows change.
@@ -111,7 +113,7 @@ function setPins(rows, onOpen) {
   for (const r of rows) {
     if (!r.geo) continue;
     const status = t(`status.${r.edition.status}`);
-    const step = layers.drive ? driveStep(r.travel) : null;
+    const step = layers.drive ? driveStep(r) : null;
     const marker = L.marker([r.geo.lat, r.geo.lon], {
       keyboard: true, riseOnHover: true,
       // Same inside as before, so the pin shapes of idea 0020 apply; fixed pixel size at every zoom.
@@ -120,8 +122,9 @@ function setPins(rows, onOpen) {
       icon: L.divIcon({ className: 'pin', html: layers.drive ? driveShape(step?.[1] ?? 'diamond', r.edition.status)
         : `<span class="dot st-${esc(r.edition.status)}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
     });
-    const drive = !layers.drive ? '' : r.travel?.bike ? ' · 🚲' : r.travel?.minutes == null ? ' · 🚗 —'
-      : ` · 🚗 ${r.travel.minutes / 60 | 0}:${String(r.travel.minutes % 60).padStart(2, '0')}`;
+    const emoji = layers.mode === 'transit' ? '🚆' : '🚗', mins = minutes(r);
+    const drive = !layers.drive ? '' : r.travel?.bike ? ' · 🚲' : mins == null ? ` · ${emoji} —`
+      : ` · ${emoji} ${mins / 60 | 0}:${String(mins % 60).padStart(2, '0')}`;
     // Label of idea 0018 as a Leaflet tooltip: opens at once on hover and on keyboard focus;
     // `auto` keeps it left/right inside the map, top/bottom is chosen when it opens.
     marker.bindTooltip(`<b>${esc(r.name)}</b>${esc(r.location)}${regionBadge(r)} · ${esc(fmtDate(r.edition.date))}${drive}`, // ADR-0025: region badge
@@ -137,7 +140,7 @@ function setPins(rows, onOpen) {
     const aria = t('map.pinAria', { name: r.name, location: r.location, date: fmtDate(r.edition.date), status });
     // Idea 0038: the drive step joins the label while the layer is on.
     icon.setAttribute('aria-label', !layers.drive ? aria
-      : `${aria} · ${r.travel?.bike ? t('travel.bike') : step ? step[2] : t('map.noDrive')}`);
+      : `${aria} · ${r.travel?.bike ? t('travel.bike') : step ? step[2] : t(layers.mode === 'transit' ? 'map.noTransit' : 'map.noDrive')}`);
     // Enter and Space open the race; preventDefault also stops Leaflet's own Enter → click (keypress).
     icon.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(r.id); } });
   }

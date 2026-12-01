@@ -77,6 +77,11 @@
       <!-- idea 0029: both sliders with bar charts as one block, so they always share a row (only that row
            grows); search and sort sit before them so the chips row takes them. Divs, not labels: clicks on the bar
            charts do nothing (idea 0028). -->
+      <!-- idea 0026 (ADR-0023): which travel time the page shows; car is the default, not a filter -->
+      <div class="seg mode" role="group" aria-label="Travel mode" data-i18n-aria="mode.aria">
+        <button data-mode="car" aria-pressed="true" data-i18n="mode.car">🚗 Car</button>
+        <button data-mode="transit" aria-pressed="false" data-i18n="mode.transit">🚆 Transit</button>
+      </div>
       <div class="ranges">
       <!-- idea 0034: two stacked native range inputs = one track with a min and a max handle -->
       <div class="field hist-field" role="group" aria-labelledby="travel-label"><span id="travel-label" data-i18n="filter.travel">Drive</span>

@@ -1,12 +1,14 @@
 # 0030: Feld „Anmeldung“ (Datum, Uhrzeit oder „unbekannt“) im Tagesdialog und Detail
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-01
+Status: Agent Ready · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („bitte in der monats kachel (zoom) den anmeldetermin (datum & uhrzeit / unknown) als feld hinzufügen“; geklärt: gemeint sind Tagesdialog und Detail aus dem Kalender) · [ADR-0024](../adrs/0024-registration-opens-with-time.md)
 Berührt: scripts/build-data.mjs, src/views.js, src/util.js, src/i18n.js, src/style.css, agents.md, README.md
 Konflikte: ADR 0017 (nur Datum, nur als Badge) — gelöst: [ADR-0024](../adrs/0024-registration-opens-with-time.md)
 Hängt ab von: –
 
 ## Idee
+
+_Value 6 → 8 (User, 2026-12-01: hohe Prio, Vorstufe für Idee 0032)._
 
 Der Anmeldestart wird zum festen Feld. Es steht in jedem Eintrag des Tagesdialogs und im
 Detaildialog. Es zeigt Datum und Uhrzeit, wenn bekannt, sonst ausdrücklich „unbekannt“. Das

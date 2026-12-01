@@ -1,12 +1,14 @@
 # 0031: Recherche Anmeldestart (Datum und Uhrzeit) für die Saison 2027
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-01
+Status: Agent Ready · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 (Runner soll Anmeldetermine inkl. Uhrzeit recherchieren, eigene Idee) · [ADR-0024](../adrs/0024-registration-opens-with-time.md)
 Berührt: data/2027.json
 Konflikte: –
 Hängt ab von: Idee 0030 (Format mit Uhrzeit in `build-data`)
 
 ## Idee
+
+_Value 6 → 8 (User, 2026-12-01: hohe Prio, Vorstufe für Idee 0032)._
 
 Für jedes Event mit 2027er-Edition die Veranstalterseite nach dem Anmeldestart absuchen und, wenn
 dort ein fester Termin steht, `registration_opens` mit Uhrzeit eintragen.

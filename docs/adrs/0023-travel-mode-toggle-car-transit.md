@@ -25,6 +25,7 @@ default bleibt auto").
   reference Sunday** (race mornings), fastest journey. Only coordinates and a generic User-Agent are
   sent, at most 1 request per second, never in the build or CI. The result is committed as
   `data/travel-transit.json` (`{ <event name>: { minutes, transfers } }` plus the reference date).
+- Venues within cycling reach (ADR-0022) are not queried and show "by bike" in both modes.
 - No journey found = no value ("—"); nothing is guessed.
 - The spreadsheet train value stays in the base file (ADR-0006) but is **no longer shown**; the
   computed public-transport time replaces the "By train" line of ADR-0022.

@@ -1,6 +1,6 @@
 # 0019: Weitere Sprachen Französisch und Spanisch
 
-Status: Agent Ready · Value: 4 · Stand: 2026-12-01
+Status: In Arbeit (Runner, 2026-12-01 00:58) · Value: 4 · Stand: 2026-12-01
 Quelle: User, 2026-12-01
 Berührt: src/i18n.js, scripts/check-i18n.mjs, src/main.js, index.html, src/style.css, agents.md, README.md
 Konflikte: – (ADR-0020 sieht weitere Sprachen ausdrücklich vor: „one more table plus an entry in the switch“)

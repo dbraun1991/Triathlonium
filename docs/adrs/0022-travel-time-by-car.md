@@ -1,7 +1,7 @@
 # ADR-0022: Travel time means driving time by car, computed from the venue coordinates
 
 - Status: Accepted
-- Date: 2026-12-01 (revised the same day before implementation: start point Duisburg-Neudorf)
+- Date: 2026-12-01 (revised the same day before implementation: start point Duisburg-Neudorf; bike-reach rule)
 
 ## Context
 
@@ -19,6 +19,9 @@ travel value at all (idea 0009), and every venue already has coordinates (`data/
   `mkmap.py` handles OSM tiles. It sends only venue coordinates and a generic User-Agent, makes
   at most 1 request per second, and is never run in the build or CI. The result is committed as
   `data/travel-car.json` (`{ <event name>: { km, minutes } }`, like `locations.json`).
+- **Venues within cycling reach need no car time** (user, 2026-12-01: an event reachable by bike
+  in 20 minutes needs no car/public-transport journey). Rule: at most **5 km straight-line** from
+  Duisburg-Neudorf; such events are shown as "by bike", pass every travel filter and sort first.
 - Times are free-flow routing times without traffic. The UI says "by car", nothing more precise.
 - The train value from the base file is **kept, not deleted** (ADR-0006: the export is not
   restructured). It moves to a secondary `train` field and is shown only in the detail dialog.
@@ -28,7 +31,8 @@ travel value at all (idea 0009), and every venue already has coordinates (`data/
 ## Consequences
 
 - All 46 events get a travel time, including the three from idea 0009 (which is dropped).
-- IRONMAN 70.3 Duisburg gets a real short drive instead of "0 km / 0:00".
+- IRONMAN 70.3 Duisburg (2.4 km) is shown as "by bike" instead of "0 km / 0:00" (OSRM routed it
+  onto a footpath in the Sportpark Wedau: 6 km / 37 min).
 - New venues need a re-run of the script; `build-data` fails if an event with coordinates has no
   car time.
 - One more hand-run external call (OSRM), with the same rules as the tile script.

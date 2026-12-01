@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto (Rad-nahe Events: „by bike“) | 7 | nach 0015 |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Fahrzeit-Farben + km-Ringe, umschaltbar | 6 | nach 0022, 0023, 0025 |
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |
@@ -80,7 +81,6 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
-| [0023](0023-fahrzeit-auto.md) | Fahrzeit mit dem Auto | 7 | IRONMAN Duisburg 6 km / 37 min (OSRM-Ziel auf Weg im Sportpark) — anderen Zielpunkt? |
 
 ## Rohideen
 

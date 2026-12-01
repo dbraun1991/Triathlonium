@@ -27,7 +27,9 @@ die Autozeiten (Regeln laut ADR-0023).
   nach Name sortiert. Findet die API keine Verbindung: `null` für das Event (kein Raten).
   Der Runner führt das Skript einmal aus und checkt die Datei ein.
 - Plausibilitätscheck im Bericht: drei Stichproben (z. B. Moers, Aachen, Bielefeld) mit Minuten
-  und Umstiegen; Anzahl der `null`-Events nennen. IRONMAN Duisburg unter 45 min.
+  und Umstiegen; Anzahl der `null`-Events nennen. Rad-nahe Events (Idee 0023, `BIKE_KM`) werden nicht
+  abgefragt, fehlen in der Datei und zeigen in beiden Modi „🚲 by bike“ (gleiches Verhalten bei
+  Filter, Sortierung und Detail wie in 0023; Karte: dunkelste Stufe).
 - Ist die API nicht erreichbar oder liefert für mehr als 10 Events Fehler: zurücksetzen,
   `Klärung nötig` mit der Fehlermeldung, Entwurf nach `.runner/`.
 

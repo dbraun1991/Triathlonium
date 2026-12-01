@@ -1,7 +1,7 @@
 # 0023: Fahrzeit mit dem Auto statt Zug (alle Events, per Skript)
 
-Status: Klärung nötig · Value: 7 · Stand: 2026-12-01
-Quelle: User, 2026-12-01 („please always travel times by car“; Startpunkt Duisburg-Neudorf, User 2026-12-01)
+Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Quelle: User, 2026-12-01 („please always travel times by car“; Startpunkt Duisburg-Neudorf, User 2026-12-01; Rad-Regel, User 2026-12-01: „Ein Event, welches in 20 min per Rad erreichbar ist (dies ist nötig), benötigt keine Anfahrt per Öffi/Auto.“)
 Berührt: scripts/car-times.mjs (neu), data/travel-car.json (neu), data/2026.json, data/2027.json (nur `note`), scripts/build-data.mjs, migrations/0006_train.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/util.js, src/i18n.js, index.html, agents.md, README.md
 Konflikte: ADR 0006 (Basisdatei nicht umbauen) — gelöst: [ADR-0022](../adrs/0022-travel-time-by-car.md), Zugwert bleibt in der Basisdatei und wird nur umgehängt · Idee 0009 — gelöst: verworfen, durch diese Idee ersetzt
 Hängt ab von: Idee 0015 (i18n `t()`, dieselben Dateien)
@@ -15,6 +15,10 @@ Regeln laut ADR-0022.
 ## Akzeptanzkriterien
 
 **Skript und Daten**
+- **Rad-Nähe (ADR-0022, Nachtrag):** Events mit höchstens **5 km Luftlinie** (Haversine) von Home
+  gelten als „mit dem Rad“ und bekommen **keine** Autozeit. Die Grenze ist eine Konstante
+  (`BIKE_KM = 5`) in `build-data` und im Skript. Heute betrifft das nur IRONMAN 70.3 Duisburg
+  (2,4 km); das nächste Event (Moers) liegt bei 11,6 km.
 - `scripts/car-times.mjs` (Node, keine Abhängigkeit, `fetch`): Für jedes Event in
   `data/locations.json` eine Route von Duisburg-Neudorf (51.4260, 6.7910, Home laut Idee 0025) zum Ort über
   `https://router.project-osrm.org/route/v1/driving/{lon},{lat};{lon},{lat}?overview=false`.
@@ -23,7 +27,9 @@ Regeln laut ADR-0022.
 - Ergebnis `data/travel-car.json`: `{ "<Eventname>": { "km": <ganzzahlig>, "minutes": <ganzzahlig> } }`,
   sortiert nach Name, eingecheckt. Der Runner führt das Skript einmal aus und checkt die Datei ein.
 - Plausibilitätscheck im Bericht: drei Stichproben (z. B. Moers, Aachen, Bielefeld) mit km und
-  Minuten. Kein Wert über 4 h, IRONMAN 70.3 Duisburg unter 20 min.
+  Minuten. Kein Wert über 4 h. Rad-nahe Events werden nicht abgefragt und fehlen in der Datei.
+  Der Entwurf `.runner/0023-entwurf-travel-car.json` (46 Werte, alle außer IRONMAN plausibel)
+  darf übernommen werden, ohne IRONMAN-Eintrag; dann ist kein neuer OSRM-Lauf nötig.
 - Ist OSRM nicht erreichbar oder liefert Fehler: nichts raten, zurücksetzen, `Klärung nötig` mit der
   Fehlermeldung.
 
@@ -32,7 +38,10 @@ Regeln laut ADR-0022.
   Frontend formatiert. Der bisherige Zugwert (`distance_from_duisburg` bzw. Overlay-`travel`) wird zu
   `train: { text, km, minutes }`, wie er heute geparst wird.
 - `build-data` bricht ab, wenn ein Event mit Eintrag in `locations.json` keinen Eintrag in
-  `travel-car.json` hat, oder bei unbekannten Namen in `travel-car.json`.
+  `travel-car.json` hat (außer rad-nahen Events), bei unbekannten Namen in `travel-car.json` und
+  wenn ein rad-nahes Event dort einen Eintrag hat.
+- Rad-nahe Events bekommen `travel: { bike: true, km: null, minutes: null, text: null }`
+  (D1: Spalte `travel_bike` in derselben Migration `0006`).
 - `data/triathlons-nrw-2026.json` und die Overlays bleiben unverändert.
 
 **D1 / Worker**
@@ -43,6 +52,9 @@ Regeln laut ADR-0022.
 **Oberfläche**
 - Überall, wo heute die Fahrzeit steht (Karten, Tagesdialog), steht sie als „🚗 62 km · 0:45“.
   Das Format ist in EN und DE gleich und wird aus km/minutes erzeugt. Fehlt der Wert: „—“ wie bisher.
+- Rad-nahe Events zeigen statt der Autozeit „🚲 by bike“ (DE „🚲 mit dem Rad“), im Detail die Zeile
+  „By car“ entsprechend „By bike — close to home“ (DE „Mit dem Rad — nah an Home“). Sie bestehen
+  jeden „Max drive“-Filter und stehen in der Sortierung „Travel“ ganz vorn.
 - Filter „Max travel“ heißt jetzt „Max drive“ (DE „Max. Fahrzeit (Auto)“). Gleiche Spanne 30–240 min,
   Stufen und URL-Parameter `travel` unverändert. Sortierung „Travel“ nach Autominuten.
 - Detaildialog: Die bisherige Zeile „From Duisburg“ heißt „By car“ (DE „Mit dem Auto“) und zeigt
@@ -65,7 +77,7 @@ Regeln laut ADR-0022.
 
 ## Offene Fragen
 
-- Runner, 2026-12-01: **Plausibilitätskriterium „IRONMAN 70.3 Duisburg unter 20 min“ verfehlt** —
+- ~~Runner, 2026-12-01: **Plausibilitätskriterium „IRONMAN 70.3 Duisburg unter 20 min“ verfehlt** —
   zurückgesetzt, Lauf abgebrochen. `scripts/car-times.mjs` lief einmal durch (46 Orte, keine
   OSRM-Fehler). Alle anderen Werte sind plausibel (max. Höxter 217 km / 158 min; Moers 17 km / 19 min,
   Aachen 110 km / 77 min, Bielefeld 167 km / 102 min). IRONMAN Duisburg aber: **6 km / 37 min**.
@@ -77,7 +89,9 @@ Regeln laut ADR-0022.
     eigener Eintrag) — der Kartenpin bliebe am Wasser; (b) die Koordinate in `locations.json` selbst
     verschieben; (c) den Wert so übernehmen und das Kriterium streichen.
   - Entwurf gitignoriert: `.runner/0023-entwurf-car-times.mjs` und `.runner/0023-entwurf-travel-car.json`
-    (alle 46 Werte). Sonst nichts geändert.
+    (alle 46 Werte). Sonst nichts geändert.~~
+  - **Gelöst (User, 2026-12-01):** Ein Event, das per Rad in 20 min erreichbar ist, braucht keine
+    Anfahrt per Auto/ÖPNV → Rad-Regel ≤ 5 km Luftlinie (siehe Kriterien), IRONMAN ohne Autozeit.
 
 ## Umsetzung
 

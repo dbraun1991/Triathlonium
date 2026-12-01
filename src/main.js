@@ -32,7 +32,8 @@ function applyStatic() {
 {
   const l = new URLSearchParams(location.search).get('lang');
   state.langInUrl = LANGS.includes(l);
-  setLang(state.langInUrl ? l : /^de/i.test(navigator.language ?? '') ? 'de' : 'en');
+  const nav = (navigator.language ?? '').slice(0, 2).toLowerCase(); // fr → French, es → Spanish, de → German
+  setLang(state.langInUrl ? l : LANGS.includes(nav) ? nav : 'en');
 }
 
 function writeUrl() {

@@ -24,6 +24,7 @@ ab Duisburg-Neudorf einfärben, (2) Ringe in Luftlinie um Duisburg-Neudorf. So s
 - Wenn an, bekommt jeder Pin die Farbe seiner Autofahrzeit-Stufe (sequenziell, nah = dunkel):
   ≤ 30 min `#3b0f70`, ≤ 60 min `#8c2981`, ≤ 90 min `#de4968`, > 90 min `#fe9f6d`.
   Pins ohne Fahrzeit sind grau `#9a9a9a`. Heller Rand und Schatten wie bei 0020 bleiben.
+  Rad-nahe Events (Idee 0023, „by bike“) bekommen die dunkelste Stufe `#3b0f70`; ihr Hover-Label zeigt „🚲“ statt der Zeit.
 - Die Status-Form aus Idee 0020 (voll, Ring, Kreuz) bleibt erhalten. Nur die Farbe ersetzt das Orange.
   Aus = wieder Orange.
 - Legende unter der Karte zeigt bei „an“ zusätzlich die vier Stufen mit Farbe: „≤ 30 min“,

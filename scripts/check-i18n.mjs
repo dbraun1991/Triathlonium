@@ -1,12 +1,16 @@
-// Fails the build when the German UI table does not have exactly the keys of the English one
-// (ADR-0020, idea 0015).
-import { en, de } from '../src/i18n.js';
+// Fails the build when any UI table does not have exactly the keys of the English one
+// (ADR-0020, ideas 0015 and 0019).
+import * as i18n from '../src/i18n.js';
 
-const missing = Object.keys(en).filter((k) => !(k in de));
-const extra = Object.keys(de).filter((k) => !(k in en));
-if (missing.length || extra.length) {
-  if (missing.length) console.error(`i18n: missing in de: ${missing.join(', ')}`);
-  if (extra.length) console.error(`i18n: not in en: ${extra.join(', ')}`);
-  process.exit(1);
+const { en } = i18n;
+const others = i18n.LANGS.filter((l) => l !== 'en');
+let bad = false;
+for (const l of others) {
+  const table = i18n[l];
+  const missing = Object.keys(en).filter((k) => !(k in table));
+  const extra = Object.keys(table).filter((k) => !(k in en));
+  if (missing.length) { console.error(`i18n: missing in ${l}: ${missing.join(', ')}`); bad = true; }
+  if (extra.length) { console.error(`i18n: not in en, but in ${l}: ${extra.join(', ')}`); bad = true; }
 }
-console.log(`i18n: ${Object.keys(en).length} keys, en and de match`);
+if (bad) process.exit(1);
+console.log(`i18n: ${Object.keys(en).length} keys, en and ${others.join(', ')} match`);

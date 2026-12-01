@@ -68,7 +68,6 @@ flowchart TD
 |---|---|---|---|
 | [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs (Fahrzeit-Radius?) | 5 | nur Bericht, keine Daten/kein Code |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
-| [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
 
 ## In Arbeit
 
@@ -79,6 +78,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldung“: Liste der bekannten Anmeldestarts | 8 | 375 px: 4. Reiter mit Text braucht 3 Zeilen (Segment DE–ES 357–368 px > 351). Am Handy nur 📝 + 10 px Innenabstand (passt), alle als Icons, oder als Layout „Cards / Table / Sign-up“ in der Liste? |
 
 ## Rohideen
 

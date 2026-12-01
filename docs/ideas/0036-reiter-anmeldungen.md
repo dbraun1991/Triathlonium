@@ -1,6 +1,6 @@
 # 0036: Reiter „Anmeldungen“ — Liste der bekannten Anmeldestarts
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („ich brauche eine idee für eine liste mit bekannten anmeldedaten, damit diese bekannt sind“) · Umsetzung der Empfehlung C aus Idee 0032 / [docs/registration-list-review.md](../registration-list-review.md)
 Berührt: index.html, src/main.js, src/views.js, src/style.css, src/i18n.js, README.md, agents.md (Modultabelle)
 Konflikte: –
@@ -45,7 +45,34 @@ Daten aus Idee 0031.
 
 ## Offene Fragen
 
-–
+- **Runner, 2026-12-01:** Der vierte Reiter mit Text passt am Handy nicht in zwei Zeilen. Laut Kriterium habe ich
+  zurückgesetzt; Code ist nicht geändert.
+  - Gemessen in Chrome headless auf HEAD `79e96ee` (nach 0035), 375 px, verfügbare Breite 351 px. Der Reiter wurde
+    nur zum Messen per Skript eingefügt.
+  - Zeile 1 = Ansicht-Segment + 10 px + Flaggen-Dropdown (54 px).
+
+  | Variante | EN | DE | FR | ES |
+  |---|---|---|---|---|
+  | Text („Sign-up“ / „Anmeldung“ / „Inscription“ / „Inscripción“), Segment allein | 306 | 357 | 363 | 368 |
+  | → Zeilen der Reihe | 3 | 3 | 3 | 3 |
+  | nur 📝, Abstände wie heute: Zeile 1 | 329 | 348 | 359 | 364 |
+  | → Zeilen | 2 | 2 | **3** | **3** |
+  | **(a) nur 📝 und Knopf-Innenabstand 13 → 10 px** (nur ≤ 520 px): Zeile 1 | 305 | 324 | 335 | 340 |
+  | → Zeilen | 2 | 2 | 2 | 2 |
+  | (c) alle vier Reiter nur als Icon (📋 📅 🗺️ 📝): Zeile 1 | 254 | 254 | 254 | 254 |
+  | → Zeilen | 2 | 2 | 2 | 2 |
+  | (e) Text, Innenabstand 8 px, Schrift .85rem: Zeile 1 | 300 | 344 | 349 | 353 |
+  | → Zeilen | 2 | 2 | 2 | **3** |
+
+  Der Text-Reiter widerspricht also der Entscheidung 1 („auf allen Bildschirmen“) oder dem Kriterium „höchstens zwei
+  Zeilen“. Was soll gelten? Vorschläge:
+  - **(a)** Am Handy (≤ 520 px) zeigt der Reiter nur 📝, mit `aria-label`/`title` „Anmeldung“ usw.; alle Reiter
+    bekommen 10 px statt 13 px Innenabstand. Passt in allen Sprachen, ES bleiben 11 px Luft. Desktop zeigt den Text.
+  - (c) Am Handy alle vier Reiter nur als Icon: viel Luft, aber List/Calendar/Map verlieren ihren Text.
+  - (d) Kein vierter Reiter. Stattdessen ein dritter Knopf im Schalter der Liste: „Cards | Table | Sign-up“
+    (wie Idee 0027). Er sitzt im Inhalt, nicht in der Toolbar, also ohne Platzproblem. Dann gilt `layout=registrations`
+    statt `view=registrations`.
+  - (e) fällt aus, weil ES drei Zeilen braucht.
 
 **Entschieden (User, 2026-12-01: „Vorschläge übernehmen“):**
 1. Name: EN „Sign-up“, DE „Anmeldung“, FR „Inscription“, ES „Inscripción“, auf allen Bildschirmen.

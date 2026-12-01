@@ -1,6 +1,6 @@
 # 0043: UI/UX-Analyse der Filter inkl. Anordnung (Bericht, kein Code)
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („Bitte eine ui7ux analyse der filter inkl. der anordnung via runner“)
 Berührt: docs/filter-ux-review.md (neu), docs/ideas/0043-ux-analyse-filter-anordnung.md. **Kein Code**: Prototypen nur lokal, danach zurückgesetzt.
 Konflikte: –
@@ -62,4 +62,25 @@ Entscheiden tut der User; danach legt die Hauptsitzung die Umsetzungs-Ideen an.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.** Ergebnis: [docs/filter-ux-review.md](../filter-ux-review.md), auf Englisch.
+**Empfehlung C unter ≈ 1100 px + A darüber**, dazu die Quick Wins 1–5; für Idee 0036 Variante (d). Das wartet auf
+die Entscheidung des User. Kein Code geändert, keine Idee angelegt, kein ADR.
+
+Vorgehen (Chrome headless, `vite preview`, Build von `ac52b23`):
+- **Bestandsaufnahme** aller Bedienelemente in Toolbar, Liste/Tabelle und Karte: Funktion, Standard,
+  Link-Parameter, ob sie in „Filters (n)“ zählen.
+- **Screenshots und Höhe der klebenden Toolbar** bei 375 × 812 (Filter auf und zu), 600 × 960, 768 × 1024,
+  1024 × 768 und 1280 × 800, jeweils hell und dunkel, EN und ES (24 Aufnahmen). Die wichtigsten sind im Bericht
+  beschrieben.
+  - Kernbefund: 600 px 39–40 % des Bildschirms, 1024 × 768 30 %, Handy mit offenem Panel 57–62 %.
+- **Barrierefreiheit:**
+  - Tab-Reihenfolge geprüft, Fokus sichtbar, alle Elemente benannt.
+  - Zielgrößen gemessen: Regler-Daumen 16 px.
+  - Kontrast aus den Theme-Farben berechnet: aktiver Reiter 3,12 : 1, Chip-Rand 1,3 : 1.
+- **16 Befunde** mit Schweregrad (2 high, 6 medium, sonst low/ok).
+- **Varianten A/B/C** als ASCII-Skizze. Die Toolbar-Höhe wurde per in die Seite injiziertem Wegwerf-CSS gemessen,
+  nichts davon liegt als Datei vor. 1280 EN: A 167 px, B 231 px, C 90 px (heute 193 px).
+- **9 Quick Wins** und 7 offene Entscheidungen.
+- Die Varianten a/c/d aus 0036 sind mitbewertet.
+
+Test: `npm run build` grün (unverändert). Arbeitsbaum: nur der Bericht, diese Datei und der Index.

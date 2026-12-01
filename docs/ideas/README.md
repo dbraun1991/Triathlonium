@@ -69,7 +69,6 @@ flowchart TD
 | [0044](0044-grenzregion-datenmodell-karte-name.md) | Grenzregion: Feld `region`, Badge, Kartenausschnitt, Name | 6 | ADR-0025 |
 | [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: 13 Rennen bis 90 min eintragen | 6 | nach 0044 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karte: ÖPNV-Zeit bestimmt die Form; Schalter „Travel time“ übersetzt |
-| [0043](0043-ux-analyse-filter-anordnung.md) | UI/UX-Analyse der Filter inkl. Anordnung | 7 | nur Bericht, nach 0042; bewertet auch 0036-Varianten |
 
 ## In Arbeit
 
@@ -92,6 +91,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0043](0043-ux-analyse-filter-anordnung.md) | UI/UX-Analyse der Filter inkl. Anordnung | 7 | 2026-12-01 · Ergebnis: Empfehlung C (Filter-Panel) unter ≈ 1100 px + A darüber, Quick Wins 1–5, 0036 als (d); wartet auf User-Entscheidung — [Bericht](../filter-ux-review.md) |
 | [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei mittlerer Breite über | 6 | 2026-12-01 · `.ranges` bricht um, Preis darf umbrechen; 376–1279 px ohne Seiten-Scrollen |
 | [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs? | 5 | 2026-12-01 · Ergebnis: Empfehlung B90 (NRW + außerhalb ≤ 90 min Auto, 14 Rennen), wartet auf User-Entscheidung — [Bericht](../scope-beyond-nrw-review.md) |
 | [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | 2026-12-01 · Desktop „🇬🇧 EN“ vor `#theme`, Handy nur Flagge in Zeile 1, Filters↔Theme 10 px |

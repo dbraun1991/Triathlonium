@@ -51,6 +51,10 @@
     "km": 17,
     "minutes": 19
   },
+  "Gelreman": {
+    "km": 110,
+    "minutes": 76
+  },
   "gochNESSTRIathlon": {
     "km": 62,
     "minutes": 42
@@ -62,6 +66,10 @@
   "Herbrand Niederrhein Triathlon N3T": {
     "km": 71,
     "minutes": 55
+  },
+  "High Tech Triathlon": {
+    "km": 100,
+    "minutes": 76
   },
   "Hückelswagener Triathlon": {
     "km": 86,
@@ -83,6 +91,10 @@
     "km": 144,
     "minutes": 94
   },
+  "Lichtenvoordse Cross Triathlon": {
+    "km": 77,
+    "minutes": 62
+  },
   "Lipperlandtriathlon": {
     "km": 175,
     "minutes": 111
@@ -94,6 +106,10 @@
   "Nibelungen-Triathlon": {
     "km": 44,
     "minutes": 42
+  },
+  "Nordhorner Triathlon": {
+    "km": 129,
+    "minutes": 86
   },
   "Oelder Triathlon": {
     "km": 123,
@@ -110,6 +126,10 @@
   "Riesenbecker-Polyvlies-Triathlon": {
     "km": 143,
     "minutes": 89
+  },
+  "Rijntocht": {
+    "km": 121,
+    "minutes": 80
   },
   "Saerbecker Triathlon": {
     "km": 126,
@@ -130,6 +150,14 @@
   "Sparkassen-Triathlon Dortmund": {
     "km": 59,
     "minutes": 52
+  },
+  "Stadstriathlon Weert": {
+    "km": 86,
+    "minutes": 70
+  },
+  "Stadstriatlon Zutphen": {
+    "km": 115,
+    "minutes": 86
   },
   "Stadtwerke Borken Triathlon": {
     "km": 64,
@@ -154,6 +182,18 @@
   "Tri-4-Fun Triathlon SVKT 07 Minden": {
     "km": 206,
     "minutes": 130
+  },
+  "Triathlon Eibergen": {
+    "km": 91,
+    "minutes": 75
+  },
+  "Triathlon Stein": {
+    "km": 115,
+    "minutes": 81
+  },
+  "Triathlon Wijchen": {
+    "km": 104,
+    "minutes": 74
   },
   "Vredener Sparkassen Triathlon": {
     "km": 91,

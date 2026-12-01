@@ -44,5 +44,15 @@
   "Weseler Sparkassentriathlon": { "lat": 51.6723, "lon": 6.5835 },
   "Weserberglandtriathlon Höxter": { "lat": 51.7939, "lon": 9.3489 },
   "Willicher Triathlon": { "lat": 51.2641, "lon": 6.5447 },
-  "Wuppertaler Sparkassen Crosstriathlon": { "lat": 51.2640, "lon": 7.1780 }
+  "Wuppertaler Sparkassen Crosstriathlon": { "lat": 51.2640, "lon": 7.1780 },
+  "High Tech Triathlon": { "lat": 51.4102, "lon": 5.4550 },
+  "Gelreman": { "lat": 51.9420, "lon": 5.8667 },
+  "Stadstriatlon Zutphen": { "lat": 52.1373, "lon": 6.1981 },
+  "Lichtenvoordse Cross Triathlon": { "lat": 51.9924, "lon": 6.5661 },
+  "Stadstriathlon Weert": { "lat": 51.2568, "lon": 5.7041 },
+  "Triathlon Eibergen": { "lat": 52.1033, "lon": 6.6512 },
+  "Triathlon Wijchen": { "lat": 51.7909, "lon": 5.6997 },
+  "Rijntocht": { "lat": 51.9710, "lon": 5.7341 },
+  "Triathlon Stein": { "lat": 50.9811, "lon": 5.7648 },
+  "Nordhorner Triathlon": { "lat": 52.4344, "lon": 7.0822 }
 }

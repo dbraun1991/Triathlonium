@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: 13 Rennen bis 90 min eintragen | 6 | nach 0044 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karte: ÖPNV-Zeit bestimmt die Form; Schalter „Travel time“ übersetzt |
 
 ## In Arbeit
@@ -85,11 +84,13 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
+| [0046](0046-schwimmart-niederlaendisch-fluss.md) | Schwimmart auch für Fluss/Teich/Gracht/NL-Begriffe erkennen | – | Runner, bei 0045 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: Rennen bis 90 min eintragen | 6 | 2026-12-01 · 11 Rennen (10 NL, 1 NI), Eupen 96 min und Apeldoorn 93 min ausgelassen; Geldrop ohne Venue |
 | [0044](0044-grenzregion-datenmodell-karte-name.md) | Grenzregion: Feld `region`, Badge, Kartenausschnitt, Name | 6 | 2026-12-01 · `region` NL/BE/NI/RP/HE + Badge, Karte West 5,3 °E (Bild +15 %), Titel „NRW & border region“ |
 | [0043](0043-ux-analyse-filter-anordnung.md) | UI/UX-Analyse der Filter inkl. Anordnung | 7 | 2026-12-01 · Ergebnis: Empfehlung C (Filter-Panel) unter ≈ 1100 px + A darüber, Quick Wins 1–5, 0036 als (d); wartet auf User-Entscheidung — [Bericht](../filter-ux-review.md) |
 | [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei mittlerer Breite über | 6 | 2026-12-01 · `.ranges` bricht um, Preis darf umbrechen; 376–1279 px ohne Seiten-Scrollen |

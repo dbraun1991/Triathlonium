@@ -222,6 +222,21 @@
       "status": "confirmed",
       "source_url": "https://stadtwerke-ratingen-triathlon.de/ausschreibung/",
       "edition": 19
+    },
+    "Gelreman": {
+      "date": "2027-08-28",
+      "status": "confirmed",
+      "source_url": "https://www.gelreman.nl/",
+      "edition": 8,
+      "changed": "2026-12-01"
+    },
+    "Triathlon Geldrop": {
+      "date": "2027-06-19",
+      "status": "confirmed",
+      "source_url": "https://www.triathlon-geldrop.nl/",
+      "edition": 7,
+      "note": "Home page headline 'Editie 7 · Zaterdag 19 Juni, 2027'; the body text still describes the 2026 edition.",
+      "changed": "2026-12-01"
     }
   },
   "new_events": {
@@ -232,6 +247,185 @@
       "source_url": "https://www.enni-triathlon.de/",
       "edition": 2,
       "note": "New event: first edition was 7 Jun 2026. Distances and fee not researched."
+    },
+    "Lichtenvoordse Cross Triathlon": {
+      "location": "Lichtenvoorde",
+      "region": "NL",
+      "format": "cross",
+      "date": "2027-03-21",
+      "status": "confirmed",
+      "source_url": "https://www.meekenesch.nl/activiteiten/cross-triathlon-lichtenvoorde/",
+      "edition": 11,
+      "registration_opens": "2026-10-19",
+      "cost": {
+        "min": 18,
+        "max": 23
+      },
+      "course": {
+        "swim": "Hallenbad Zwembad Meekenesch"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 20,
+          "run_km": 5
+        },
+        "short": {
+          "swim_km": 1,
+          "bike_km": 40,
+          "run_km": 10
+        }
+      },
+      "note": "Border region (ADR-0025). Cross triathlon in March (MTB, cross or gravel bike). Distances and fees (1/8 18 €, 1/4 23 €, teams 33 €) from the running.life calendar; the organiser page lists date, edition, pool and registration only. Limited places.",
+      "changed": "2026-12-01"
+    },
+    "Stadstriathlon Weert": {
+      "location": "Weert",
+      "region": "NL",
+      "date": "2027-06-12",
+      "status": "confirmed",
+      "source_url": "https://www.stadstriathlonweert.nl/",
+      "course": {
+        "swim": "Kanal Zuid-Willemsvaart (Bassin Weert)"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.75,
+          "bike_km": 20,
+          "run_km": 5
+        },
+        "short": {
+          "swim_km": 1,
+          "bike_km": 40,
+          "run_km": 10
+        },
+        "middle": {
+          "swim_km": 1.9,
+          "bike_km": 90,
+          "run_km": 21
+        }
+      },
+      "note": "Border region (ADR-0025). 12–13 June 2027: sprint, quarter, trio and kids on Saturday 12 June; half (and full, not listed) on Sunday 13 June. Fees not stated on the organiser site.",
+      "changed": "2026-12-01"
+    },
+    "Triathlon Eibergen": {
+      "location": "Eibergen",
+      "region": "NL",
+      "date": "2027-09-05",
+      "status": "confirmed",
+      "source_url": "https://www.triathloneibergen.nl/",
+      "edition": 12,
+      "cost": {
+        "min": 27.5,
+        "max": 27.5
+      },
+      "course": {
+        "swim": "Berkel (Fluss)"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 22,
+          "run_km": 5.5
+        }
+      },
+      "note": "Border region (ADR-0025). 'Save the date', 12th edition. Individual 27.50 €, team 45 €; limits 160 individuals, 20 teams. Registration for 2027 not yet open.",
+      "changed": "2026-12-01"
+    },
+    "Triathlon Wijchen": {
+      "location": "Wijchen (Niftrik)",
+      "region": "NL",
+      "date": "2027-06-27",
+      "status": "confirmed",
+      "source_url": "https://www.triathlonwijchen.nl/",
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 20,
+          "run_km": 5
+        },
+        "short": {
+          "swim_km": 1,
+          "bike_km": 40,
+          "run_km": 10
+        }
+      },
+      "note": "Border region (ADR-0025). 1/8 and 1/4, individual or duo/trio; car-free bike course on the N845. Finish at Hoogeerd. Swim water and fee not stated.",
+      "changed": "2026-12-01"
+    },
+    "Rijntocht": {
+      "location": "Renkum",
+      "region": "NL",
+      "format": "cross",
+      "date": "2027-08-28",
+      "status": "confirmed",
+      "source_url": "https://www.rijntocht.nl/",
+      "course": {
+        "swim": "Rhein (Nederrijn)"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.75,
+          "bike_km": 17.5,
+          "run_km": 5.5
+        },
+        "short": {
+          "swim_km": 1.5,
+          "bike_km": 30,
+          "run_km": 11
+        }
+      },
+      "note": "Border region (ADR-0025). Cross triathlon: swim in the Rhine (boat to the start), MTB and run through the woods. 'Save the date'. Also mini, youth and swim-only events. Registration via NTB; fee not stated.",
+      "changed": "2026-12-01"
+    },
+    "Triathlon Stein": {
+      "location": "Stein",
+      "region": "NL",
+      "date": "2027-05-30",
+      "status": "confirmed",
+      "source_url": "https://triathlon-stein.nl/",
+      "registration_opens": "2026-12-01",
+      "course": {
+        "swim": "Hafen Stein"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.75,
+          "bike_km": 20,
+          "run_km": 5
+        },
+        "short": {
+          "swim_km": 1.5,
+          "bike_km": 40,
+          "run_km": 10
+        }
+      },
+      "note": "Border region (ADR-0025). Recreational sprint and standard distance (also NK sprint and youth via NTB). Registration opened 1 Dec 2026, pre-registration until 15 May, late until 26 May 2027. NTB day licence not included in the price; fee not stated.",
+      "changed": "2026-12-01"
+    },
+    "Nordhorner Triathlon": {
+      "location": "Nordhorn",
+      "region": "NI",
+      "date": "2027-07-04",
+      "status": "confirmed",
+      "source_url": "https://www.nordhorner-triathlon.de/",
+      "registration_opens": "2027-03-01T18:00",
+      "cost": {
+        "min": 28,
+        "max": 28
+      },
+      "course": {
+        "swim": "Vechtesee"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 20,
+          "run_km": 6
+        }
+      },
+      "note": "Border region (ADR-0025). Volkstriathlon 0.5/20/6 (28 €, limit 149) and relay (36 €, limit 50).",
+      "changed": "2026-12-01"
     }
   }
 }

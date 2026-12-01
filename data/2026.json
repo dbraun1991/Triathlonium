@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "researched": "2026-10-17",
+  "researched": "2026-12-01",
   "updates": {
     "ITH-Hennesee-Triathlon": {
       "date": "2026-06-27",
@@ -69,6 +69,88 @@
         }
       },
       "note": "Cross triathlon (mountain bike in Burgholz). Distances from the NRW federation calendar; press reports give 11 km / 22 km bike, so the bike legs are unclear. Reported fully booked since early August. Organiser: Tri Club Wuppertal."
+    },
+    "High Tech Triathlon": {
+      "location": "Eindhoven",
+      "region": "NL",
+      "date": "2026-09-06",
+      "status": "confirmed",
+      "source_url": "https://www.hightechtriathlon.com/",
+      "edition": 8,
+      "course": {
+        "swim": "Teich (vijver) am High Tech Campus"
+      },
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 20,
+          "run_km": 5
+        },
+        "short": {
+          "swim_km": 1,
+          "bike_km": 40,
+          "run_km": 10
+        }
+      },
+      "note": "Border region (ADR-0025). 1/8 and 1/4 triathlon, also team, beginner and women's series and parent-child. Fee not stated on the organiser site. No 2027 date yet.",
+      "changed": "2026-12-01"
+    },
+    "Gelreman": {
+      "location": "Elst",
+      "region": "NL",
+      "date": "2026-08-22",
+      "status": "confirmed",
+      "source_url": "https://www.gelreman.nl/",
+      "cost": {
+        "min": 85,
+        "max": 240
+      },
+      "course": {
+        "swim": "Rijkerswoerdse Plassen (Baggersee)"
+      },
+      "distances": {
+        "short": {
+          "swim_km": 1,
+          "bike_km": 45,
+          "run_km": 10
+        },
+        "middle": {
+          "swim_km": 1.9,
+          "bike_km": 90,
+          "run_km": 21.1
+        }
+      },
+      "note": "Border region (ADR-0025). Also full (3.8/180/42.2) and 'De Eigenwijze' (1.9/135/21.1), not listed (ADR-0011). Fees in four price tiers: quarter 85–150 €, half 175–240 €, plus admin fee and NTB day licence (quarter 17.50 €, half 46 €) for non-members.",
+      "changed": "2026-12-01"
+    },
+    "Triathlon Geldrop": {
+      "location": "Geldrop",
+      "region": "NL",
+      "date": "2026-06-13",
+      "status": "confirmed",
+      "source_url": "https://www.triathlon-geldrop.nl/",
+      "edition": 6,
+      "distances": {
+        "sprint": {
+          "swim_km": 0.5,
+          "bike_km": 20,
+          "run_km": 5
+        }
+      },
+      "note": "Border region (ADR-0025). 1/8 triathlon (individual and relay); mini triathlon and duathlon not listed. Venue, swim water and fee not found (the location page could not be read). Registration opened on 1 March (year not stated).",
+      "changed": "2026-12-01"
+    },
+    "Stadstriatlon Zutphen": {
+      "location": "Zutphen",
+      "region": "NL",
+      "date": "2026-09-13",
+      "status": "unverified",
+      "source_url": "https://trainerday.com/events/nl/stadstriatlon-zutphen-2026",
+      "course": {
+        "swim": "Vispoortgracht"
+      },
+      "note": "Border region (ADR-0025). Date from race calendars (TrainerDay, intervals.icu), organiser site not found. Distances mini and sprint (calendar text, no km given). No 2027 date.",
+      "changed": "2026-12-01"
     }
   }
 }

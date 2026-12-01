@@ -127,3 +127,49 @@ triathlon-guetersloh.de, tus-muesen.de (Kindelsberg), sc-altenrheine.de/ausdauer
 nesstri.de (Goch), tvg-kaiserau.de. The NRW federation calendar URL used before now returns 404.
 
 **Leads:** Dinslaken — club page tv-jahn-hiesfeld.de lists no dates; still not added.
+
+## Border region (2026-12-01, idea 0045, ADR-0025)
+
+Candidates from `docs/scope-beyond-nrw-review.md` (B90, without the doubtful Smiley Sprint Winterswijk), researched
+on the organiser sites. Car times by `scripts/car-times.mjs` to the venue.
+
+**Added (11):**
+
+| Race | Region | Car | 2026 | 2027 |
+|---|---|---|---|---|
+| Lichtenvoordse Cross Triathlon | NL | 62 min | – | 21 Mar, confirmed |
+| Stadstriathlon Weert | NL | 70 min | – | 12–13 Jun, confirmed |
+| Wijchen | NL | 74 min | – | 27 Jun, confirmed |
+| Eibergen | NL | 75 min | – | 5 Sep, confirmed |
+| Gelreman | NL | 76 min | 22 Aug, confirmed | 28 Aug, confirmed |
+| High Tech Triathlon | NL | 76 min | 6 Sep, confirmed | – |
+| Rijntocht | NL | 80 min | – | 28 Aug, confirmed |
+| Stein | NL | 81 min | – | 30 May, confirmed |
+| Nordhorner Triathlon | NI | 86 min | – | 4 Jul, confirmed |
+| Stadstriatlon Zutphen | NL | 86 min | 13 Sep, **unverified** | – |
+| Triathlon Geldrop | NL | – | 13 Jun, confirmed | 19 Jun, confirmed |
+
+**Left out, over 90 min by car to the venue:**
+- Ostbelgien Triathlon, Eupen (BE): **96 min**. The venue is the Wesertalsperre; the town centre measured 86 min in
+  the scope review.
+- Ter Steege Triathlon Apeldoorn (NL): **93 min** to the Boschbad.
+
+**Open points:**
+- **Geldrop:** venue and swim water unknown. The organiser's location page could not be read in this run, so there
+  are no coordinates, no car time and no map pin. Fee unknown. The town centre was 70 min in the scope review.
+- **Stadstriatlon Zutphen:** `unverified`. The date comes from calendars only (TrainerDay, intervals.icu) and no
+  organiser site was found. Distances are "mini and sprint" without km. No 2027 date.
+- **No 2027 date yet:** High Tech Triathlon (2026 only). No 2026 date on the organiser site, so 2026 is left out:
+  Weert, Wijchen, Rijntocht, Stein, Eibergen, Nordhorn.
+- **Fees not stated by the organiser:** High Tech, Weert, Wijchen, Rijntocht, Stein, Geldrop.
+  - Lichtenvoorde: distances and fees (18 / 23 €) come from the running.life calendar; the organiser page
+    (meekenesch.nl) only gives date, edition, pool and registration.
+- **Day licence named by the organiser:** Gelreman (NTB licence 17.50 / 46 €), Stein (not included in the price).
+  Ostbelgien named one too, but it is left out.
+- **Venue approximations:**
+  - Eibergen: town centre on the Berkel; no address given.
+  - Rijntocht: Veerweg, Renkum, at the Rhine floodplain; the organiser names no start address.
+  - Gelreman: organiser address on the Rijkerswoerdse Plassen.
+- **Swim type not detected** (`swim_type` is null, so these races disappear under the pool / open-water chips):
+  High Tech (pond), Eibergen (river Berkel), Zutphen (Vispoortgracht), Wijchen and Geldrop (water not stated).
+  The regex in `build-data` knows only German water words; see idea 0046.

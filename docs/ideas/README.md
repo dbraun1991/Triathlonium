@@ -66,6 +66,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | Handy: Zeile 1, nur Flagge (User 2026-12-01) |
+| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 | [0039](0039-bug-seite-springt-beim-filtern.md) | Bug: Seite springt, wenn ein Filter die Liste verkürzt | 7 | erst reproduzieren, Toolbar-Position vorher/nachher messen |
 | [0038](0038-karte-fahrzeit-als-symbol.md) | Karte: Fahrzeit als Symbolform (● ■ ▲ ★), Status als Füllung | 5 | ersetzt Färbung aus 0024, Orange bleibt |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
@@ -79,8 +81,6 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
-| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Widerspricht 0034/0029 (Beschriftung ohne „Max“, Min/Max-Bereich, Events ohne Zeit bleiben sichtbar); Tabelle (0027/0037) im ÖPNV-Modus offen |
-| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | 375 px: `.row-main` bricht schon heute um; Dropdown passt nicht in Zeile 2 (420 px > 351). In Zeile 1 erlauben, nur Flagge oder eigene Zeile? |
 
 ## Rohideen
 

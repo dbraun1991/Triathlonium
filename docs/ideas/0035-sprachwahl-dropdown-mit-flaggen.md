@@ -1,6 +1,6 @@
 # 0035: Sprachwahl als Dropdown mit Flaggen, oben neben dem Hell/Dunkel-Knopf
 
-Status: Klärung nötig · Value: 5 · Stand: 2026-12-01
+Status: Agent Ready · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („sprache ein dropdown mit flaggen wie in anderen projekten bspw. canvallax und das dropdown hoch zum dark/lightmode“) · Vorbild: Canvallax hat keine Sprachwahl; das Muster stammt aus `~/code/devland/Climb-Buddy-Belay/index.html` (natives `<select class="lang-select">`, Optionen „🇩🇪 DE“, „🇬🇧 EN“, „🇫🇷 FR“, „🇪🇸 ES“)
 Berührt: index.html, src/main.js, src/style.css, src/i18n.js (falls Schlüssel wegfallen), README.md
 Konflikte: Idee 0015/0019 (Segment EN/DE/FR/ES in der Filterreihe, `<select>` nur auf dem Handy) — gelöst: diese Idee ersetzt beides durch ein einziges Dropdown; ADR-0020 (Sprache aus `?lang=`/Browser, nie gespeichert) bleibt
@@ -16,7 +16,7 @@ Desktop und Handy gleich.
 
 - **Ein** natives `<select id="lang-select">` mit den Optionen „🇬🇧 EN“, „🇩🇪 DE“, „🇫🇷 FR“,
   „🇪🇸 ES“ (Reihenfolge wie heute: en, de, fr, es), `lang`-Attribut je Option, `aria-label` über `t()`.
-- Platz: in `.row-main` unmittelbar vor `#theme`, gleiche Höhe und gleicher Pillen-Stil wie der
+- Platz (Desktop): in `.row-main` unmittelbar vor `#theme`, gleiche Höhe und gleicher Pillen-Stil wie der
   Theme-Knopf, auch im dunklen Theme lesbar.
 - Das Segment `#lang` (Tab-Buttons) und die Media-Query, die zwischen Segment und Select umschaltet,
   entfallen samt Code in `src/main.js` (`[data-lang]`-Handler). Unbenutzte i18n-Schlüssel entfernen.
@@ -24,14 +24,24 @@ Desktop und Handy gleich.
   wird nie gespeichert; ein offenes Detail wird neu gerendert.
 - Flaggen als Emoji, kein Bild, kein Paket. Wo das System keine Flaggen-Emoji hat (Windows zeigt
   Buchstaben), bleibt das Kürzel lesbar; das ist in Ordnung.
-- **Handy 375 px:** `.row-main` (Ansicht, Jahre, Filters, Sprache, Theme) bricht nicht um und
-  scrollt nicht horizontal, in allen vier Sprachen. Passt es nicht: zurücksetzen, `Klärung nötig`
-  mit Maßen und Vorschlag (z. B. nur Flagge ohne Kürzel auf dem Handy).
+- **Handy 375 px** (Entscheidung User, 2026-12-01): Die obere Reihe hat dort wie heute zwei Zeilen.
+  Das Dropdown steht in **Zeile 1 rechts neben dem Ansicht-Segment** (per CSS `order`) und zeigt
+  **nur die Flagge** (ca. 60 px; Kürzel nur für Screenreader bzw. im aufgeklappten Menü, wenn der
+  Browser das zulässt). Kein horizontales Scrollen, keine dritte Zeile, in allen vier Sprachen.
+  Dabei den heutigen 1-px-Kontakt zwischen „Filters“ und `#theme` beheben (≥ 6 px Abstand).
+  Maße je Sprache im Bericht.
 - Desktop 1280 px: Die Filterreihe wird nicht höher als heute (sie verliert das Segment).
 - Im Browser geprüft (Chrome headless reicht), Maße und Screenshots hell/dunkel beschrieben.
 - `README.md` (Sprachwahl) anpassen. `npm run build` grün, i18n-Check grün.
 
 ## Offene Fragen
+
+–
+
+**Entschieden (User, 2026-12-01):** Handy: Zeile 1 neben dem Ansicht-Segment, nur Flagge, 1-px-Kontakt mitbeheben
+(Vorschlag b des Runners).
+
+Verlauf:
 
 - **Runner, 2026-12-01:** Das Kriterium „Handy 375 px: `.row-main` bricht nicht um“ ist so nicht erfüllbar.
   Die Reihe bricht **schon heute** um. Gemessen in Chrome headless (HEAD `b4a04d3`, 375 px, Filter zu).

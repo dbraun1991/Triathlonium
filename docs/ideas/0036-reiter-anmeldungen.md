@@ -18,8 +18,9 @@ Daten aus Idee 0031.
 **Reiter**
 - Vierter Tab im Segment „View“, `view=registrations` im Link (Idee 0016). Name:
   EN „Sign-up“, DE „Anmeldung“, FR „Inscription“, ES „Inscripción“.
-- Auf dem Handy 375 px bricht `.row-main` nicht um und scrollt nicht horizontal (mit dem Dropdown
-  aus Idee 0035), in allen vier Sprachen.
+- Handy 375 px: `.row-main` hat wie heute höchstens zwei Zeilen (Idee 0035: Zeile 1 = Ansicht-Segment
+  + Flaggen-Dropdown), kein horizontales Scrollen, in allen vier Sprachen. Passt der vierte Reiter
+  nicht: zurücksetzen, `Klärung nötig` mit Maßen je Sprache und Vorschlag (z. B. Icon 📝 nur am Handy).
 
 **Inhalt**
 - Rennen des gewählten Jahres; alle Toolbar-Filter (Distanz, Schwimmen, Fahrzeit, Startgeld,

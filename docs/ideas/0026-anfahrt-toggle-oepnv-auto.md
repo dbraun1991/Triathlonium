@@ -1,6 +1,6 @@
 # 0026: Anfahrt umschaltbar — Auto (Standard) oder ÖPNV
 
-Status: Klärung nötig · Value: 2 · Stand: 2026-12-01
+Status: Agent Ready · Value: 2 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („anfahrt toggle (öffi/auto) .. startpunkt bleibt gleich .. default bleibt auto“) · [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md)
 Berührt: scripts/transit-times.mjs (neu), data/travel-transit.json (neu), scripts/build-data.mjs, migrations/0007_transit.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/map.js, src/util.js, src/i18n.js, src/style.css, index.html, agents.md, README.md
 Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt · Idee 0034 (Regler als Min/Max-Bereich, Beschriftung ohne „Max“, `travelmin=`) · Idee 0029/0034 (Events ohne Fahrzeit bleiben sichtbar) · Idee 0027/0037 (Tabellenspalte Travel, Filter in km)
@@ -69,10 +69,13 @@ die Autozeiten (Regeln laut ADR-0023).
 - Karten/Liste und Tagesdialog: Auto „🚗 62 km · 0:45“ (wie 0023), ÖPNV „🚆 1:20 · 2×“
   (Umstiege; bei 0 Umstiegen „direct“ / DE „direkt“). Kein Wert: „—“. Näherung: „🚆 ≈ 1:20“ ohne
   Umstiege.
-- Filter: Label „Max drive“ bzw. „Max transit“ (DE „Max. Fahrzeit (Auto)“ / „Max. Fahrzeit (ÖPNV)“),
-  gleiche Spanne/Stufen und Parameter `travel`; er filtert nach den Minuten des aktiven Modus.
-  Events ohne Wert im aktiven Modus fallen bei gesetztem Filter heraus (wie heute ohne Fahrzeit).
+- Filter (Bereichsregler aus Idee 0034): Label EN „Drive“ / „Transit“, DE „Fahrzeit“ / „ÖPNV-Zeit“,
+  FR „Trajet“ / „Transports“, ES „Viaje“ / „Transporte“. **Beide Grenzen** (`travelmin=`, `travel=`)
+  gelten für die Minuten des aktiven Modus und rasten beim Wechsel am rechten Ende ein. 🚲 zählt in
+  beiden Modi als 0 min. Events ohne Wert im aktiven Modus **bleiben sichtbar** (wie heute, 0029/0034).
 - Sortierung „Travel“ nach den Minuten des aktiven Modus, Events ohne Wert ans Ende.
+- Tabelle (0027/0037): Zelle und Sortierung der Spalte Travel folgen dem aktiven Modus (ÖPNV
+  „🚆 1:20 · 2×“). Der Spaltenfilter „max km“ bleibt an die Straßen-km gebunden und gilt in beiden Modi.
 - Falls Idee 0029 schon umgesetzt ist: Das Fahrzeit-Diagramm, das rechte Ende des Reglers und die
   Trefferzahl folgen dem aktiven Modus. Ein Wert über dem neuen rechten Ende rastet dort ein.
 - Karte (Idee 0024): Färbung und Legende nach dem aktiven Modus, gleiche Stufen und Farben;
@@ -97,6 +100,11 @@ die Autozeiten (Regeln laut ADR-0023).
 
 ## Offene Fragen
 
+–
+
+**Entschieden (User, 2026-12-01): Vorschläge 1–4 des Runners übernommen** (in die Kriterien eingearbeitet).
+
+Verlauf:
 - **Runner, 2026-12-01:** Seit heute sind 0034 (Min/Max-Regler) und 0037 (Tabellenfilter in km) umgesetzt.
   Die Kriterien von 0026 widersprechen ihnen oder lassen offen, was gilt. Nichts geändert.
   1. **Beschriftung:** 0026 verlangt „Max drive“ / „Max transit“ (DE „Max. Fahrzeit (Auto)“ / „Max. Fahrzeit (ÖPNV)“).

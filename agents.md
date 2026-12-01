@@ -62,8 +62,8 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | Path | Role | ADR |
 |------|------|-----|
 | `index.html` | Hero markup, toolbar, `#app`, detail `<dialog>` | 0002, 0008 |
-| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), URL query state (`view year dist swim travel fee q new sort race`, `replaceState`), event wiring, initial data load | 0002, 0007, 0012 |
-| `src/views.js` | `renderList`, `renderCalendar`, `renderMapShell` (+ legend), `renderDetail` — return HTML strings; `renderMap` = static map, only the fallback when Leaflet fails to load | 0007, 0018, 0021 |
+| `src/main.js` | State, filters (year, distance, swim type, travel, fee, search), list sort (date / fee / travel, flat list when not by date), URL query state (`view year dist swim travel fee q new sort race`, plus `layout tsort tdir f.*` for the table, `replaceState`), table sort/column filters (`tableOrder`, `tableMatch`), event wiring, initial data load | 0002, 0007, 0012 |
+| `src/views.js` | `renderList`, `renderTableShell` + `renderTableRows` (list as table, idea 0027), `renderCalendar`, `renderMapShell` (+ legend), `renderDetail` — return HTML strings; `renderMap` = static map, only the fallback when Leaflet fails to load | 0007, 0018, 0021 |
 | `src/map.js` | Interactive Map tab: Leaflet + live OSM tiles, pins as `divIcon`, tooltips; loaded with `import()` only when the tab opens (own chunk) | 0021 |
 | `src/data.js` | API-first, static-fallback loading; `flatten` to (event, year) rows | 0002, 0003 |
 | `src/util.js` | Date/cost/drive-time formatting (`fmtDrive`, ADR-0022), `esc()` | — |

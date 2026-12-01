@@ -1,13 +1,15 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
-import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay } from './views.js';
+import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay,
+  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
-import { t, setLang, getLang, LANGS } from './i18n.js';
+import { t, setLang, getLang, LANGS, locale } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
 const FEE_ANY = 100, FEE_BIN = 5, TRAVEL_MIN = 15, TRAVEL_BIN = 10;
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false };
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false,
+  layout: 'cards', tsort: null, tdir: 'asc', tf: {} }; // idea 0027: list as table, its sort and column filters
 let rows = [], events = [], defaultYear = null, researched = null;
 // Idea 0028: fee slider in whole euros from the cheapest known fee (rounded down to 5 €) to 100 € = any.
 let feeMin = 25;
@@ -55,6 +57,12 @@ function writeUrl() {
   if (state.q) p.push(['q', state.q]);
   if (state.newOnly) p.push(['new', 1]);
   if (state.sort !== 'date') p.push(['sort', state.sort]);
+  if (state.layout === 'table') { // idea 0027: table sort and column filters only with the table
+    p.push(['layout', 'table']);
+    if (state.tsort) p.push(['tsort', state.tsort]);
+    if (state.tsort && state.tdir === 'desc') p.push(['tdir', 'desc']);
+    for (const k of TABLE_COLS) if (state.tf[k]) p.push([`f.${k}`, state.tf[k]]);
+  }
   if (state.race) p.push(['race', state.race]);
   if (state.langInUrl) p.push(['lang', getLang()]); // set once the visitor switched (ADR-0020)
   const qs = p.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
@@ -83,6 +91,13 @@ function readUrl(years) {
   $('#travel').value = Math.min(state.maxTravel, travelAny);
   $('#fee').value = state.maxFee;
   $('#q').value = state.q;
+  // Idea 0027: table layout, sort and column filters; invalid values are dropped.
+  if (u.get('layout') === 'table') state.layout = 'table';
+  if (TABLE_COLS.includes(u.get('tsort'))) { state.tsort = u.get('tsort'); state.tdir = u.get('tdir') === 'desc' ? 'desc' : 'asc'; }
+  const valid = { date: (v) => /^([1-9]|1[0-2])$/.test(v), dist: (v) => CLASSES.includes(v), swim: (v) => SWIMS.includes(v),
+    status: (v) => STATUSES.includes(v), fee: (v) => /^\d{1,4}$/.test(v), travel: (v) => /^\d{1,4}$/.test(v),
+    name: (v) => v.length <= 100, location: (v) => v.length <= 100 };
+  for (const k of TABLE_COLS) { const v = u.get(`f.${k}`)?.trim(); if (v && valid[k](v)) state.tf[k] = v; }
   return u.get('race');
 }
 
@@ -152,6 +167,61 @@ function renderSliders(hits) {
   $('#travel-out').textContent = travelLabel(state.maxTravel, hits);
 }
 
+// ---- Idea 0027: the list as a table (column sort + column filters on top of the toolbar filters) ----
+const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
+const DIST_RANK = { sprint: 0, short: 1, middle: 2 };
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const TABLE_KEY = {
+  date: (r) => r.edition.date, name: (r) => r.name, location: (r) => r.location,
+  dist: (r) => { const k = Object.keys(r.distances).map((x) => DIST_RANK[x]).filter((x) => x != null); return k.length ? Math.min(...k) : null; },
+  swim: (r) => (r.swim_type ? swimLabel(r.swim_type) : null),
+  fee: (r) => r.cost?.min, travel: (r) => (r.travel?.bike ? -1 : r.travel?.minutes), // ADR-0022: by bike first
+  status: (r) => statusLabel(r.edition.status),
+};
+// Empty values last in both directions; ties by date.
+function tableOrder(list) {
+  const key = TABLE_KEY[state.tsort ?? 'date'], dir = state.tdir === 'desc' ? -1 : 1;
+  const cmp = (x, y) => (typeof x === 'string' ? x.localeCompare(y, locale()) : x - y);
+  return [...list].sort((a, b) => {
+    const x = key(a), y = key(b);
+    if (x == null || y == null) return x == null && y == null ? byDate(a, b) : x == null ? 1 : -1;
+    return dir * cmp(x, y) || byDate(a, b);
+  });
+}
+// Column filters; fee/travel "max" keep unknown values visible like the toolbar (idea 0012), by bike
+// passes every travel value. "Date TBA" rows have no month and no status this year.
+function tableMatch(r, undated = false) {
+  const f = state.tf;
+  return (!f.date || (!undated && +r.edition.date.slice(5, 7) === +f.date))
+    && (!f.name || norm(r.name).includes(norm(f.name)))
+    && (!f.location || norm(r.location).includes(norm(f.location)))
+    && (!f.dist || f.dist in r.distances)
+    && (!f.swim || r.swim_type === f.swim)
+    && (!f.fee || r.cost == null || r.cost.min <= +f.fee)
+    && (!f.travel || r.travel?.bike || r.travel?.minutes == null || r.travel.minutes <= +f.travel)
+    && (!f.status || (!undated && r.edition.status === f.status));
+}
+function fillTable(list) {
+  const undated = (state.year == null ? [] : tbaRows(events, state.year).filter((r) => matches(r) && tableMatch(r, true)))
+    .sort((a, b) => a.name.localeCompare(b.name, locale()));
+  app.querySelector('#rtable tbody').innerHTML = renderTableRows(tableOrder(list.filter((r) => tableMatch(r))), undated);
+  app.querySelector('#tclear').hidden = !Object.keys(state.tf).length;
+}
+// The head and filter row are rebuilt only when sort, year, language or the offered choices change,
+// so a filter input keeps focus and cursor while typing.
+function renderTableView(list) {
+  const year = rows.filter((r) => r.year === state.year);
+  const occurring = (get, order) => order.filter((k) => year.some((r) => get(r).includes(k)));
+  const choices = { dist: occurring((r) => Object.keys(r.distances), CLASSES), swim: occurring((r) => [r.swim_type], SWIMS),
+    status: occurring((r) => [r.edition.status], STATUSES) };
+  const key = JSON.stringify([getLang(), state.year, state.tsort, state.tdir, choices]);
+  if (!app.querySelector('#rtable') || app.dataset.tkey !== key) {
+    app.innerHTML = renderLayoutSwitch('table') + renderTableShell({ year: state.year, tsort: state.tsort, tdir: state.tdir, filters: state.tf, choices });
+    app.dataset.tkey = key;
+  }
+  fillTable(list);
+}
+
 const tba = () => (state.year == null ? [] : ordered(tbaRows(events, state.year).filter(matches)));
 
 // Map tab (ADR-0021): Leaflet in src/map.js, loaded on first use. Filter changes only swap the pins,
@@ -176,10 +246,11 @@ function render() {
   renderSliders(list.length);
   if (state.view !== 'map') mapMod?.destroy(); // map.remove() before its container goes away
   if (state.view === 'map') renderMapView(list);
-  else app.innerHTML = state.view === 'list' ? renderList(ordered(list), tba(), state.sort !== 'date')
+  else if (state.view === 'list' && state.layout === 'table') renderTableView(list);
+  else app.innerHTML = state.view === 'list' ? renderLayoutSwitch('cards') + renderList(ordered(list), tba(), state.sort !== 'date')
     : renderCalendar(list, state.year);
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === state.view));
-  $('#sort-field').hidden = state.view !== 'list'; // idea 0017: list only
+  $('#sort-field').hidden = state.view !== 'list' || state.layout === 'table'; // idea 0017: list only; the table sorts by its heads (0027)
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
   // Idea 0014: the mobile "Filters" button counts every active filter separately.
   const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < travelAny ? 1 : 0)
@@ -207,6 +278,31 @@ function open(id) {
   state.race = id; writeUrl();
   return true;
 }
+
+// Idea 0027: Cards | Table switch, sortable heads, column filters, Enter on a row.
+app.addEventListener('click', (e) => {
+  const lay = e.target.closest('[data-layout]');
+  if (lay) { state.layout = lay.dataset.layout; render(); app.querySelector(`[data-layout="${state.layout}"]`)?.focus(); return; }
+  const head = e.target.closest('[data-tsort]');
+  if (head) {
+    const k = head.dataset.tsort;
+    if (state.tsort !== k) { state.tsort = k; state.tdir = 'asc'; } else if (state.tdir === 'asc') state.tdir = 'desc'; else state.tsort = null;
+    render(); app.querySelector(`[data-tsort="${k}"]`)?.focus(); return;
+  }
+  if (e.target.closest('#tclear')) { state.tf = {}; app.dataset.tkey = ''; render(); return; } // rebuild: empty the inputs
+});
+const onTableFilter = (e) => {
+  const k = e.target.dataset?.f;
+  if (!k) return;
+  const v = e.target.value.trim();
+  if (v) state.tf[k] = v; else delete state.tf[k];
+  fillTable(filtered()); writeUrl();
+};
+app.addEventListener('input', onTableFilter);
+app.addEventListener('keydown', (e) => {
+  const row = e.target.closest?.('tr[data-id], tr[data-tba]');
+  if (row && e.key === 'Enter' && e.target === row) { e.preventDefault(); row.click(); }
+});
 
 app.addEventListener('click', (e) => {
   const card = e.target.closest('[data-tba]'); // "Date TBA" card: last year's details (idea 0005)
@@ -270,6 +366,10 @@ $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; stored('theme', next);
 });
+
+// Idea 0027: the table head sticks below the sticky toolbar, whose height depends on the language.
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--tb-h', `${Math.ceil(e.target.offsetHeight)}px`))
+  .observe($('.toolbar'));
 
 function setSpeed(v) {
   const hero = $('#hero');

@@ -7,6 +7,9 @@ const swimText = (r) => t(SWIM_KEY[r.swim_type]);
 const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${esc(swimText(r))}</span>` : '');
 const fmt = (r) => (r.format ? `<span class="badge s-format">${esc(r.format)}</span>` : '');
 const statusText = (s) => t(`status.${s}`);
+// Idea 0027: the table sorts swim and status by the text it shows.
+export const statusLabel = statusText;
+export const swimLabel = (k) => t(SWIM_KEY[k]);
 const status = (r) => `<span class="badge s-${esc(r.edition.status)}">${esc(statusText(r.edition.status))}</span>`;
 // ADR-0016: a cancelled edition stays visible, its date struck through; the badge above says "cancelled".
 const cancelled = (r) => r.edition.status === 'cancelled';
@@ -80,6 +83,53 @@ const renderTba = (tba) => (!tba.length ? '' : `
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
       </button>`).join('')}</div></section>`);
+
+// Idea 0027: the list as a table. Column keys are also the URL values of tsort / f.<key>.
+export const TABLE_COLS = ['date', 'name', 'location', 'dist', 'swim', 'fee', 'travel', 'status'];
+const tableDate = (r) => fmtDate(r.edition.date, { weekday: 'short', day: '2-digit', month: '2-digit' });
+
+/** Cards | Table switch at the top of the List tab (idea 0027). */
+export const renderLayoutSwitch = (layout) => `<div class="layout-switch seg" role="group" aria-label="${esc(t('layout.aria'))}">
+  ${['cards', 'table'].map((k) => `<button data-layout="${k}" aria-pressed="${layout === k}">${esc(t(`layout.${k}`))}</button>`).join('')}</div>`;
+
+/** Table head with sort buttons and the filter row; the body is filled by renderTableRows, so typing in
+ *  a filter never rebuilds the inputs (idea 0027). `opts`: { year, tsort, tdir, filters, choices } where
+ *  choices = { dist, swim, status } lists the values that occur. */
+export function renderTableShell({ year, tsort, tdir, filters, choices }) {
+  const col = (k) => t(`col.${k}`);
+  const sel = (k, values, label) => `<select data-f="${k}" aria-label="${esc(col(k))}"><option value="">${esc(t('table.all'))}</option>${values
+    .map(([v, l]) => `<option value="${esc(v)}"${filters[k] === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const txt = (k) => `<input type="search" data-f="${k}" aria-label="${esc(col(k))}" value="${esc(filters[k] ?? '')}" placeholder="${esc(t('table.contains'))}" />`;
+  const num = (k, unit) => `<input type="number" min="0" inputmode="numeric" data-f="${k}" aria-label="${esc(`${col(k)} (${unit})`)}" value="${esc(filters[k] ?? '')}" placeholder="${esc(t('table.max', { unit }))}" />`;
+  const field = {
+    date: sel('date', t('months').split(',').map((m, i) => [i + 1, m])),
+    name: txt('name'), location: txt('location'),
+    dist: sel('dist', choices.dist.map((k) => [k, classLabel(k)])),
+    swim: sel('swim', choices.swim.map((k) => [k, t(SWIM_KEY[k])])),
+    fee: num('fee', '€'), travel: num('travel', 'min'),
+    status: sel('status', choices.status.map((k) => [k, statusText(k)])),
+  };
+  const head = TABLE_COLS.map((k) => {
+    const on = tsort === k, dir = on ? (tdir === 'desc' ? 'descending' : 'ascending') : 'none';
+    return `<th scope="col" aria-sort="${dir}"><button data-tsort="${k}">${esc(col(k))}${on ? (tdir === 'desc' ? ' ▼' : ' ▲') : ''}</button></th>`;
+  }).join('');
+  return `<div class="table-tools"><button class="chip" id="tclear" hidden>${esc(t('table.clear'))}</button></div>
+    <div class="table-wrap"><table class="rtable" id="rtable">
+      <caption class="sr-only">${esc(t('table.caption', { year }))}</caption>
+      <thead><tr>${head}</tr><tr class="tfilters">${TABLE_COLS.map((k) => `<td>${field[k]}</td>`).join('')}</tr></thead>
+      <tbody></tbody></table></div>`;
+}
+
+/** Table rows: dated races in the given order, then the undated ones ("Date TBA", idea 0003). */
+export function renderTableRows(rows, tba) {
+  if (!rows.length && !tba.length) return `<tr><td colspan="${TABLE_COLS.length}">${empty()}</td></tr>`;
+  const today = todayIso();
+  const cells = (r, date, stat) => `<td class="t-date">${date}</td><td class="t-name">${esc(r.name)}</td><td>${esc(r.location)}</td>
+    <td>${badges(r) || '—'}</td><td>${swim(r) || '—'}</td><td class="t-num">${fmtCost(r.cost)}</td><td class="t-num">${drive(r)}</td><td>${stat}</td>`;
+  return rows.map((r) => `<tr tabindex="0" class="${r.edition.date < today ? 'past' : ''}" data-id="${esc(r.id)}">${cells(r,
+    strike(r, esc(tableDate(r))), status(r) + reg(r) + fresh(r))}</tr>`).join('')
+    + tba.map((r) => `<tr tabindex="0" class="tba" data-tba="${esc(r.id)}">${cells(r, esc(t('tba.heading')), '—')}</tr>`).join('');
+}
 
 const pad = (n) => String(n).padStart(2, '0');
 

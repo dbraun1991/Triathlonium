@@ -246,3 +246,37 @@ dt { color: var(--muted); } dd { margin: 0; }
 .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 999px; font-weight: 600; }
 
 footer { border-top: 1px solid var(--line); padding: 24px clamp(12px, 3vw, 32px); color: var(--muted); font-size: .85rem; text-align: center; }
+
+/* ---------- idea 0027: list as table ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.layout-switch { display: flex; width: fit-content; margin: 0 auto 8px; }
+.layout-switch button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+.table-tools { display: flex; justify-content: flex-end; margin: 4px 0 8px; }
+.table-tools #tclear[hidden] { display: none; }
+.rtable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); font-size: .86rem;
+  border: 1px solid var(--line); border-radius: 12px; }
+.rtable th, .rtable td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+/* the head stays visible while the page scrolls: below the sticky toolbar (--tb-h is set in main.js) */
+.rtable thead { position: sticky; top: var(--tb-h, 0px); z-index: 3; }
+.rtable thead th, .rtable thead td { background: var(--surface); }
+.rtable th button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--text); white-space: nowrap; }
+.rtable th[aria-sort='none'] button { color: var(--muted); }
+.tfilters input, .tfilters select { width: 100%; min-width: 5em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--text); font-size: .8rem; }
+.rtable tbody tr { cursor: pointer; }
+.rtable tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.rtable tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rtable tr.past { opacity: .55; }
+.rtable tr.tba .t-date { color: var(--muted); font-style: italic; }
+.rtable .t-date, .rtable .t-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rtable .t-name { font-weight: 600; }
+.rtable td .dist, .rtable td .badge { margin: 1px 2px 1px 0; display: inline-block; }
+.rtable .empty { margin: 16px 0; }
+/* narrow screens: the table scrolls in its own box (the page never does); head and "Race" stay put */
+@media (max-width: 900px) {
+  .table-wrap { overflow: auto; max-height: calc(100dvh - var(--tb-h, 0px) - 16px); border-radius: 12px; }
+  .rtable thead { top: 0; }
+  .rtable th:nth-child(2), .rtable td:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+  .rtable thead th:nth-child(2), .rtable thead td:nth-child(2) { z-index: 4; }
+}
+

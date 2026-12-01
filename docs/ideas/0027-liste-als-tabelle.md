@@ -1,6 +1,6 @@
 # 0027: Liste wahlweise als Tabelle (sortier- und filterbare Spalten)
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („Die Liste (monate) auch als tabelle (spreadsheet) toggle in dieser view, spalten sollen sortierbar und filterbar sein“; bestätigt 2026-12-01: Spaltenfilter wirken zusätzlich zur Toolbar)
 Berührt: src/views.js, src/main.js, src/style.css, src/i18n.js, index.html, README.md, agents.md
 Konflikte: ADR 0007 (Liste + eigener Kalender) — gelöst: kein neuer Reiter, nur eine zweite Darstellung im Reiter „List“ · ADR 0002 (kein Framework) — gelöst: Tabelle in Vanilla-JS, keine Grid-Bibliothek
@@ -89,4 +89,71 @@ per Klick auf den Kopf sortieren und über eine Filterzeile unter dem Kopf filte
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+Geändert:
+- `src/views.js`:
+  - `TABLE_COLS` und `renderLayoutSwitch` (Segment „Cards | Table“ mit `aria-pressed`, steht oben
+    im Listenreiter, ist also nur dort sichtbar).
+  - `renderTableShell`: `<table>` mit versteckter `<caption>`, Köpfe als `<button>` in `<th>` mit
+    `aria-sort` und ▲/▼, Filterzeile mit Monat, Text, Auswahl der vorkommenden Werte und Max-Zahl,
+    jeweils mit `aria-label`.
+  - `renderTableRows`: Zeilen `tabindex=0`, `data-id` bzw. `data-tba`, vergangene gedimmt,
+    „Date TBA“ am Ende.
+  - Gleiche Badges und Formate wie auf den Karten, alles über `esc()`.
+  - Exportiert `statusLabel` / `swimLabel`.
+- `src/main.js`:
+  - State `layout`, `tsort`, `tdir`, `tf`. Link `layout=table`, `tsort`, `tdir=desc`, `f.<spalte>`,
+    nur bei Tabelle und nur gesetzte Werte. Ungültige Werte werden verworfen.
+  - `tableOrder`: Leere Werte immer am Ende, Gleichstand nach Datum. `localeCompare` mit Locale.
+    Distanz nach der kürzesten Klasse, 🚲 zuerst.
+  - `tableMatch`: Text ohne Groß/Klein und Akzente.
+  - Kopf und Filterzeile werden nur bei Änderung von Sortierung, Jahr, Sprache oder Auswahlwerten neu
+    gebaut. Beim Tippen ersetzt `fillTable` nur `<tbody>`, Fokus und Cursor bleiben.
+  - `#sort` ist in der Tabelle ausgeblendet. Enter auf einer Zeile öffnet das Detail.
+  - `--tb-h` (Toolbar-Höhe per `ResizeObserver`) für die Sticky-Kopfzeile.
+- `src/style.css`: Tabellenstil (hell/dunkel über die Variablen); `thead` sticky unter der
+  Toolbar. Bis 900 px scrollt die Tabelle in ihrem Container (Kopf oben, Spalte „Race“ links
+  sticky). `.sr-only`.
+- `src/i18n.js`: 16 neue Schlüssel (`layout.*`, `table.*`, `col.*`) in en/de/fr/es.
+- `agents.md` (Modultabelle, URL-Parameter) und `README.md` (Features, teilbare Links).
+- `index.html` musste nicht geändert werden: Der Umschalter steht im Listenreiter selbst.
+
+Festgelegt, wo die Kriterien nichts sagen:
+- Die Max-Filter für Startgeld und Fahrzeit lassen Rennen ohne Wert sichtbar, wie der
+  Toolbar-Filter (Idee 0012).
+- „Date TBA“-Zeilen fallen bei gesetztem Monats- oder Status-Filter weg (sie haben dieses Jahr weder
+  Monat noch Status). Untereinander sind sie nach Name sortiert.
+
+Test: `npm run build` grün (i18n 113 Schlüssel gleich).
+
+Geprüft im Browser (Chrome headless, 2027):
+- **Umschalten:** Karten → Tabelle setzt `?layout=table` und blendet `#sort` aus. Zurück zu den Karten
+  entfernt die Tabellenparameter aus dem Link, `#sort` ist wieder da.
+- **Sortieren** je Spalte auf/ab/zurück. `aria-sort` und Link (`tsort`, `tdir=desc`) stimmen, z. B.:
+  - Fee ab: 496,15 € (IRONMAN), 190 €
+  - Travel auf: IRONMAN 🚲 zuerst; ab: Höxter 2:38
+  - Name ab: Willicher …
+  - Location ab: Xanten
+- **Jeder Spaltenfilter** (Fokus bleibt beim Tippen erhalten):
+  - Monat 6 → 11
+  - Name „tri“ → 43
+  - Ort „furt“ → Drensteinfurt + Steinfurt
+  - Distanz Middle → 11
+  - Pool → 21
+  - Fee ≤ 40 → 29
+  - Travel ≤ 45 → 11
+  - Status tentative → 2
+  - Der Knopf „Clear column filters“ erscheint nur bei gesetztem Filter und leert die Felder.
+- **Kein Treffer:** Die Leer-Meldung steht im Tabellenkörper, Kopf und Filterzeile bleiben.
+- **Link** `?layout=table&tsort=fee&tdir=desc&f.location=dorf&f.fee=999&f.status=bogus` öffnet mit
+  Fee ▼ und den Feldern „dorf“ / „999“. `bogus` wird verworfen.
+- **Zeilen:** Ein Zeilenklick öffnet das Detail (`race=` im Link), Enter auf einer fokussierten Zeile
+  ebenso. Eine „Date TBA“-Zeile öffnet das Vorjahres-Detail.
+- **Sticky-Kopf:**
+  - Desktop: Beim Scrollen bleibt der Kopf direkt unter der Toolbar (beide 193 px).
+  - 375 px: Kopf oben im Container, „Rennen“ bleibt beim Wischen links stehen.
+  - Kein Seitenscrollen (`scrollWidth` = 375).
+  - Screenshots angesehen: Desktop dunkel, 375 px hell (DE).
+
+Nicht geprüft: Firefox/Safari, echtes Touch-Gerät.

@@ -8,7 +8,7 @@ import { t, setLang, getLang, LANGS, locale } from './i18n.js';
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
 const FEE_ANY = 100, FEE_BIN = 5, TRAVEL_MIN = 15, TRAVEL_BIN = 10;
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, minTravel: 0, minFee: 0, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false,
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, minTravel: 0, minFee: 0, q: '', newOnly: false, bookable: false, race: null, sort: 'date', langInUrl: false,
   layout: 'cards', tsort: null, tdir: 'asc', tf: {},
   drive: false, rings: false }; // idea 0024: map layers // idea 0027: list as table, its sort and column filters
 let rows = [], events = [], defaultYear = null, researched = null;
@@ -68,6 +68,7 @@ function writeUrl() {
   if (feeLo()) p.push(['feemin', state.minFee]);
   if (state.q) p.push(['q', state.q]);
   if (state.newOnly) p.push(['new', 1]);
+  if (state.bookable) p.push(['bookable', 1]); // idea 0040
   if (state.sort !== 'date') p.push(['sort', state.sort]);
   if (state.layout === 'table') { // idea 0027: table sort and column filters only with the table
     p.push(['layout', 'table']);
@@ -100,11 +101,13 @@ function readUrl(years) {
   if (/^\d+$/.test(u.get('feemin') ?? '')) state.minFee = Math.min(state.maxFee, Math.max(feeMin, +u.get('feemin')));
   state.q = u.get('q') ?? '';
   state.newOnly = u.get('new') === '1' && !$('#new-only').hidden;
+  state.bookable = u.get('bookable') === '1';
   if (SORTS.includes(u.get('sort'))) state.sort = u.get('sort');
   $('#sort').value = state.sort;
   document.querySelectorAll('[data-class]').forEach((b) => b.setAttribute('aria-pressed', state.classes.has(b.dataset.class)));
   document.querySelectorAll('[data-swim]').forEach((b) => b.setAttribute('aria-pressed', state.swims.has(b.dataset.swim)));
   $('#new-only').setAttribute('aria-pressed', state.newOnly);
+  $('#bookable').setAttribute('aria-pressed', state.bookable);
   $('#travel').value = Math.min(state.maxTravel, travelAny);
   $('#fee').value = state.maxFee;
   $('#travel-min').value = Math.max(state.minTravel, TRAVEL_MIN);
@@ -131,7 +134,8 @@ function matches(r, skip = null) {
     (!state.swims.size || state.swims.has(r.swim_type)) &&
     (skip === 'travel' || inTravel(r)) && (skip === 'fee' || inFee(r)) &&
     (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)) &&
-    (!state.newOnly || r.isNew); // ADR-0019; TBA rows never are, so they drop out
+    (!state.newOnly || r.isNew) && // ADR-0019; TBA rows never are, so they drop out
+    (!state.bookable || r.year !== state.year || bookable(r)); // idea 0040; TBA rows carry last year's edition: not affected
 }
 
 // ADR-0022: car minutes. Idea 0034: by bike counts as 0 min, so it passes unless a lower bound is set;
@@ -146,6 +150,9 @@ function inFee(r) {
   const f = r.cost?.min;
   return f == null || ((!feeHi() || f <= state.maxFee) && (!feeLo() || f >= state.minFee));
 }
+
+// Idea 0040: sold out (ADR-0017) or cancelled (ADR-0016) = no longer bookable.
+const bookable = (r) => !r.edition.sold_out && r.edition.status !== 'cancelled';
 
 function filtered() {
   return rows.filter((r) => r.year === state.year && matches(r))
@@ -306,7 +313,7 @@ function render() {
   $('#sort-field').hidden = state.view !== 'list' || state.layout === 'table'; // idea 0017: list only; the table sorts by its heads (0027)
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
   // Idea 0014: the mobile "Filters" button counts every active filter separately.
-  const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (travelLo() || travelHi() ? 1 : 0)
+  const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.bookable ? 1 : 0) + (travelLo() || travelHi() ? 1 : 0)
     + (feeLo() || feeHi() ? 1 : 0) + (state.q.trim() ? 1 : 0);
   $('#filters-toggle').textContent = n ? t('filters.toggleN', { n }) : t('filters.toggle');
   writeUrl();
@@ -314,8 +321,8 @@ function render() {
 
 function countdown() {
   const today = todayIso();
-  // idea 0006: a cancelled race (ADR-0016) is never "next up"
-  const next = rows.filter((r) => r.edition.date >= today && r.edition.status !== 'cancelled').sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
+  // idea 0006: a cancelled race (ADR-0016) is never "next up"; idea 0040: with the chip on, a sold-out one neither
+  const next = rows.filter((r) => r.edition.date >= today && r.edition.status !== 'cancelled' && (!state.bookable || bookable(r))).sort((a, b) => a.edition.date.localeCompare(b.edition.date))[0];
   $('#countdown').textContent = next
     ? t('countdown.next', { name: next.name, location: next.location, date: fmtDate(next.edition.date), n: Math.round((parseDate(next.edition.date) - parseDate(today)) / 864e5) })
     : t('countdown.over');
@@ -388,6 +395,9 @@ document.querySelectorAll('[data-class]').forEach((b) => b.addEventListener('cli
   const k = b.dataset.class; state.classes.has(k) ? state.classes.delete(k) : state.classes.add(k);
   b.setAttribute('aria-pressed', state.classes.has(k)); refilter();
 }));
+$('#bookable').addEventListener('click', (e) => {
+  state.bookable = !state.bookable; e.currentTarget.setAttribute('aria-pressed', state.bookable); countdown(); refilter();
+});
 $('#new-only').addEventListener('click', (e) => {
   state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); refilter();
 });

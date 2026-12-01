@@ -56,6 +56,8 @@
         <button class="chip" data-swim="open-water" aria-pressed="false" data-i18n="filter.openWater">🌊 Open water</button>
       </div>
       <button class="chip" id="new-only" aria-pressed="false" hidden data-i18n="filter.newOnly">✨ New only</button>
+      <!-- idea 0040: hide sold-out and cancelled races; always shown, off by default -->
+      <button class="chip" id="bookable" aria-pressed="false" data-i18n="filter.bookable">Hide sold out/cancelled</button>
       <input class="search" id="q" type="search" placeholder="Search name or town…" aria-label="Search" data-i18n-placeholder="filter.search" data-i18n-aria="filter.searchAria" />
       <label class="field" id="sort-field"><span data-i18n="sort.label">Sort</span>
         <select id="sort">

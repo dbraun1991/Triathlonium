@@ -30,6 +30,7 @@ export const en = {
   'filter.pool': '🏊 Pool',
   'filter.openWater': '🌊 Open water',
   'filter.newOnly': '✨ New only',
+  'filter.bookable': 'Hide sold out/cancelled', // idea 0040
   'filter.travel': 'Drive', // idea 0034: range sliders (two handles); value text + hit count
   'filter.fee': 'Fee',
   'filter.any': 'any',
@@ -167,6 +168,7 @@ export const de = {
   'filter.pool': '🏊 Becken',
   'filter.openWater': '🌊 Freiwasser',
   'filter.newOnly': '✨ Nur neue',
+  'filter.bookable': 'Ausgebucht/abgesagt ausblenden',
   'filter.travel': 'Fahrzeit',
   'filter.fee': 'Startgeld',
   'filter.any': 'egal',
@@ -305,6 +307,7 @@ export const fr = {
   'filter.pool': '🏊 Piscine',
   'filter.openWater': '🌊 Eau libre',
   'filter.newOnly': '✨ Nouveautés',
+  'filter.bookable': 'Masquer complets/annulés',
   'filter.travel': 'Trajet',
   'filter.fee': 'Inscription',
   'filter.any': 'tous',
@@ -442,6 +445,7 @@ export const es = {
   'filter.pool': '🏊 Piscina',
   'filter.openWater': '🌊 Aguas abiertas',
   'filter.newOnly': '✨ Solo novedades',
+  'filter.bookable': 'Ocultar agotadas/canceladas',
   'filter.travel': 'Viaje',
   'filter.fee': 'Inscripción',
   'filter.any': 'todas',

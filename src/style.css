@@ -320,12 +320,12 @@ footer { border-top: 1px solid var(--line); padding: 24px clamp(12px, 3vw, 32px)
 }
 
 /* ---------- idea 0024: map layers (drive-time colours, distance rings) ---------- */
-.lmap { --ring: #444; }
-:root[data-theme='dark'] .lmap { --ring: #ddd; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .lmap { --ring: #ddd; } }
-.lmap .home-ring { stroke: var(--ring); }
-.lmap .ring-label { width: max-content !important; translate: -50% -50%; font-size: .7rem; font-weight: 700; color: var(--ring);
-  text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; }
+/* Idea 0048: the rings follow the tiles, not the theme (the OSM tiles are light in both themes): a dark dashed
+   line on a light halo, dark labels with a white halo. #333 on the tile colours ≥ 7.4 : 1, labels #222 on white. */
+.lmap .home-ring { stroke: #333; }
+.lmap .home-ring-halo { stroke: #fff; stroke-opacity: .85; }
+.lmap .ring-label { width: max-content !important; translate: -50% -50%; font-size: .7rem; font-weight: 700; color: #222;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; white-space: nowrap; }
 .lmap .map-layers { background: var(--surface); color: var(--text); padding: 4px 8px; font-size: .78rem; display: grid; gap: 2px; }
 .lmap .map-layers label { display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
 .lmap .map-layers input { margin: 0; accent-color: var(--accent); }
@@ -343,5 +343,5 @@ footer { border-top: 1px solid var(--line); padding: 24px clamp(12px, 3vw, 32px)
 .pin:focus-visible .shape { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: -1px; }
 @media (hover: hover) { .pin:hover .shape { transform: scale(1.4); outline: 2px solid #14202e; outline-offset: -1px; } }
 .map-legend .shape { width: 17px; height: 17px; flex: none; filter: drop-shadow(0 0 1px rgb(0 0 0 / .35)); }
-.map-legend .ring-swatch { width: 18px; height: 0; border-top: 2px dashed var(--muted); display: inline-block; }
+.map-legend .ring-swatch { display: inline-block; flex: none; } /* idea 0048: same line as on the map (views.js) */
 

@@ -102,6 +102,8 @@ function setRings() {
   if (rings) { rings.remove(); rings = null; }
   if (!layers.rings) return;
   rings = L.layerGroup(RING_KM.flatMap((km) => [
+    // Idea 0048: light halo below a dark dashed line, the same in both themes (the OSM tiles stay light).
+    L.circle(HOME, { radius: km * 1000, className: 'home-ring-halo', weight: 4, fill: false, interactive: false }),
     L.circle(HOME, { radius: km * 1000, className: 'home-ring', weight: 1.5, dashArray: '6 4', fill: false, interactive: false }),
     L.marker([HOME[0] + km / 111.2, HOME[1]], { pane: 'ringLabels', interactive: false, keyboard: false,
       icon: L.divIcon({ className: 'ring-label', html: `${km} km`, iconSize: null }) }),

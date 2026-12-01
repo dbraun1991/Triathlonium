@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0048](0048-karte-ringe-kontrast-dunkel.md) | Karte: Kontrast der Entfernungsringe im Dark Mode | 4 | Kacheln bleiben hell, Ringe `#ddd` — messen, dann themeunabhängig |
 
 ## In Arbeit
 
@@ -88,6 +87,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0048](0048-karte-ringe-kontrast-dunkel.md) | Karte: Kontrast der Entfernungsringe im Dark Mode | 4 | 2026-12-01 · `#333` gestrichelt auf weißem Halo in beiden Themes: Linie ≥ 7,4 : 1 (vorher dunkel 1,02–1,25), Text 15,9 : 1 |
 | [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart: alles außer Pool = Freiwasser, Art des Gewässers | 5 | 2026-12-01 · `swim_water` (7 Arten, DE+NL), 3 NL-Rennen jetzt Freiwasser, 0 Wechsel Pool↔Freiwasser |
 | [0046](0046-tabelle-mehrfachauswahl-distanz-status.md) | Tabelle: Distanz- und Statusfilter als Mehrfachauswahl | 5 | 2026-12-01 · Picker mit Checkboxen (native `popover`), ODER in der Spalte, `f.dist=a,b` |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | 2026-12-01 · Transitous, 55 Venues ohne Lücke (Fußweg ≤ 30 min), `mode=transit`, Detail zeigt beide Zeiten, Migration 0008 |

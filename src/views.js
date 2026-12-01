@@ -249,7 +249,7 @@ export const driveShape = (shape, status) => `<svg class="shape st-${esc(status)
 export const renderMapLegend = (n, layers = {}) =>
   `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`
   + (layers.drive ? `<p class="map-legend"><span>${esc(t(layers.mode === 'transit' ? 'map.legendTransit' : 'map.legendDrive'))}</span>${LEGEND_DRIVE.map(([s, l]) => `<span>${driveShape(s, 'confirmed')}${l}</span>`).join('')}</p>` : '')
-  + (layers.rings ? `<p class="map-legend"><span><i class="ring-swatch"></i>${esc(t('map.legendRings'))}</span></p>` : '');
+  + (layers.rings ? `<p class="map-legend"><span><svg class="ring-swatch" width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="#fff" stroke-opacity=".85" stroke-width="4"/><line x1="0" y1="4" x2="22" y2="4" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4"/></svg>${esc(t('map.legendRings'))}</span></p>` : '');
 
 /** Interactive map (ADR-0021): only the container and legend; src/map.js fills the container. */
 export const renderMapShell = (n, layers) =>

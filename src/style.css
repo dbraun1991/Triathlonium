@@ -90,23 +90,25 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .checked { margin: 0; font-size: .78rem; color: var(--muted); }
 .field { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
 .field output { min-width: 4.5em; color: var(--text); font-variant-numeric: tabular-nums; }
-/* Idea 0028: fee slider with a bar chart over its track. --fee-pad = half the thumb width, so the bar for
-   x € sits above the thumb at x €; the last bar ("100+") fills the pad on the right, above "any".
-   The same padding above and below keeps the slider on the row's centre line like "Max travel". */
-.fee-field { --fee-pad: 8px; --fee-h: 16px; padding-block: var(--fee-h); }
-.fee-track { position: relative; display: flex; }
-.fee-hist { position: absolute; bottom: 100%; left: var(--fee-pad); right: var(--fee-pad); height: var(--fee-h); }
-.fee-hist i { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--muted) 35%, transparent); }
-.fee-hist i.on { background: var(--accent); }
-#fee { margin: 0; width: 112px; accent-color: var(--accent); }
-/* fixed room for "≤ 99 € · 46 carreras" (no width jumps); smaller type keeps the field within +40 px */
-.fee-field output { font-size: .8rem; min-width: 9em; white-space: nowrap; }
+/* Ideas 0028/0029: range sliders with a bar chart over the track. --hist-pad = half the thumb width, so
+   the bar for x sits above the thumb at x; the fee's last bar ("100+") fills the right pad, above "any".
+   The same padding above and below keeps the slider on the row's centre line. */
+.hist-field { --hist-pad: 8px; --hist-h: 16px; padding-block: var(--hist-h); }
+.hist-track { position: relative; display: flex; }
+.hist { position: absolute; bottom: 100%; left: var(--hist-pad); right: var(--hist-pad); height: var(--hist-h); }
+.hist i { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.hist i.on { background: var(--accent); }
+.hist-track input { margin: 0; width: 112px; accent-color: var(--accent); }
+/* fixed room for "≤ 99 € · 46 carreras" / "≤ 2:59 h · 46 carreras" (no width jumps); smaller type keeps the fields narrow */
+.hist-field output { font-size: .8rem; min-width: 9em; white-space: nowrap; } #travel-out { min-width: 10em; }
+.ranges { display: flex; gap: 8px 16px; align-items: center; }
 /* phones (idea 0014 filter panel): label and value on one line, the track below at full width (>= 200 px) */
 @media (max-width: 520px) {
-  .fee-field { flex-wrap: wrap; justify-content: center; width: 100%; padding-block: 0; row-gap: calc(var(--fee-h) + 6px); }
-  .fee-field output { min-width: 0; }
-  .fee-track { order: 3; width: min(100%, 300px); }
-  #fee { width: 100%; }
+  .hist-field { flex-wrap: wrap; justify-content: center; width: 100%; padding-block: 0; row-gap: calc(var(--hist-h) + 6px); }
+  .hist-field output { min-width: 0; }
+  .hist-track { order: 3; width: min(100%, 300px); }
+  .hist-track input { width: 100%; }
+  .ranges { flex-direction: column; width: 100%; }
 }
 #sort { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 #sort-field[hidden] { display: none; }

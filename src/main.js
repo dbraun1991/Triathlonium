@@ -6,16 +6,20 @@ import { t, setLang, getLang, LANGS } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app'), dlg = $('#detail');
-const FEE_ANY = 100, FEE_BIN = 5;
-const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: 240, maxFee: FEE_ANY, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false };
+const FEE_ANY = 100, FEE_BIN = 5, TRAVEL_MIN = 15, TRAVEL_BIN = 10;
+const state = { view: 'list', year: null, classes: new Set(), swims: new Set(), maxTravel: Infinity, maxFee: FEE_ANY, q: '', newOnly: false, race: null, sort: 'date', langInUrl: false };
 let rows = [], events = [], defaultYear = null, researched = null;
 // Idea 0028: fee slider in whole euros from the cheapest known fee (rounded down to 5 €) to 100 € = any.
 let feeMin = 25;
+// Idea 0029: drive slider in whole minutes from 15 to the longest car time (all years) rounded up to
+// 30 min = any (today 180).
+let travelAny = 240;
 
 // Idea 0016: view, year, filters and the open race live in the query string (shareable link).
 // Only values that differ from the default are written; replaceState adds no history entries.
 const CLASSES = ['sprint', 'short', 'middle'], SWIMS = ['pool', 'open-water'], VIEWS = ['list', 'calendar', 'map'], SORTS = ['date', 'fee', 'travel'];
-const travelLabel = (v) => (v >= 240 ? t('filter.any') : t('filter.travelMax', { h: v / 60 | 0, mm: String(v % 60).padStart(2, '0') }));
+const travelLabel = (v, c) => { const p = { h: v / 60 | 0, mm: String(v % 60).padStart(2, '0'), c };
+  return v >= travelAny ? t('filter.any') : c === 1 ? t('filter.travelHitsOne', p) : t('filter.travelHits', p); };
 const feeLabel = (v, c) => (v >= FEE_ANY ? t('filter.any') : c === 1 ? t('filter.feeHitsOne', { n: v }) : t('filter.feeHits', { n: v, c }));
 
 // ADR-0020: language from ?lang=, else the browser language; never stored. Static texts in
@@ -28,8 +32,8 @@ function applyStatic() {
     document.querySelectorAll(`[data-${attr.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).forEach((e) => set(e, t(e.dataset[attr])));
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', b.dataset.lang === getLang()));
   $('#lang-select').value = getLang();
-  $('#travel-out').textContent = travelLabel(state.maxTravel);
-  $('#fee-out').textContent = feeLabel(state.maxFee, 0); // render() adds the hit count
+  $('#travel-out').textContent = travelLabel(state.maxTravel, 0); // render() adds the hit counts
+  $('#fee-out').textContent = feeLabel(state.maxFee, 0);
   setSpeed(+$('#speed').value);
   if (researched) $('#checked').textContent = t('checked', { date: fmtDate(researched, { day: 'numeric', month: 'short', year: 'numeric' }) });
 }
@@ -46,7 +50,7 @@ function writeUrl() {
   if (state.year !== defaultYear) p.push(['year', state.year]);
   if (state.classes.size) p.push(['dist', CLASSES.filter((k) => state.classes.has(k)).join(',')]);
   if (state.swims.size) p.push(['swim', SWIMS.filter((k) => state.swims.has(k)).join(',')]);
-  if (state.maxTravel < 240) p.push(['travel', state.maxTravel]);
+  if (state.maxTravel < travelAny) p.push(['travel', state.maxTravel]);
   if (state.maxFee < FEE_ANY) p.push(['fee', state.maxFee]);
   if (state.q) p.push(['q', state.q]);
   if (state.newOnly) p.push(['new', 1]);
@@ -65,7 +69,8 @@ function readUrl(years) {
   if (years.includes(+u.get('year'))) state.year = +u.get('year');
   for (const k of (u.get('dist') ?? '').split(',')) if (CLASSES.includes(k)) state.classes.add(k);
   for (const k of (u.get('swim') ?? '').split(',')) if (SWIMS.includes(k)) state.swims.add(k);
-  const tr = slider(u.get('travel'), 30, 240, 15); if (tr != null) state.maxTravel = tr;
+  // idea 0029: whole minutes; from the right end on = any, below 15 = 15 (old links like travel=90 still work)
+  if (/^\d+$/.test(u.get('travel') ?? '')) state.maxTravel = Math.min(travelAny, Math.max(TRAVEL_MIN, +u.get('travel')));
   // idea 0028: whole euros; >= 100 = any, below the left end = left end (old links like fee=40 still work)
   if (/^\d+$/.test(u.get('fee') ?? '')) state.maxFee = Math.min(FEE_ANY, Math.max(feeMin, +u.get('fee')));
   state.q = u.get('q') ?? '';
@@ -75,7 +80,7 @@ function readUrl(years) {
   document.querySelectorAll('[data-class]').forEach((b) => b.setAttribute('aria-pressed', state.classes.has(b.dataset.class)));
   document.querySelectorAll('[data-swim]').forEach((b) => b.setAttribute('aria-pressed', state.swims.has(b.dataset.swim)));
   $('#new-only').setAttribute('aria-pressed', state.newOnly);
-  $('#travel').value = state.maxTravel; $('#travel-out').textContent = travelLabel(state.maxTravel);
+  $('#travel').value = Math.min(state.maxTravel, travelAny);
   $('#fee').value = state.maxFee;
   $('#q').value = state.q;
   return u.get('race');
@@ -84,14 +89,14 @@ function readUrl(years) {
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 // Every filter except the year; also applied to the "Date TBA" group (idea 0003).
-// skipFee: all filters but the fee one, for the fee bar chart (idea 0028).
-function matches(r, skipFee = false) {
+// skip = 'fee' | 'travel': all filters but that one, for its bar chart (ideas 0028, 0029).
+function matches(r, skip = null) {
   const q = state.q.trim().toLowerCase();
   return (!state.classes.size || Object.keys(r.distances).some((k) => state.classes.has(k))) &&
     (!state.swims.size || state.swims.has(r.swim_type)) &&
-    (state.maxTravel >= 240 || r.travel?.bike || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) && // ADR-0022: car minutes; by bike passes
+    (skip === 'travel' || state.maxTravel >= travelAny || r.travel?.bike || r.travel?.minutes == null || r.travel.minutes <= state.maxTravel) && // ADR-0022: car minutes; by bike passes
     // idea 0012: cheapest start only (cost.min); unknown fee stays visible
-    (skipFee || state.maxFee >= FEE_ANY || r.cost == null || r.cost.min <= state.maxFee) &&
+    (skip === 'fee' || state.maxFee >= FEE_ANY || r.cost == null || r.cost.min <= state.maxFee) &&
     (!q || `${r.name} ${r.location}`.toLowerCase().includes(q)) &&
     (!state.newOnly || r.isNew); // ADR-0019; TBA rows never are, so they drop out
 }
@@ -116,21 +121,35 @@ function ordered(list) {
   });
 }
 
-// Idea 0028: bar chart over the fee slider, 5 € classes from feeMin, last bar "100+". Counts the races
-// of the year that pass every other filter; races without a fee are not counted. Bars up to the value
-// are coloured. Plain spans, no chart package (ADR-0002).
-function renderFee(hits) {
-  const span = FEE_ANY - feeMin, bins = new Array(span / FEE_BIN + 1).fill(0);
-  for (const r of rows) if (r.year === state.year && r.cost != null && matches(r, true))
-    bins[Math.min(bins.length - 1, Math.max(0, Math.floor((r.cost.min - feeMin) / FEE_BIN)))]++;
-  const top = Math.max(1, ...bins);
-  $('#fee-hist').innerHTML = bins.map((n, i) => {
-    const from = feeMin + i * FEE_BIN, last = i === bins.length - 1;
-    const on = last ? state.maxFee >= FEE_ANY : from <= state.maxFee;
-    const left = last ? '100%' : `${(i * FEE_BIN / span) * 100}%`, width = last ? 'var(--fee-pad)' : `${FEE_BIN / span * 100}%`;
-    return `<i class="${on ? 'on' : ''}" style="left:${left};width:calc(${width} - 1px);height:${n / top * 100}%"></i>`;
-  }).join('');
+// Ideas 0028/0029: bar chart over a range slider. `bins` = counts per class from the slider's left end;
+// a class is coloured when it starts at or below the value. Bars line up with the thumb positions:
+// the chart has the half thumb width (--hist-pad) as inset, so the bar for x sits above the thumb at x.
+// `extra` = one more bar in the right inset (fee "100+"). Plain spans, no chart package (ADR-0002).
+function renderBars(el, { min, max, bin, value, counts, extra = null }) {
+  const span = max - min, top = Math.max(1, ...counts, extra ?? 0);
+  const bar = (n, on, left, width) => `<i class="${on ? 'on' : ''}" style="left:${left};width:calc(${width} - 1px);height:${n / top * 100}%"></i>`;
+  el.innerHTML = counts.map((n, i) => {
+    const from = min + i * bin, w = Math.min(bin, max - from);
+    return bar(n, value >= max || from <= value, `${(i * bin / span) * 100}%`, `${w / span * 100}%`);
+  }).join('') + (extra == null ? '' : bar(extra, value >= max, '100%', 'var(--hist-pad)'));
+}
+
+// Idea 0028: fee classes of 5 € from feeMin, last bar "100+"; races without a fee are not counted.
+// Idea 0029: car-time classes of 10 min from 15 min; by bike counts in the first class, no time = not counted.
+// Both count the races of the year that pass every other filter.
+function renderSliders(hits) {
+  const fee = new Array((FEE_ANY - feeMin) / FEE_BIN + 1).fill(0);
+  const travel = new Array(Math.ceil((travelAny - TRAVEL_MIN) / TRAVEL_BIN)).fill(0);
+  for (const r of rows) {
+    if (r.year !== state.year) continue;
+    if (r.cost != null && matches(r, 'fee')) fee[Math.min(fee.length - 1, Math.max(0, Math.floor((r.cost.min - feeMin) / FEE_BIN)))]++;
+    const m = r.travel?.bike ? TRAVEL_MIN : r.travel?.minutes;
+    if (m != null && matches(r, 'travel')) travel[Math.min(travel.length - 1, Math.max(0, Math.floor((m - TRAVEL_MIN) / TRAVEL_BIN)))]++;
+  }
+  renderBars($('#fee-hist'), { min: feeMin, max: FEE_ANY, bin: FEE_BIN, value: state.maxFee, counts: fee.slice(0, -1), extra: fee.at(-1) });
+  renderBars($('#travel-hist'), { min: TRAVEL_MIN, max: travelAny, bin: TRAVEL_BIN, value: state.maxTravel, counts: travel });
   $('#fee-out').textContent = feeLabel(state.maxFee, hits);
+  $('#travel-out').textContent = travelLabel(state.maxTravel, hits);
 }
 
 const tba = () => (state.year == null ? [] : ordered(tbaRows(events, state.year).filter(matches)));
@@ -154,7 +173,7 @@ function renderMapView(list) {
 
 function render() {
   const list = filtered();
-  renderFee(list.length);
+  renderSliders(list.length);
   if (state.view !== 'map') mapMod?.destroy(); // map.remove() before its container goes away
   if (state.view === 'map') renderMapView(list);
   else app.innerHTML = state.view === 'list' ? renderList(ordered(list), tba(), state.sort !== 'date')
@@ -163,7 +182,7 @@ function render() {
   $('#sort-field').hidden = state.view !== 'list'; // idea 0017: list only
   document.querySelectorAll('[data-year]').forEach((b) => b.setAttribute('aria-selected', +b.dataset.year === state.year));
   // Idea 0014: the mobile "Filters" button counts every active filter separately.
-  const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < 240 ? 1 : 0)
+  const n = state.classes.size + state.swims.size + (state.newOnly ? 1 : 0) + (state.maxTravel < travelAny ? 1 : 0)
     + (state.maxFee < FEE_ANY ? 1 : 0) + (state.q.trim() ? 1 : 0);
   $('#filters-toggle').textContent = n ? t('filters.toggleN', { n }) : t('filters.toggle');
   writeUrl();
@@ -220,20 +239,16 @@ document.querySelectorAll('[data-class]').forEach((b) => b.addEventListener('cli
   const k = b.dataset.class; state.classes.has(k) ? state.classes.delete(k) : state.classes.add(k);
   b.setAttribute('aria-pressed', state.classes.has(k)); render();
 }));
-$('#travel').addEventListener('input', (e) => {
-  state.maxTravel = +e.target.value;
-  $('#travel-out').textContent = travelLabel(state.maxTravel);
-  render();
-});
+$('#travel').addEventListener('input', (e) => { state.maxTravel = +e.target.value; render(); });
 $('#new-only').addEventListener('click', (e) => {
   state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); render();
 });
 $('#fee').addEventListener('input', (e) => { state.maxFee = +e.target.value; render(); });
-// Idea 0028: arrows move 1 € (native step), Page Up / Page Down 5 €.
-$('#fee').addEventListener('keydown', (e) => {
+// Ideas 0028/0029: arrows move one step (native), Page Up / Page Down 5 € and 10 min.
+for (const [id, jump] of [['#fee', FEE_BIN], ['#travel', TRAVEL_BIN]]) $(id).addEventListener('keydown', (e) => {
   if (e.key !== 'PageUp' && e.key !== 'PageDown') return;
   e.preventDefault();
-  const el = e.currentTarget, v = Math.min(FEE_ANY, Math.max(feeMin, +el.value + (e.key === 'PageUp' ? FEE_BIN : -FEE_BIN)));
+  const el = e.currentTarget, v = Math.min(+el.max, Math.max(+el.min, +el.value + (e.key === 'PageUp' ? jump : -jump)));
   if (v !== +el.value) { el.value = v; el.dispatchEvent(new Event('input')); }
 });
 // Idea 0014: on narrow screens the filter row folds away; the state is not stored.
@@ -282,6 +297,9 @@ try {
   const fees = events.map((e) => e.cost?.min).filter((v) => v != null);
   if (fees.length) feeMin = Math.min(FEE_ANY - FEE_BIN, Math.floor(Math.min(...fees) / FEE_BIN) * FEE_BIN);
   $('#fee').min = feeMin;
+  const mins = events.map((e) => e.travel?.minutes).filter((v) => v != null);
+  if (mins.length) travelAny = Math.max(TRAVEL_MIN + 30, Math.ceil(Math.max(...mins) / 30) * 30);
+  $('#travel').max = travelAny; state.maxTravel = Math.min(state.maxTravel, travelAny);
   if (researched) $('#checked').hidden = false;
   const years = [...new Set(rows.map((r) => r.year))].sort();
   const upcoming = rows.filter((r) => r.edition.date >= todayIso()).map((r) => r.year).sort()[0];

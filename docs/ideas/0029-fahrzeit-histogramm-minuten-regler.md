@@ -1,6 +1,6 @@
 # 0029: Fahrzeit-Filter mit Balkendiagramm und Regler in ganzen Minuten
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („ja, auch für fahrzeug regler prüfen lassen“, nach Idee 0028) · Befund der Hauptsitzung, 2026-12-01: Autozeiten (Entwurf 0023) liegen bei 18–158 min, gleichmäßig verteilt. Beim heutigen Schieber (30–240 min) ändern die Stufen ab 165 min nichts mehr.
 Berührt: index.html, src/main.js, src/style.css, src/i18n.js, README.md
 Konflikte: Idee 0012/0023 (Schieber 30–240 min in 15er-Schritten, Parameter `travel`) — gelöst: nur Spanne, Schritt und Anzeige ändern sich. Die Filterregel bleibt: Events ohne Zeit bleiben sichtbar, 🚲-Events bestehen immer.

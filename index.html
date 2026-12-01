@@ -56,18 +56,6 @@
         <button class="chip" data-swim="open-water" aria-pressed="false" data-i18n="filter.openWater">🌊 Open water</button>
       </div>
       <button class="chip" id="new-only" aria-pressed="false" hidden data-i18n="filter.newOnly">✨ New only</button>
-      <label class="field"><span data-i18n="filter.maxTravel">Max drive</span>
-        <input type="range" id="travel" min="30" max="240" step="15" value="240" />
-        <output id="travel-out">any</output>
-      </label>
-      <!-- idea 0028: a div, not a label, so clicks on the bar chart do nothing -->
-      <div class="field fee-field" role="group" aria-labelledby="fee-label"><span id="fee-label" data-i18n="filter.maxFee">Max fee</span>
-        <span class="fee-track">
-          <span class="fee-hist" id="fee-hist" aria-hidden="true"></span>
-          <input type="range" id="fee" min="25" max="100" step="1" value="100" aria-labelledby="fee-label" />
-        </span>
-        <output id="fee-out" for="fee">any</output>
-      </div>
       <input class="search" id="q" type="search" placeholder="Search name or town…" aria-label="Search" data-i18n-placeholder="filter.search" data-i18n-aria="filter.searchAria" />
       <label class="field" id="sort-field"><span data-i18n="sort.label">Sort</span>
         <select id="sort">
@@ -76,6 +64,25 @@
           <option value="travel" data-i18n="sort.travel">Travel</option>
         </select>
       </label>
+      <!-- idea 0029: both sliders with bar charts as one block, so they always share a row (only that row
+           grows); search and sort sit before them so the chips row takes them. Divs, not labels: clicks on the bar
+           charts do nothing (idea 0028). -->
+      <div class="ranges">
+      <div class="field hist-field" role="group" aria-labelledby="travel-label"><span id="travel-label" data-i18n="filter.maxTravel">Max drive</span>
+        <span class="hist-track">
+          <span class="hist" id="travel-hist" aria-hidden="true"></span>
+          <input type="range" id="travel" min="15" max="240" step="1" value="240" aria-labelledby="travel-label" />
+        </span>
+        <output id="travel-out" for="travel">any</output>
+      </div>
+      <div class="field hist-field" role="group" aria-labelledby="fee-label"><span id="fee-label" data-i18n="filter.maxFee">Max fee</span>
+        <span class="hist-track">
+          <span class="hist" id="fee-hist" aria-hidden="true"></span>
+          <input type="range" id="fee" min="25" max="100" step="1" value="100" aria-labelledby="fee-label" />
+        </span>
+        <output id="fee-out" for="fee">any</output>
+      </div>
+      </div>
       <!-- ADR-0020: in the filter row so the folded phone toolbar stays compact (idea 0014) -->
       <div class="seg lang" id="lang" role="tablist" aria-label="Language" data-i18n-aria="lang.aria">
         <button role="tab" data-lang="en" aria-selected="true" lang="en">EN</button>

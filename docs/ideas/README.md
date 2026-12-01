@@ -71,7 +71,6 @@ flowchart TD
 | [0025](0025-home-pin-neudorf.md) | Home-Pin in Duisburg-Neudorf, Name nur beim Hover | 4 | nach 0022 und 0023 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |
 | [0027](0027-liste-als-tabelle.md) | Liste als Tabelle, Spalten sortier-/filterbar | 5 | nach 0023 |
-| [0019](0019-sprachen-fr-es.md) | Weitere Sprachen FR und ES | 4 | nach 0015 |
 
 ## In Arbeit
 
@@ -92,6 +91,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0019](0019-sprachen-fr-es.md) | Französisch und Spanisch | 4 | 2026-12-01 · Tabellen maschinell übersetzt, Auswahl auf dem Handy |
 | [0022](0022-karte-interaktiv-leaflet.md) | Interaktive Karte (Leaflet) | 7 | 2026-12-01 · eigener Chunk, Haupt-Chunk +2,08 kB, Offline-Rückfälle geprüft |
 | [0020](0020-karte-pins-orange.md) | Kartenpins orange, Status über Form | 5 | 2026-12-01 · Punkt / Ring / grauer Ring / ✕, nur Karte |
 | [0021](0021-animations-schieber-flackern.md) | Bug: Animations-Schieber flackert | 6 | 2026-12-01 · beide Ursachen bestätigt; feste Breite + `updatePlaybackRate` |

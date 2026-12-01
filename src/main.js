@@ -24,6 +24,7 @@ function applyStatic() {
     ['i18nTitle', (e, s) => e.setAttribute('title', s)], ['i18nPlaceholder', (e, s) => e.setAttribute('placeholder', s)]])
     document.querySelectorAll(`[data-${attr.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).forEach((e) => set(e, t(e.dataset[attr])));
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', b.dataset.lang === getLang()));
+  $('#lang-select').value = getLang();
   $('#travel-out').textContent = travelLabel(state.maxTravel);
   $('#fee-out').textContent = feeLabel(state.maxFee);
   setSpeed(+$('#speed').value);
@@ -215,12 +216,14 @@ $('#filters-toggle').addEventListener('click', (e) => {
 });
 $('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.target.value) ? e.target.value : 'date'; render(); });
 $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
-  setLang(b.dataset.lang); state.langInUrl = true;
+function switchLang(l) {
+  setLang(l); state.langInUrl = true;
   mapMod?.relabel(); // zoom button titles are set when the map is created; the view is kept
   applyStatic(); if (rows.length) { countdown(); render(); } else writeUrl();
   if (dlg.open && state.race) open(state.race); // re-render an open race in the new language
-}));
+}
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+$('#lang-select').addEventListener('change', (e) => switchLang(e.target.value));
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; stored('theme', next);

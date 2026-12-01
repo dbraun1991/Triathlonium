@@ -89,8 +89,8 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 - **Don't restructure `data/triathlons-nrw-2026.json`.** It is the reviewed
   export. Add years as overlays; fix mistakes in place with a note in the PR.
 - `localStorage` access is always wrapped in try/catch.
-- UI copy is English and German (ADR-0020); event names, venues, courses and notes stay German
-  (ADR-0010). **New UI texts go into both tables** in `src/i18n.js` (`en` and `de`) and are used via
+- UI copy is English, German, French and Spanish (ADR-0020); event names, venues, courses and notes
+  stay German (ADR-0010). **New UI texts go into all tables** in `src/i18n.js` (`en`, `de`, `fr`, `es`) and are used via
   `t()`; `npm run build` fails when the key sets differ. The language comes from `?lang=` or the
   browser and is never stored.
 

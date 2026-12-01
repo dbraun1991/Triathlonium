@@ -79,6 +79,13 @@
         <button role="tab" data-lang="fr" aria-selected="false" lang="fr">FR</button>
         <button role="tab" data-lang="es" aria-selected="false" lang="es">ES</button>
       </div>
+      <!-- idea 0019: on narrow screens the four languages are a select (the segment would wrap) -->
+      <select id="lang-select" class="lang-select" aria-label="Language" data-i18n-aria="lang.aria">
+        <option value="en" lang="en">EN</option>
+        <option value="de" lang="de">DE</option>
+        <option value="fr" lang="fr">FR</option>
+        <option value="es" lang="es">ES</option>
+      </select>
     </div>
     <p class="checked" id="checked" hidden></p>
   </nav>

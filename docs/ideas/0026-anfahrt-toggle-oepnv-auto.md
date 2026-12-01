@@ -59,6 +59,8 @@ die Autozeiten (Regeln laut ADR-0023).
   gleiche Spanne/Stufen und Parameter `travel`; er filtert nach den Minuten des aktiven Modus.
   Events ohne Wert im aktiven Modus fallen bei gesetztem Filter heraus (wie heute ohne Fahrzeit).
 - Sortierung „Travel“ nach den Minuten des aktiven Modus, Events ohne Wert ans Ende.
+- Falls Idee 0029 schon umgesetzt ist: Das Fahrzeit-Diagramm, das rechte Ende des Reglers und die
+  Trefferzahl folgen dem aktiven Modus. Ein Wert über dem neuen rechten Ende rastet dort ein.
 - Karte (Idee 0024): Färbung und Legende nach dem aktiven Modus, gleiche Stufen und Farben;
   Legendentitel „Drive time:“ bzw. „Transit time:“ (DE „Fahrzeit:“ / „ÖPNV-Zeit:“). Hover-Label
   zeigt die Zeit des aktiven Modus mit Emoji. Die km-Ringe bleiben unverändert.

@@ -66,7 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0040](0040-ausgebuchte-ausblenden.md) | Filter „Ausgebuchte ausblenden“ | 6 | Chip, Standard aus, `soldout=hide` |
+| [0040](0040-ausgebuchte-ausblenden.md) | Filter „Ausgebuchte und abgesagte ausblenden“ | 6 | Chip, Standard aus, `bookable=1` |
 | [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | Handy: Zeile 1, nur Flagge (User 2026-12-01) |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 | [0039](0039-bug-seite-springt-beim-filtern.md) | Bug: Seite springt, wenn ein Filter die Liste verkürzt | 7 | erst reproduzieren, Toolbar-Position vorher/nachher messen |

@@ -1,7 +1,7 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
 import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay,
-  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel } from './views.js';
+  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel, driveShape } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 import { t, setLang, getLang, LANGS, locale } from './i18n.js';
 
@@ -279,7 +279,7 @@ function renderMapView(list) {
   const layers = mapMod ? { drive: state.drive, rings: state.rings } : {};
   if (!box) { app.innerHTML = renderMapShell(list.length, layers); box = app.querySelector('#lmap'); }
   else app.querySelector('.legends').innerHTML = renderMapLegend(list.length, layers);
-  if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate },
+  if (mapMod) mapMod.show(box, list, open, MAP_IMG, { t, esc, fmtDate, driveShape },
     { ...layers, onToggle: (k, on) => { state[k] = on; render(); } }); else loadMap();
 }
 

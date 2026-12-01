@@ -185,10 +185,23 @@ export function renderMap(rows, img) {
 
 /** Legend under both map variants: pin shapes of idea 0020, home pin, "no races" hint. */
 // Idea 0024: with the Leaflet layers on, the drive-time steps and the ring meaning are added.
-const LEGEND_DRIVE = [['#3b0f70', '≤ 30 min'], ['#8c2981', '≤ 60 min'], ['#de4968', '≤ 90 min'], ['#fe9f6d', '> 90 min']];
+// Idea 0038: the steps are pin shapes (circle, square, triangle, star; diamond = no time), always orange.
+const LEGEND_DRIVE = [['circle', '≤ 30 min'], ['square', '≤ 60 min'], ['triangle', '≤ 90 min'], ['star', '> 90 min'], ['diamond', '—']];
+// Idea 0038: same optical area for every shape (that of a circle with r = 7), centred on the bounding box.
+const SHAPES = {
+  circle: '<circle r="7"/>',
+  square: '<rect x="-6.2" y="-6.2" width="12.4" height="12.4"/>',
+  triangle: '<path d="M0-8.16 9.43 8.16H-9.43Z"/>',
+  star: '<path d="M0-9.26 3.01-3.16 9.73-2.19 4.87 2.56 6.02 9.26 0 6.09-6.02 9.26-4.87 2.56-9.73-2.19-3.01-3.16Z"/>',
+  diamond: '<path d="M0-8.77 8.77 0 0 8.77-8.77 0Z"/>',
+};
+/** Idea 0038: inline-SVG pin of `shape`, filled by `status` (fill styles in style.css, .shape.st-*).
+ *  A white halo below keeps every shape readable on the OSM tiles; cancelled gets the red ✕. */
+export const driveShape = (shape, status) => `<svg class="shape st-${esc(status)}" viewBox="-13 -13 26 26" aria-hidden="true">`
+  + `<g class="halo">${SHAPES[shape]}</g><g class="body">${SHAPES[shape]}</g>${status === 'cancelled' ? '<path class="x" d="M-4-4 4 4M4-4-4 4"/>' : ''}</svg>`;
 export const renderMapLegend = (n, layers = {}) =>
   `<p class="map-legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${esc(statusText(s))}</span>`).join('')}<span>${esc(t('map.legendHome'))}</span>${n ? '' : esc(t('map.none'))}</p>`
-  + (layers.drive ? `<p class="map-legend"><span>${esc(t('map.legendDrive'))}</span>${LEGEND_DRIVE.map(([c, l]) => `<span><i class="swatch" style="background:${c}"></i>${l}</span>`).join('')}</p>` : '')
+  + (layers.drive ? `<p class="map-legend"><span>${esc(t('map.legendDrive'))}</span>${LEGEND_DRIVE.map(([s, l]) => `<span>${driveShape(s, 'confirmed')}${l}</span>`).join('')}</p>` : '')
   + (layers.rings ? `<p class="map-legend"><span><i class="ring-swatch"></i>${esc(t('map.legendRings'))}</span></p>` : '');
 
 /** Interactive map (ADR-0021): only the container and legend; src/map.js fills the container. */

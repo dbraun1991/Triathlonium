@@ -70,7 +70,6 @@ flowchart TD
 | [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | Handy: Zeile 1, nur Flagge (User 2026-12-01) |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 | [0039](0039-bug-seite-springt-beim-filtern.md) | Bug: Seite springt, wenn ein Filter die Liste verkürzt | 7 | erst reproduzieren, Toolbar-Position vorher/nachher messen |
-| [0038](0038-karte-fahrzeit-als-symbol.md) | Karte: Fahrzeit als Symbolform (● ■ ▲ ★), Status als Füllung | 5 | ersetzt Färbung aus 0024, Orange bleibt |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
 
 ## In Arbeit
@@ -93,6 +92,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0038](0038-karte-fahrzeit-als-symbol.md) | Karte: Fahrzeit als Symbolform, Status als Füllung | 5 | 2026-12-01 · Inline-SVG Kreis/Quadrat/Dreieck/Stern/Raute, Füllart = Status, Legende mit Formen |
 | [0037](0037-tabelle-anfahrt-filter-km.md) | Tabelle: Spaltenfilter Travel in km („max km“) | 3 | 2026-12-01 · `f.travel` = km, Sortierung bleibt nach Minuten |
 | [0034](0034-regler-min-max-startgeld-fahrzeit.md) | Startgeld- und Fahrzeit-Regler mit zwei Griffen (Min/Max) | 6 | 2026-12-01 · zwei gestapelte Range-Inputs, `feemin=`/`travelmin=`, Chrome + Firefox geprüft |
 | [0024](0024-karte-fahrzeit-und-ringe.md) | Karte: Pins nach Fahrzeit färben und km-Ringe | 6 | 2026-12-01 · zwei Schalter in der Karte, `drive=1`/`rings=1`, Fallback ohne Schalter |

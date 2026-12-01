@@ -3,9 +3,9 @@
 // main.js falls back to the static image view from ADR-0018 (views.js renderMap).
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-// t / esc / fmtDate come from main.js (show), so this chunk imports nothing but Leaflet and the
-// app's own modules stay in the main chunk.
-let t, esc, fmtDate;
+// t / esc / fmtDate / driveShape come from main.js (show), so this chunk imports nothing but Leaflet and
+// the app's own modules stay in the main chunk.
+let t, esc, fmtDate, driveShape;
 
 // Same edges as MAP_BOUNDS in scripts/build-data.mjs and scripts/mkmap.py: start view and the
 // bounds of the offline image overlay public/map-nrw.jpg (cropped exactly to them).
@@ -18,15 +18,16 @@ const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 let map = null, pins = null, rings = null, img = '', layers = { drive: false, rings: false, onToggle: () => {} };
 
-// Idea 0024: drive-time colours (sequential, near = dark); by bike = nearest, no time = grey.
-export const DRIVE_STEPS = [[30, '#3b0f70'], [60, '#8c2981'], [90, '#de4968'], [Infinity, '#fe9f6d']];
-const driveColour = (tr) => (tr?.bike ? DRIVE_STEPS[0][1] : tr?.minutes == null ? '#9a9a9a' : DRIVE_STEPS.find(([m]) => tr.minutes <= m)[1]);
+// Idea 0024: drive-time steps in minutes. Idea 0038: each step is a pin shape (the status stays the fill);
+// by bike = nearest step, no time = diamond.
+export const DRIVE_STEPS = [[30, 'circle', '≤ 30 min'], [60, 'square', '≤ 60 min'], [90, 'triangle', '≤ 90 min'], [Infinity, 'star', '> 90 min']];
+const driveStep = (tr) => (tr?.bike ? DRIVE_STEPS[0] : tr?.minutes == null ? null : DRIVE_STEPS.find(([m]) => tr.minutes <= m));
 const RING_KM = [25, 50, 100, 150];
 
 /** Shows the map in `box` with one pin per row; keeps zoom and position when only rows change.
  *  `opts` (idea 0024): { drive, rings, onToggle(key, on) } for the two switchable layers. */
 export function show(box, rows, onOpen, image, helpers, opts = {}) {
-  img = image; ({ t, esc, fmtDate } = helpers);
+  img = image; ({ t, esc, fmtDate, driveShape } = helpers);
   layers = { ...layers, ...opts };
   if (map && map.getContainer() !== box) destroy();
   if (!map) create(box);
@@ -110,11 +111,14 @@ function setPins(rows, onOpen) {
   for (const r of rows) {
     if (!r.geo) continue;
     const status = t(`status.${r.edition.status}`);
+    const step = layers.drive ? driveStep(r.travel) : null;
     const marker = L.marker([r.geo.lat, r.geo.lon], {
       keyboard: true, riseOnHover: true,
       // Same inside as before, so the pin shapes of idea 0020 apply; fixed pixel size at every zoom.
-      // Idea 0024: with "Drive time" on, the drive colour replaces the orange (--pin); shapes stay.
-      icon: L.divIcon({ className: 'pin', html: `<span class="dot st-${esc(r.edition.status)}"${layers.drive ? ` style="--pin:${driveColour(r.travel)}"` : ''}></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
+      // Idea 0038: with "Drive time" on, an SVG shape per drive step instead (fill = status); the
+      // 16 × 16 click area and the anchor stay.
+      icon: L.divIcon({ className: 'pin', html: layers.drive ? driveShape(step?.[1] ?? 'diamond', r.edition.status)
+        : `<span class="dot st-${esc(r.edition.status)}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
     });
     const drive = !layers.drive ? '' : r.travel?.bike ? ' · 🚲' : r.travel?.minutes == null ? ' · 🚗 —'
       : ` · 🚗 ${r.travel.minutes / 60 | 0}:${String(r.travel.minutes % 60).padStart(2, '0')}`;
@@ -130,7 +134,10 @@ function setPins(rows, onOpen) {
     marker.on('click', () => onOpen(r.id));
     marker.addTo(pins);
     const icon = marker.getElement();
-    icon.setAttribute('aria-label', t('map.pinAria', { name: r.name, location: r.location, date: fmtDate(r.edition.date), status }));
+    const aria = t('map.pinAria', { name: r.name, location: r.location, date: fmtDate(r.edition.date), status });
+    // Idea 0038: the drive step joins the label while the layer is on.
+    icon.setAttribute('aria-label', !layers.drive ? aria
+      : `${aria} · ${r.travel?.bike ? t('travel.bike') : step ? step[2] : t('map.noDrive')}`);
     // Enter and Space open the race; preventDefault also stops Leaflet's own Enter → click (keypress).
     icon.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(r.id); } });
   }

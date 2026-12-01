@@ -1,6 +1,6 @@
 # 0036: Reiter „Anmeldungen“ — Liste der bekannten Anmeldestarts
 
-Status: Rohidee · Value: 8 · Stand: 2026-12-01
+Status: Agent Ready · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („ich brauche eine idee für eine liste mit bekannten anmeldedaten, damit diese bekannt sind“) · Umsetzung der Empfehlung C aus Idee 0032 / [docs/registration-list-review.md](../registration-list-review.md)
 Berührt: index.html, src/main.js, src/views.js, src/style.css, src/i18n.js, README.md, agents.md (Modultabelle)
 Konflikte: –
@@ -15,27 +15,25 @@ Daten aus Idee 0031.
 
 ## Akzeptanzkriterien
 
-_Entwurf. Die mit ❓ markierten Punkte sind Vorschläge der Hauptsitzung und warten auf den User
-(siehe Offene Fragen)._
-
 **Reiter**
-- Vierter Tab im Segment „View“, `view=registrations` im Link (Idee 0016). Name ❓ (Vorschlag:
-  EN „Sign-up“, DE „Anmeldung“, FR „Inscription“, ES „Inscripción“).
+- Vierter Tab im Segment „View“, `view=registrations` im Link (Idee 0016). Name:
+  EN „Sign-up“, DE „Anmeldung“, FR „Inscription“, ES „Inscripción“.
 - Auf dem Handy 375 px bricht `.row-main` nicht um und scrollt nicht horizontal (mit dem Dropdown
   aus Idee 0035), in allen vier Sprachen.
 
 **Inhalt**
-- Rennen des gewählten Jahres ❓; alle Toolbar-Filter (Distanz, Schwimmen, Fahrzeit, Startgeld,
+- Rennen des gewählten Jahres; alle Toolbar-Filter (Distanz, Schwimmen, Fahrzeit, Startgeld,
   Suche, New only) gelten.
-- Gruppen in dieser Reihenfolge ❓:
-  1. „Öffnet bald“ — Start in der Zukunft, aufsteigend; die nächsten 30 Tage hervorgehoben ❓
+- Gruppen in dieser Reihenfolge:
+  1. „Öffnet bald“ — Start in der Zukunft, aufsteigend; die nächsten 30 Tage hervorgehoben
   2. „Offen“ — Start vorbei, nicht ausgebucht
   3. „Ausgebucht“ — `sold_out`
-  4. „Start unbekannt“ — ohne `registration_opens`, eingeklappt ❓
+  4. „Start unbekannt“ — ohne `registration_opens`, eingeklappt
 - Pro Zeile: Anmeldestart (Datum, Uhrzeit wenn bekannt, Format wie Idee 0030), Rennname, Renndatum
   klar als Renndatum beschriftet, Status-Badge. Klick öffnet das Rennen-Detail wie in den anderen
-  Ansichten ❓ (kein eigener Veranstalter-Link in der Zeile).
-- Uhrzeiten sind Europe/Berlin; Hinweis „(Berlin time)“ ❓.
+  Ansichten, kein eigener Veranstalter-Link in der Zeile.
+- Uhrzeiten sind Europe/Berlin; in der Gruppenüberschrift bzw. am Listenkopf der Hinweis
+  „(Berlin time)“ (DE „(Berliner Zeit)“, FR/ES entsprechend).
 - Leere Gruppen werden nicht angezeigt; sind alle leer, der übliche Leer-Text.
 
 **Rest**
@@ -46,17 +44,16 @@ _Entwurf. Die mit ❓ markierten Punkte sind Vorschläge der Hauptsitzung und wa
 
 ## Offene Fragen
 
-Aus dem Review (0032), für den User:
-1. **Name des Reiters** — „Sign-up“ / „Anmeldung“ / „Inscription“ / „Inscripción“, oder nur ein
-   Icon 📝 auf dem Handy?
-2. **Jahr** — nur Rennen des gewählten Jahres (Vorschlag) oder alle kommenden Anmeldungen
-   unabhängig vom Jahr?
-3. **Gruppen** — „Offen“ und „Ausgebucht“ als eigene Gruppen behalten? „Start unbekannt“
-   (heute 16 Zeilen) standardmäßig eingeklappt?
-4. **Veranstalter-Link** in jeder Zeile, oder reicht Klick → Detail (Vorschlag)?
-5. **Zeitzonen-Hinweis** „(Berlin time)“ ja/nein?
-6. **„Öffnet bald“** — alle künftigen Starts (Vorschlag, nächste 30 Tage hervorgehoben) oder nur
-   die nächsten 30 Tage?
+–
+
+**Entschieden (User, 2026-12-01: „Vorschläge übernehmen“):**
+1. Name: EN „Sign-up“, DE „Anmeldung“, FR „Inscription“, ES „Inscripción“, auf allen Bildschirmen.
+2. Nur Rennen des gewählten Jahres.
+3. Gruppen „Offen“ und „Ausgebucht“ bleiben eigene Gruppen, „Start unbekannt“ ist eingeklappt
+   (`<details>`, Anzahl in der Überschrift).
+4. Kein Veranstalter-Link in der Zeile, Klick → Detail.
+5. Hinweis „(Berlin time)“ ja.
+6. „Öffnet bald“ = alle künftigen Starts, die nächsten 30 Tage hervorgehoben.
 
 ## Umsetzung
 

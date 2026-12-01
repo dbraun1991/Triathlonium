@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-09-18
+- Amended by: [ADR-0026](0026-swim-type-open-water-by-default-with-water-kind.md) (everything but a pool is open water; kind of water kept)
 
 ## Context
 

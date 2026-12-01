@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart: alles außer Pool = Freiwasser, NL-Wörter, Art des Gewässers | 5 | ADR-0026 |
 
 ## In Arbeit
 
@@ -82,8 +83,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
-| [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart auch für Fluss/Teich/Gracht/NL-Begriffe erkennen | – | Runner, bei 0045 |
 
 ## Umgesetzt
 
@@ -137,6 +136,7 @@ flowchart TD
 
 | # | Idee | Grund |
 |---|---|---|
+| [0033](0033-researched-und-neu-badge.md) | „New“-Badges nach reiner Anmelde-Recherche | User: Verhalten ist ok |
 | [0009](0009-fahrzeit-neue-events.md) | Fahrzeit ab Duisburg für 3 neue Events | ersetzt durch 0023 (Autozeiten für alle, ADR-0022) |
 
 ---

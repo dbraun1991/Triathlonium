@@ -1,6 +1,6 @@
 # 0033: „New“-Badges verschwinden nach einer reinen Anmelde-Recherche
 
-Status: Rohidee · Value: – · Stand: 2026-12-01
+Status: Verworfen · Value: – · Stand: 2026-12-01
 Quelle: Runner, 2026-12-01, bei Idee 0031
 Berührt: –
 Konflikte: ADR 0019 (New = `changed` gleich dem letzten `researched`)
@@ -23,7 +23,9 @@ es ein eigenes Feld für die Anmelde-Recherche geben? Oder soll „New“ ein Ze
 
 ## Offene Fragen
 
-- siehe oben
+–
+
+**Entschieden (User, 2026-12-01):** „„New“-Badges sind weg ist ok.“ Das Verhalten nach ADR-0019 bleibt; keine Änderung.
 
 ## Umsetzung
 

@@ -1,7 +1,7 @@
 import './style.css';
 import { loadEvents, flatten, tbaRows } from './data.js';
 import { renderList, renderCalendar, renderMap, renderMapShell, renderMapLegend, renderDetail, renderDay,
-  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, statusLabel, swimLabel, driveShape, regionBadge, setTravel } from './views.js';
+  TABLE_COLS, renderLayoutSwitch, renderTableShell, renderTableRows, pickLabel, statusLabel, swimLabel, driveShape, regionBadge, setTravel } from './views.js';
 import { todayIso, parseDate, fmtDate, esc } from './util.js';
 import { t, setLang, getLang, LANGS, locale } from './i18n.js';
 
@@ -128,7 +128,14 @@ function readUrl(years) {
   const valid = { date: (v) => /^([1-9]|1[0-2])$/.test(v), dist: (v) => CLASSES.includes(v), swim: (v) => SWIMS.includes(v),
     status: (v) => STATUSES.includes(v), fee: (v) => /^\d{1,4}$/.test(v), travel: (v) => /^\d{1,4}$/.test(v),
     name: (v) => v.length <= 100, location: (v) => v.length <= 100 };
-  for (const k of TABLE_COLS) { const v = u.get(`f.${k}`)?.trim(); if (v && valid[k](v)) state.tf[k] = v; }
+  // Idea 0046: distance and status take several values (comma list in list order); unknown values drop out.
+  const multi = { dist: CLASSES, status: STATUSES };
+  for (const k of TABLE_COLS) {
+    const v = u.get(`f.${k}`)?.trim();
+    if (!v) continue;
+    if (multi[k]) { const set = new Set(v.split(',')); const ok = multi[k].filter((x) => set.has(x)); if (ok.length) state.tf[k] = ok.join(','); }
+    else if (valid[k](v)) state.tf[k] = v;
+  }
   return u.get('race');
 }
 
@@ -249,11 +256,11 @@ function tableMatch(r, undated = false) {
   return (!f.date || (!undated && +r.edition.date.slice(5, 7) === +f.date))
     && (!f.name || norm(r.name).includes(norm(f.name)))
     && (!f.location || norm(r.location).includes(norm(f.location)))
-    && (!f.dist || f.dist in r.distances)
+    && (!f.dist || f.dist.split(',').some((k) => k in r.distances)) // idea 0046: OR within the column
     && (!f.swim || r.swim_type === f.swim)
     && (!f.fee || r.cost == null || r.cost.min <= +f.fee)
     && (!f.travel || r.travel?.bike || r.travel?.km == null || r.travel.km <= +f.travel)
-    && (!f.status || (!undated && r.edition.status === f.status));
+    && (!f.status || (!undated && f.status.split(',').includes(r.edition.status)));
 }
 function fillTable(list) {
   const undated = (state.year == null ? [] : tbaRows(events, state.year).filter((r) => matches(r) && tableMatch(r, true)))
@@ -368,9 +375,19 @@ app.addEventListener('click', (e) => {
     if (state.tsort !== k) { state.tsort = k; state.tdir = 'asc'; } else if (state.tdir === 'asc') state.tdir = 'desc'; else state.tsort = null;
     render(); app.querySelector(`[data-tsort="${k}"]`)?.focus(); return;
   }
+  const pc = e.target.closest('[data-pclear]'); // idea 0046: "Clear" inside a picker
+  if (pc) { app.querySelectorAll(`input[data-fm="${pc.dataset.pclear}"]`).forEach((b) => { b.checked = false; }); onPick(pc.dataset.pclear); return; }
   if (e.target.closest('#tclear')) { state.tf = {}; app.dataset.tkey = ''; refilter(); return; } // rebuild: empty the inputs
 });
+// Idea 0046: a checkbox of a picker; the panel stays open, the button shows the choice.
+function onPick(k) {
+  const boxes = [...app.querySelectorAll(`input[data-fm="${k}"]`)], on = boxes.filter((b) => b.checked);
+  if (on.length) state.tf[k] = on.map((b) => b.value).join(','); else delete state.tf[k];
+  app.querySelector(`[data-pick="${k}"]`).textContent = pickLabel(on.map((b) => b.parentElement.textContent.trim()));
+  keepPlace(() => fillTable(filtered())); writeUrl();
+}
 const onTableFilter = (e) => {
+  if (e.target.dataset?.fm) { onPick(e.target.dataset.fm); return; }
   const k = e.target.dataset?.f;
   if (!k) return;
   const v = e.target.value.trim();
@@ -378,6 +395,27 @@ const onTableFilter = (e) => {
   keepPlace(() => fillTable(filtered())); writeUrl(); // idea 0039
 };
 app.addEventListener('input', onTableFilter);
+// Idea 0046: place an opened picker panel under its button, inside the viewport (popover = top layer, so the
+// table frame cannot clip it); aria-expanded follows. `toggle` does not bubble, so listen while capturing.
+function placePanel(panel) {
+  const btn = app.querySelector(`[popovertarget="${panel.id}"]`);
+  if (!btn) return;
+  const b = btn.getBoundingClientRect(), p = panel.getBoundingClientRect();
+  const left = Math.max(8, Math.min(b.left, innerWidth - p.width - 8));
+  const top = b.bottom + 4 + p.height <= innerHeight - 8 ? b.bottom + 4 : Math.max(8, b.top - 4 - p.height);
+  Object.assign(panel.style, { left: `${left}px`, top: `${top}px` });
+}
+app.addEventListener('toggle', (e) => {
+  if (!e.target.classList?.contains('tpanel')) return;
+  const open = e.newState === 'open';
+  app.querySelector(`[popovertarget="${e.target.id}"]`)?.setAttribute('aria-expanded', open);
+  if (open) placePanel(e.target);
+}, true);
+// The panel is fixed and the button moves with the page (also when filtering scrolls to the results, 0039):
+// the open panel follows it.
+const followPanels = () => app.querySelectorAll('.tpanel:popover-open').forEach(placePanel);
+addEventListener('scroll', followPanels, { passive: true });
+app.addEventListener('scroll', followPanels, { passive: true, capture: true }); // the table frame scrolls on phones
 app.addEventListener('keydown', (e) => {
   const row = e.target.closest?.('tr[data-id], tr[data-tba]');
   if (row && e.key === 'Enter' && e.target === row) { e.preventDefault(); row.click(); }

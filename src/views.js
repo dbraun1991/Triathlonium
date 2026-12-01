@@ -122,6 +122,10 @@ const tableDate = (r) => fmtDate(r.edition.date, { weekday: 'short', day: '2-dig
 export const renderLayoutSwitch = (layout) => `<div class="layout-switch seg" role="group" aria-label="${esc(t('layout.aria'))}">
   ${['cards', 'table'].map((k) => `<button data-layout="${k}" aria-pressed="${layout === k}">${esc(t(`layout.${k}`))}</button>`).join('')}</div>`;
 
+// Idea 0046: picker button text from the chosen labels — "all" without a choice, the name for one,
+// "2 selected" for more.
+export const pickLabel = (labels) => (!labels.length ? t('table.all') : labels.length === 1 ? labels[0] : t('table.nSelected', { n: labels.length }));
+
 /** Table head with sort buttons and the filter row; the body is filled by renderTableRows, so typing in
  *  a filter never rebuilds the inputs (idea 0027). `opts`: { year, tsort, tdir, filters, choices } where
  *  choices = { dist, swim, status } lists the values that occur. */
@@ -129,15 +133,24 @@ export function renderTableShell({ year, tsort, tdir, filters, choices }) {
   const col = (k) => t(`col.${k}`);
   const sel = (k, values, label) => `<select data-f="${k}" aria-label="${esc(col(k))}"><option value="">${esc(t('table.all'))}</option>${values
     .map(([v, l]) => `<option value="${esc(v)}"${filters[k] === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  // Idea 0046: multi-select picker = button + native popover (top layer: not clipped by the scrolling table
+  // frame or the sticky head) with one checkbox per value; OR within the column. Panel position: main.js.
+  const pick = (k, values) => {
+    const set = new Set((filters[k] ?? '').split(',').filter(Boolean));
+    return `<button type="button" class="tpick" data-pick="${k}" popovertarget="tp-${k}" aria-controls="tp-${k}" aria-expanded="false" aria-label="${esc(col(k))}">${esc(pickLabel(values.filter(([v]) => set.has(String(v))).map(([, l]) => l)))}</button>`
+      + `<div popover id="tp-${k}" class="tpanel" role="group" aria-label="${esc(col(k))}">${values.map(([v, l]) =>
+        `<label><input type="checkbox" data-fm="${k}" value="${esc(v)}"${set.has(String(v)) ? ' checked' : ''} /> ${esc(l)}</label>`).join('')}`
+      + `<button type="button" class="tpclear" data-pclear="${k}">${esc(t('table.reset'))}</button></div>`;
+  };
   const txt = (k) => `<input type="search" data-f="${k}" aria-label="${esc(col(k))}" value="${esc(filters[k] ?? '')}" placeholder="${esc(t('table.contains'))}" />`;
   const num = (k, unit) => `<input type="number" min="0" inputmode="numeric" data-f="${k}" aria-label="${esc(`${col(k)} (${unit})`)}" value="${esc(filters[k] ?? '')}" placeholder="${esc(t('table.max', { unit }))}" />`;
   const field = {
     date: sel('date', t('months').split(',').map((m, i) => [i + 1, m])),
     name: txt('name'), location: txt('location'),
-    dist: sel('dist', choices.dist.map((k) => [k, classLabel(k)])),
+    dist: pick('dist', choices.dist.map((k) => [k, classLabel(k)])),
     swim: sel('swim', choices.swim.map((k) => [k, t(SWIM_KEY[k])])),
     fee: num('fee', '€'), travel: num('travel', 'km'), // idea 0037: km, "min" read like minimum
-    status: sel('status', choices.status.map((k) => [k, statusText(k)])),
+    status: pick('status', choices.status.map((k) => [k, statusText(k)])),
   };
   const head = TABLE_COLS.map((k) => {
     const on = tsort === k, dir = on ? (tdir === 'desc' ? 'descending' : 'ascending') : 'none';

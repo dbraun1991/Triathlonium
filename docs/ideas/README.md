@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0046](0046-tabelle-mehrfachauswahl-distanz-status.md) | Tabelle: Distanz- und Statusfilter als Mehrfachauswahl | 5 | ODER innerhalb der Spalte, `f.dist=a,b` |
 
 ## In Arbeit
 
@@ -90,6 +89,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0046](0046-tabelle-mehrfachauswahl-distanz-status.md) | Tabelle: Distanz- und Statusfilter als Mehrfachauswahl | 5 | 2026-12-01 · Picker mit Checkboxen (native `popover`), ODER in der Spalte, `f.dist=a,b` |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | 2026-12-01 · Transitous, 55 Venues ohne Lücke (Fußweg ≤ 30 min), `mode=transit`, Detail zeigt beide Zeiten, Migration 0008 |
 | [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: Rennen bis 90 min eintragen | 6 | 2026-12-01 · 11 Rennen (10 NL, 1 NI), Eupen 96 min und Apeldoorn 93 min ausgelassen; Geldrop ohne Venue |
 | [0044](0044-grenzregion-datenmodell-karte-name.md) | Grenzregion: Feld `region`, Badge, Kartenausschnitt, Name | 6 | 2026-12-01 · `region` NL/BE/NI/RP/HE + Badge, Karte West 5,3 °E (Bild +15 %), Titel „NRW & border region“ |

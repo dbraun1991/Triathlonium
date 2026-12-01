@@ -66,6 +66,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0034](0034-regler-min-max-startgeld-fahrzeit.md) | Startgeld- und Fahrzeit-Regler mit zwei Griffen (Min/Max) | 6 | Browser-Prüfung Pflicht, `feemin=`/`travelmin=` |
+| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | ersetzt Segment + Handy-Select, 375 px prüfen |
 
 ## In Arbeit
 
@@ -82,6 +84,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | 6 Fragen an den User (aus 0032), nach 0035 |
 | [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
 
 ## Umgesetzt

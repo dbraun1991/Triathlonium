@@ -93,14 +93,30 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 /* Ideas 0028/0029: range sliders with a bar chart over the track. --hist-pad = half the thumb width, so
    the bar for x sits above the thumb at x; the fee's last bar ("100+") fills the right pad, above "any".
    The same padding above and below keeps the slider on the row's centre line. */
-.hist-field { --hist-pad: 8px; --hist-h: 16px; padding-block: var(--hist-h); }
-.hist-track { position: relative; display: flex; }
+.hist-field { --thumb: 16px; --hist-pad: calc(var(--thumb) / 2); --hist-h: 16px; padding-block: var(--hist-h); }
+.hist-track { position: relative; display: flex; --lo: 0%; --hi: 100%; }
 .hist { position: absolute; bottom: 100%; left: var(--hist-pad); right: var(--hist-pad); height: var(--hist-h); }
 .hist i { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--muted) 35%, transparent); }
 .hist i.on { background: var(--accent); }
 .hist-track input { margin: 0; width: 112px; accent-color: var(--accent); }
-/* fixed room for "≤ 99 € · 46 carreras" / "≤ 2:59 h · 46 carreras" (no width jumps); smaller type keeps the fields narrow */
-.hist-field output { font-size: .8rem; min-width: 9em; white-space: nowrap; } #travel-out { min-width: 10em; }
+/* Idea 0034: two stacked range inputs with transparent tracks; only the thumbs take the pointer. The track
+   is drawn once below (::before, between the thumb centres): accent between --lo and --hi, neutral outside. */
+.hist-track input { -webkit-appearance: none; appearance: none; height: var(--thumb); background: none; pointer-events: none; position: relative; z-index: 1; }
+.hist-track input:last-of-type { position: absolute; left: 0; top: 0; }
+.hist-track input.top { z-index: 2; }
+.hist-track::before { content: ''; position: absolute; left: var(--hist-pad); right: var(--hist-pad); top: calc(50% - 2px); height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--track) var(--lo), var(--accent) var(--lo) var(--hi), var(--track) var(--hi)); --track: color-mix(in srgb, var(--muted) 35%, transparent); }
+.hist-track input::-webkit-slider-runnable-track { background: none; }
+.hist-track input::-moz-range-track { background: none; }
+.hist-track input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; cursor: grab; width: var(--thumb); height: var(--thumb);
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); box-sizing: border-box; }
+.hist-track input::-moz-range-thumb { pointer-events: auto; cursor: grab; width: var(--thumb); height: var(--thumb);
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); box-sizing: border-box; }
+.hist-track input:focus { outline: none; }
+.hist-track input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
+.hist-track input:focus-visible::-moz-range-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
+/* fixed room for "99–99 € · 46 carreras" / "2 h 59–2 h 59 · 46 courses" (idea 0034, no width jumps); smaller type keeps the fields narrow */
+.hist-field output { font-size: .8rem; min-width: 12.2em; white-space: nowrap; } #travel-out { min-width: 15.2em; }
 .ranges { display: flex; gap: 8px 16px; align-items: center; }
 /* phones (idea 0014 filter panel): label and value on one line, the track below at full width (>= 200 px) */
 @media (max-width: 520px) {
@@ -108,6 +124,7 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
   .hist-field output { min-width: 0; }
   .hist-track { order: 3; width: min(100%, 300px); }
   .hist-track input { width: 100%; }
+  .hist-field { --thumb: 22px; } /* idea 0034: bigger handles for thumbs */
   .ranges { flex-direction: column; width: 100%; }
 }
 #sort { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }

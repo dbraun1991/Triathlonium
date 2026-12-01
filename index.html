@@ -68,19 +68,22 @@
            grows); search and sort sit before them so the chips row takes them. Divs, not labels: clicks on the bar
            charts do nothing (idea 0028). -->
       <div class="ranges">
-      <div class="field hist-field" role="group" aria-labelledby="travel-label"><span id="travel-label" data-i18n="filter.maxTravel">Max drive</span>
+      <!-- idea 0034: two stacked native range inputs = one track with a min and a max handle -->
+      <div class="field hist-field" role="group" aria-labelledby="travel-label"><span id="travel-label" data-i18n="filter.travel">Drive</span>
         <span class="hist-track">
           <span class="hist" id="travel-hist" aria-hidden="true"></span>
-          <input type="range" id="travel" min="15" max="240" step="1" value="240" aria-labelledby="travel-label" />
+          <input type="range" id="travel-min" min="15" max="240" step="1" value="15" aria-label="Minimum drive" data-i18n-aria="filter.travelMinAria" />
+          <input type="range" id="travel" min="15" max="240" step="1" value="240" aria-label="Maximum drive" data-i18n-aria="filter.travelMaxAria" />
         </span>
-        <output id="travel-out" for="travel">any</output>
+        <output id="travel-out" for="travel-min travel">any</output>
       </div>
-      <div class="field hist-field" role="group" aria-labelledby="fee-label"><span id="fee-label" data-i18n="filter.maxFee">Max fee</span>
+      <div class="field hist-field" role="group" aria-labelledby="fee-label"><span id="fee-label" data-i18n="filter.fee">Fee</span>
         <span class="hist-track">
           <span class="hist" id="fee-hist" aria-hidden="true"></span>
-          <input type="range" id="fee" min="25" max="100" step="1" value="100" aria-labelledby="fee-label" />
+          <input type="range" id="fee-min" min="25" max="100" step="1" value="25" aria-label="Minimum fee" data-i18n-aria="filter.feeMinAria" />
+          <input type="range" id="fee" min="25" max="100" step="1" value="100" aria-label="Maximum fee" data-i18n-aria="filter.feeMaxAria" />
         </span>
-        <output id="fee-out" for="fee">any</output>
+        <output id="fee-out" for="fee-min fee">any</output>
       </div>
       </div>
       <!-- ADR-0020: in the filter row so the folded phone toolbar stays compact (idea 0014) -->

@@ -283,6 +283,17 @@ function renderMapView(list) {
     { ...layers, onToggle: (k, on) => { state[k] = on; render(); } }); else loadMap();
 }
 
+// Idea 0039: a filter change must not move the page. #app is at least as tall as the viewport below the
+// toolbar (style.css), so a shorter result never makes the browser clamp scrollY and pull the sticky toolbar
+// down. If the toolbar was stuck at the top, the results start again right below it; else scrollY stays.
+function keepPlace(update) {
+  const stuckAt = () => app.offsetTop - $('.toolbar').offsetHeight; // scrollY at which the toolbar starts to stick
+  const stuck = scrollY >= stuckAt() - 1;
+  update();
+  if (stuck) window.scrollTo({ top: stuckAt(), behavior: 'instant' });
+}
+const refilter = () => keepPlace(render);
+
 function render() {
   const list = filtered();
   renderSliders(list.length);
@@ -331,14 +342,14 @@ app.addEventListener('click', (e) => {
     if (state.tsort !== k) { state.tsort = k; state.tdir = 'asc'; } else if (state.tdir === 'asc') state.tdir = 'desc'; else state.tsort = null;
     render(); app.querySelector(`[data-tsort="${k}"]`)?.focus(); return;
   }
-  if (e.target.closest('#tclear')) { state.tf = {}; app.dataset.tkey = ''; render(); return; } // rebuild: empty the inputs
+  if (e.target.closest('#tclear')) { state.tf = {}; app.dataset.tkey = ''; refilter(); return; } // rebuild: empty the inputs
 });
 const onTableFilter = (e) => {
   const k = e.target.dataset?.f;
   if (!k) return;
   const v = e.target.value.trim();
   if (v) state.tf[k] = v; else delete state.tf[k];
-  fillTable(filtered()); writeUrl();
+  keepPlace(() => fillTable(filtered())); writeUrl(); // idea 0039
 };
 app.addEventListener('input', onTableFilter);
 app.addEventListener('keydown', (e) => {
@@ -371,19 +382,19 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 }));
 document.querySelectorAll('[data-swim]').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.swim; state.swims.has(k) ? state.swims.delete(k) : state.swims.add(k);
-  b.setAttribute('aria-pressed', state.swims.has(k)); render();
+  b.setAttribute('aria-pressed', state.swims.has(k)); refilter();
 }));
 document.querySelectorAll('[data-class]').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.class; state.classes.has(k) ? state.classes.delete(k) : state.classes.add(k);
-  b.setAttribute('aria-pressed', state.classes.has(k)); render();
+  b.setAttribute('aria-pressed', state.classes.has(k)); refilter();
 }));
 $('#new-only').addEventListener('click', (e) => {
-  state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); render();
+  state.newOnly = !state.newOnly; e.currentTarget.setAttribute('aria-pressed', state.newOnly); refilter();
 });
 // Idea 0034: min and max handle; they cannot pass each other (min <= max, equal allowed).
 for (const [lo, hi, kLo, kHi] of [['#fee-min', '#fee', 'minFee', 'maxFee'], ['#travel-min', '#travel', 'minTravel', 'maxTravel']]) {
-  $(lo).addEventListener('input', (e) => { e.target.value = state[kLo] = Math.min(+e.target.value, +$(hi).value); render(); });
-  $(hi).addEventListener('input', (e) => { e.target.value = state[kHi] = Math.max(+e.target.value, +$(lo).value); render(); });
+  $(lo).addEventListener('input', (e) => { e.target.value = state[kLo] = Math.min(+e.target.value, +$(hi).value); refilter(); });
+  $(hi).addEventListener('input', (e) => { e.target.value = state[kHi] = Math.max(+e.target.value, +$(lo).value); refilter(); });
 }
 // Ideas 0028/0029: arrows move one step (native), Page Up / Page Down 5 € and 10 min (both handles, idea 0034).
 for (const [id, jump] of [['#fee', FEE_BIN], ['#fee-min', FEE_BIN], ['#travel', TRAVEL_BIN], ['#travel-min', TRAVEL_BIN]]) $(id).addEventListener('keydown', (e) => {
@@ -397,8 +408,8 @@ $('#filters-toggle').addEventListener('click', (e) => {
   const open = $('.toolbar').classList.toggle('open');
   e.currentTarget.setAttribute('aria-expanded', open);
 });
-$('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.target.value) ? e.target.value : 'date'; render(); });
-$('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+$('#sort').addEventListener('change', (e) => { state.sort = SORTS.includes(e.target.value) ? e.target.value : 'date'; refilter(); });
+$('#q').addEventListener('input', (e) => { state.q = e.target.value; refilter(); });
 function switchLang(l) {
   setLang(l); state.langInUrl = true;
   mapMod?.relabel(); // zoom button titles are set when the map is created; the view is kept
@@ -453,7 +464,7 @@ try {
   applyStatic();
   $('#years').innerHTML = years.map((y) => `<button role="tab" data-year="${y}">${y}</button>`).join('');
   document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
-    state.year = +b.dataset.year; render();
+    state.year = +b.dataset.year; refilter();
   }));
   countdown(); render();
   if (race) open(race); // unknown ids are ignored

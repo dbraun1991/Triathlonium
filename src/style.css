@@ -136,6 +136,9 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 
 /* ---------- list ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 48px; }
+/* Idea 0039: at least the viewport below the sticky toolbar, so a shorter result never pulls the page up
+   (and the toolbar down); no scroll anchoring on the re-rendered results. */
+#app { box-sizing: border-box; min-height: calc(100vh - var(--tb-h, 0px)); overflow-anchor: none; }
 .month h2 { margin: 28px 0 10px; font-size: 1.5rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .card { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; text-align: left;

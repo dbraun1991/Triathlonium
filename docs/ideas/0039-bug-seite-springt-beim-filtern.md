@@ -1,6 +1,6 @@
 # 0039: Bug — Seite springt, wenn ein Filter die Liste verkürzt
 
-Status: Agent Ready · Value: 7 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 7 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („Page jumps on reduction of listed items via filter, please let fix by runner“)
 Berührt: src/main.js, src/style.css
 Konflikte: –
@@ -51,4 +51,48 @@ Vermutete Ursache (vom Runner zu bestätigen): Höhe von `#app` schrumpft unter
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+**Reproduziert** auf HEAD `de196ca`, Chrome headless, `vite preview`, Jahr 2027, ganz nach unten gescrollt:
+- 1280 px, Liste, Suche ohne Treffer: `scrollY` 4513 → 385, die Toolbar-Oberkante springt von **0 auf 175 px**.
+  In der Tabelle: 2902 → 481, Toolbar 0 → 79 px.
+- 1280 px, Liste, Chip „Middle“: `scrollY` 4513 → 1939. Die Toolbar bleibt bei 0, aber man landet mitten in den
+  Ergebnissen (`#app` beginnt bei −1186 px), nicht an ihrem Anfang. Der Regler „Startgeld“ ganz nach links
+  ergibt 4513 → 1250.
+- 375 px, Liste, Suche ohne Treffer: 8831 → 707.
+
+**Ursache:** `#app` wird beim Filtern kürzer als `scrollY` + Viewport. Der Browser klemmt dann `scrollY` auf die
+neue Seitenhöhe. Liegt die Seite danach unter Hero + Viewport, verlässt die sticky Toolbar ihren Platz und
+rutscht nach unten. Sonst landet man irgendwo in oder hinter den Ergebnissen.
+
+Geändert:
+- `src/style.css`: `#app` hat `min-height: calc(100vh - var(--tb-h))` (border-box) und `overflow-anchor: none`.
+  Die Seite ist damit immer mindestens so hoch, dass die Toolbar kleben kann.
+- `src/main.js`: neues `keepPlace(update)` / `refilter()`. Klebt die Toolbar vor dem Rendern, scrollt es danach
+  ohne Animation auf `app.offsetTop − Toolbar-Höhe`. Dann beginnen die Ergebnisse direkt unter der Toolbar.
+  Sonst bleibt `scrollY` unverändert.
+  - Benutzt für: Distanz- und Schwimm-Chips, New only, alle vier Regler-Griffe, Suche, Sortierung, Jahr,
+    Spaltenfilter der Tabelle und „Filter löschen“ der Tabelle.
+  - Nicht benutzt für: Ansicht, Karten/Tabelle, Tabellensortierung, Karten-Ebenen und Detail-Dialog.
+    Diese Wege sind unverändert, die Kriterien nennen sie nicht.
+
+Test: `npm run build` grün.
+
+Geprüft in Chrome headless, 1280 px und 375 px (Handy mit aufgeklapptem „Filters“), jeweils ganz unten gescrollt.
+Ansichten Liste, Tabelle, Kalender, Karte. Fälle: Chip Middle, Pool, Suche ohne Treffer, Sortierung Startgeld
+(Liste), Jahr 2026, Fahrzeit-Min ganz rechts, Spaltenfilter Name ohne Treffer (Tabelle), New only:
+- **Toolbar-Oberkante vorher/nachher in allen Fällen 0 → 0 px**, also 0 px Abweichung.
+- Der Abstand zwischen Toolbar-Unterkante und `#app` ist danach **0 px**, die Ergebnisse beginnen direkt darunter
+  (`scrollY` → 560).
+- New only ist mit den heutigen Daten ausgeblendet, weil kein Rennen „neu“ ist. Ich habe es für den Test
+  eingeblendet und geklickt (0 Treffer): ebenfalls 0 → 0 px, Abstand 0. Der Hinweis „No races match“ springt nicht.
+- **Regler ziehen** (Startgeld max von 100 bis 25 in 16 Schritten): Toolbar-Oberkante und Regler bleiben bei jedem
+  Schritt stehen (1280 px: 0/121, 375 px: 0/369).
+- **Hero sichtbar** (`scrollY` 120, Toolbar noch nicht klebend): Chip, Pool, Suche ohne Treffer lassen
+  `scrollY` bei 120 → 120 und die Toolbar bei 440 → 440, auf 1280 px und 375 px.
+- Karte: Filtern setzt wie bei den anderen Ansichten an den Kartenanfang unter der Toolbar, sonst unverändert.
+  Der Dialog ist nicht betroffen (`open()` rendert nicht).
+- Keine Animation (`behavior: 'instant'`), also kein Problem mit `prefers-reduced-motion`.
+- Keine Konsolenfehler.
+
+Nicht geprüft: echter Finger am Handy (nur emuliert), Firefox/Safari. Reiter „Anmeldungen“ (0036) gibt es noch nicht.

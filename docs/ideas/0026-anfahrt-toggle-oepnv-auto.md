@@ -1,9 +1,9 @@
 # 0026: Anfahrt umschaltbar — Auto (Standard) oder ÖPNV
 
-Status: Agent Ready · Value: 2 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 2 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („anfahrt toggle (öffi/auto) .. startpunkt bleibt gleich .. default bleibt auto“) · [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md)
 Berührt: scripts/transit-times.mjs (neu), data/travel-transit.json (neu), scripts/build-data.mjs, migrations/0007_transit.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/map.js, src/util.js, src/i18n.js, src/style.css, index.html, agents.md, README.md
-Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt · Idee 0034 (Regler als Min/Max-Bereich, Beschriftung ohne „Max“, `travelmin=`) · Idee 0029/0034 (Events ohne Fahrzeit bleiben sichtbar) · Idee 0027/0037 (Tabellenspalte Travel, Filter in km)
+Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt · Idee 0034 (Regler als Min/Max-Bereich, Beschriftung ohne „Max“, `travelmin=`) · Idee 0029/0034 (Events ohne Fahrzeit bleiben sichtbar) · Idee 0027/0037 (Tabellenspalte Travel, Filter in km) · Idee 0038 (Karte: Fahrzeit als Form, Farbe immer Orange)
 Hängt ab von: Idee 0023 (Autozeiten, `travel`-Feld, Detailzeilen), Idee 0024 (Karten-Färbung, folgt dem Modus), Idee 0025 (Home-Konstante)
 
 ## Idee
@@ -100,7 +100,17 @@ die Autozeiten (Regeln laut ADR-0023).
 
 ## Offene Fragen
 
-–
+- **Runner, 2026-12-01 (2):** Die Fragen 1–4 sind beantwortet, danke. Aber 0038 ist seit heute umgesetzt
+  (Commit `de196ca`) und widerspricht dem Karten-Kriterium von 0026. Nichts geändert.
+  - 0026 verlangt: „Karte (Idee 0024): **Färbung** und Legende nach dem aktiven Modus, gleiche Stufen und **Farben**“
+    und „Rad-nahe Events … Karte: **dunkelste Stufe**“.
+  - Seit 0038 sind die Pins immer Orange. Die Fahrzeit-Stufe ist die **Form** (● ≤ 30, ■ ≤ 60, ▲ ≤ 90, ★ > 90,
+    ◆ ohne Wert), der Status die Füllart. 🚲 ist ein Kreis, die Farbstufen aus 0024 gibt es nicht mehr.
+  - Vorschlag: Im ÖPNV-Modus wählt die **ÖPNV-Zeit** die Form, mit denselben Grenzen 30/60/90 min.
+    🚲 = Kreis in beiden Modi, ohne ÖPNV-Wert = Raute.
+  - Die Legende „Drive time:“ heißt dann „Transit time:“ (DE „ÖPNV-Zeit:“), mit denselben Formen.
+  - Das `aria-label` des Pins nennt die Stufe des aktiven Modus. Der Schalter in der Karte heißt weiter „Drive time“
+    bzw. wird zu „Travel time“ (DE „Fahrzeit“ bleibt passend). Welcher Name gilt für den Schalter im ÖPNV-Modus?
 
 **Entschieden (User, 2026-12-01): Vorschläge 1–4 des Runners übernommen** (in die Kriterien eingearbeitet).
 

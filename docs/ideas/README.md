@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 
 ## In Arbeit
 
@@ -77,6 +76,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karten-Kriterium (Färbung, „dunkelste Stufe“) widerspricht 0038 (Form statt Farbe). Vorschlag: Form nach ÖPNV-Zeit, Legende „Transit time:“; Name des Karten-Schalters? |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldung“: Liste der bekannten Anmeldestarts | 8 | 375 px: 4. Reiter mit Text braucht 3 Zeilen (Segment DE–ES 357–368 px > 351). Am Handy nur 📝 + 10 px Innenabstand (passt), alle als Icons, oder als Layout „Cards / Table / Sign-up“ in der Liste? |
 
 ## Rohideen

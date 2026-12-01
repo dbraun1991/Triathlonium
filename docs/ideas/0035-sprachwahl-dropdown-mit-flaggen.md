@@ -1,6 +1,6 @@
 # 0035: Sprachwahl als Dropdown mit Flaggen, oben neben dem Hell/Dunkel-Knopf
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („sprache ein dropdown mit flaggen wie in anderen projekten bspw. canvallax und das dropdown hoch zum dark/lightmode“) · Vorbild: Canvallax hat keine Sprachwahl; das Muster stammt aus `~/code/devland/Climb-Buddy-Belay/index.html` (natives `<select class="lang-select">`, Optionen „🇩🇪 DE“, „🇬🇧 EN“, „🇫🇷 FR“, „🇪🇸 ES“)
 Berührt: index.html, src/main.js, src/style.css, src/i18n.js (falls Schlüssel wegfallen), README.md
 Konflikte: Idee 0015/0019 (Segment EN/DE/FR/ES in der Filterreihe, `<select>` nur auf dem Handy) — gelöst: diese Idee ersetzt beides durch ein einziges Dropdown; ADR-0020 (Sprache aus `?lang=`/Browser, nie gespeichert) bleibt
@@ -66,4 +66,63 @@ Verlauf:
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+Geändert:
+- `index.html`:
+  - Das Segment `#lang` und das alte Handy-`<select>` in der Filterreihe sind entfernt.
+  - Neu ist ein `<select id="lang-select">` in `.row-main` direkt vor `#theme`, mit den Optionen „🇬🇧 EN“,
+    „🇩🇪 DE“, „🇫🇷 FR“, „🇪🇸 ES“ (je `lang` und `data-flag`). `aria-label` kommt über `data-i18n-aria="lang.aria"`.
+- `src/main.js`:
+  - Der `[data-lang]`-Code (Handler und `aria-selected`) ist entfernt; `change` → `switchLang()` bleibt wie bisher.
+  - Neu: `matchMedia('(max-width: 520px)')` setzt die Optionstexte auf „nur Flagge“ bzw. „Flagge + Kürzel“.
+    Jede Option hat `aria-label` = Kürzel.
+- `src/style.css`:
+  - `.lang-select` ist eine Pille wie `#theme` (36 px hoch, `--surface`, Rand `--line`).
+  - Desktop: absolut 8 px links neben `#theme`.
+  - ≤ 900 px: Dropdown und Theme-Knopf stehen im Fluss, damit sie die zentrierten Segmente nicht überdecken. Bei
+    600 px überdeckte `#theme` auf HEAD die Jahre (DE/FR/ES); das ist jetzt behoben.
+  - ≤ 520 px: `order` gibt Zeile 1 = Ansicht + Sprache, Zeile 2 = Jahre, Filters, Theme. Die Regel
+    `.seg.lang`/`.lang-select`, die zwischen Segment und Select umschaltete, ist entfernt.
+- `README.md`: Abschnitt „Languages“.
+- i18n: Es entfallen keine Schlüssel. Das Segment hatte keine eigenen Texte, `lang.aria` wird weiter benutzt.
+
+Test: `npm run build` grün (i18n: 129 Schlüssel, en/de/fr/es gleich).
+
+Geprüft in Chrome headless (`vite preview`):
+- **Handy 375 px**, Filter zu (in px):
+
+  | Sprache | Ansicht-Segment | Sprachwahl | Jahre | Filters | `#theme` | Lücke Filters ↔ Theme |
+  |---|---|---|---|---|---|---|
+  | EN | 46–265 | 275–329 (54 px) | 25–218 | 228–305 | 315–351 | 10 |
+  | DE | 36–275 | 285–339 | 28–222 | 232–301 | 311–347 | 10 |
+  | FR | 31–280 | 290–344 | 25–218 | 228–304 | 314–350 | 10 |
+  | ES | 29–282 | 292–346 | 24–218 | 228–305 | 315–351 | 10 |
+
+  - Ansicht-Segment und Sprachwahl liegen in Zeile 1, Jahre, Filters und `#theme` in Zeile 2.
+  - Zeilenhöhe 82 px (wie HEAD), Toolbar 118 px (wie HEAD).
+  - Kein Element überlappt, `scrollWidth` 375. Vorher berührten sich Filters und Theme mit −1 px, jetzt sind es 10 px.
+  - Angezeigt wird nur die Flagge (🇬🇧 / 🇩🇪 / 🇫🇷 / 🇪🇸).
+- **Desktop 1280 px:** Sprachwahl bei 1056–1139, `#theme` bei 1147–1183, beide 36 px hoch.
+  - Höhe der Filterreihe gegenüber HEAD `2b7bf8f`: EN 96 → 96, DE 146 → 96, FR 135 → 135, ES 135 → 135. Sie wird nie
+    höher.
+  - Angezeigt wird „🇪🇸 ES“ usw.
+- **800 px:** einzeilig, ohne Überlappung. Die Toolbar ist niedriger als auf HEAD (EN 282 → 232).
+- **Verhalten:**
+  - Mit offenem Detail (Bonn) auf DE umschalten: `lang=de` steht im Link, `<html lang="de">`, der Dialog ist neu auf
+    Deutsch gerendert („Sonntag, 6. Juni 2027 · bestätigt · Ausgebucht“).
+  - `localStorage` ist leer (nichts gespeichert).
+  - `?lang=fr` öffnet mit FR, das `aria-label` heißt „Langue“.
+  - Tastatur: Pfeil ↓ auf dem fokussierten Dropdown wechselt auf ES.
+  - Das alte Segment ist weg (0 `[data-lang]`).
+- **Screenshots** (beschrieben):
+  - Desktop hell/dunkel (ES): „🇪🇸 ES ⌄“ als Pille rechts neben den Jahren, direkt vor dem runden Theme-Knopf.
+    Lesbar auf hellem und dunklem Grund.
+  - Handy hell/dunkel (DE): Zeile 1 „Liste | Kalender | Karte“ + „🇩🇪 ⌄“, Zeile 2 „2025 2026 2027 | Filter | ◐“.
+- Keine Konsolenfehler.
+
+Nicht geprüft: Windows ohne Flaggen-Emoji; laut Kriterium in Ordnung, das Kürzel bleibt auf dem Desktop lesbar.
+Auf dem Handy unter Windows stünden statt der Flagge die Buchstaben „GB“/„DE“, was ebenfalls lesbar ist.
+
+Nebenbefund: Bei 521–730 px läuft die Reglerreihe seitlich über. Das war schon auf HEAD so, ist nicht Teil
+dieser Idee und als Rohidee 0042 abgelegt.

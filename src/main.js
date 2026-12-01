@@ -42,7 +42,6 @@ function applyStatic() {
   for (const [attr, set] of [['i18n', (e, s) => { e.textContent = s; }], ['i18nAria', (e, s) => e.setAttribute('aria-label', s)],
     ['i18nTitle', (e, s) => e.setAttribute('title', s)], ['i18nPlaceholder', (e, s) => e.setAttribute('placeholder', s)]])
     document.querySelectorAll(`[data-${attr.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).forEach((e) => set(e, t(e.dataset[attr])));
-  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', b.dataset.lang === getLang()));
   $('#lang-select').value = getLang();
   $('#travel-out').textContent = rangeLabel('travel', 0); // render() adds the hit counts
   $('#fee-out').textContent = rangeLabel('fee', 0);
@@ -426,8 +425,17 @@ function switchLang(l) {
   applyStatic(); if (rows.length) { countdown(); render(); } else writeUrl();
   if (dlg.open && state.race) open(state.race); // re-render an open race in the new language
 }
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => switchLang(b.dataset.lang)));
 $('#lang-select').addEventListener('change', (e) => switchLang(e.target.value));
+// Idea 0035: on phones the dropdown shows only the flag (room in the first toolbar line); the code stays in
+// each option's aria-label for screen readers.
+{
+  const narrow = matchMedia('(max-width: 520px)');
+  const label = () => $('#lang-select').querySelectorAll('option').forEach((o) => {
+    o.textContent = narrow.matches ? o.dataset.flag : `${o.dataset.flag} ${o.value.toUpperCase()}`;
+    o.setAttribute('aria-label', o.value.toUpperCase());
+  });
+  narrow.addEventListener('change', label); label();
+}
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; stored('theme', next);

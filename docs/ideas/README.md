@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0041](0041-scope-ausserhalb-nrw-einschaetzen.md) | Einschätzung: Rennen außerhalb NRWs (Fahrzeit-Radius?) | 5 | nur Bericht, keine Daten/kein Code |
-| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | Handy: Zeile 1, nur Flagge (User 2026-12-01) |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Runner-Vorschläge 1–4 übernommen; Transitous → VRR EFA → Näherung |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
 
@@ -86,11 +85,13 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
+| [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei 521–730 px seitlich über | – | Runner, bei 0035 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | 2026-12-01 · Desktop „🇬🇧 EN“ vor `#theme`, Handy nur Flagge in Zeile 1, Filters↔Theme 10 px |
 | [0040](0040-ausgebuchte-ausblenden.md) | Filter „Ausgebucht/abgesagt ausblenden“ | 6 | 2026-12-01 · Chip neben New only, `bookable=1`, auch Countdown |
 | [0039](0039-bug-seite-springt-beim-filtern.md) | Bug: Seite springt beim Filtern | 7 | 2026-12-01 · Mindesthöhe `#app` + Rücksprung an den Listenanfang, Toolbar 0 px Abweichung |
 | [0038](0038-karte-fahrzeit-als-symbol.md) | Karte: Fahrzeit als Symbolform, Status als Füllung | 5 | 2026-12-01 · Inline-SVG Kreis/Quadrat/Dreieck/Stern/Raute, Füllart = Status, Legende mit Formen |

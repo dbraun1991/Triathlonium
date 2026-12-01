@@ -76,11 +76,15 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 14px; }
 .chip[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 .filters-toggle { display: none; }
-.lang-select { display: none; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+/* Idea 0035: language dropdown = pill like the theme button (same height), directly left of it */
+.lang-select { height: 36px; padding: 0 8px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: .9rem; }
+#lang-select { position: absolute; right: 44px; top: 50%; translate: 0 -50%; }
 /* Idea 0014: on phones only view, year and a "Filters" toggle stay sticky; the filter row folds. */
 @media (max-width: 520px) {
   .filters-toggle { display: inline-block; font-weight: 600; }
-  .seg.lang { display: none; } .lang-select { display: inline-block; } /* idea 0019 */
+  /* idea 0035: line 1 = view + language (flag only), line 2 = years, Filters, theme (no more contact) */
+  .row-main > .seg:first-child { order: 1; } #lang-select { order: 2; padding: 0 4px 0 10px; }
+  #years { order: 3; } .filters-toggle { order: 4; } #theme { order: 5; }
   .toolbar:not(.open) .row-filters { display: none; }
   .toolbar { gap: 4px; padding-top: 6px; padding-bottom: 6px; }
   .row-main { gap: 6px 10px; }
@@ -133,6 +137,8 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .search { flex: 0 1 260px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 .icon-btn { border: 1px solid var(--line); background: var(--surface); width: 36px; height: 36px; border-radius: 50%; }
 #theme { position: absolute; right: 0; top: 50%; translate: 0 -50%; }
+/* idea 0035: below 900 px the absolute corner could meet the centred segments: both join the flow instead */
+@media (max-width: 900px) { #lang-select, #theme { position: static; translate: none; } }
 
 /* ---------- list ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 48px; }

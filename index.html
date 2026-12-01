@@ -43,6 +43,14 @@
       </div>
       <div class="seg" id="years" role="tablist" aria-label="Year" data-i18n-aria="year.aria"></div>
       <button class="chip filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <!-- idea 0035: one language dropdown with flags, left of the theme button (ADR-0020: never stored);
+           on phones only the flag (main.js) -->
+      <select id="lang-select" class="lang-select" aria-label="Language" data-i18n-aria="lang.aria">
+        <option value="en" lang="en" data-flag="🇬🇧">🇬🇧 EN</option>
+        <option value="de" lang="de" data-flag="🇩🇪">🇩🇪 DE</option>
+        <option value="fr" lang="fr" data-flag="🇫🇷">🇫🇷 FR</option>
+        <option value="es" lang="es" data-flag="🇪🇸">🇪🇸 ES</option>
+      </select>
       <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme" data-i18n-aria="theme.toggle" data-i18n-title="theme.toggle">◐</button>
     </div>
     <div class="row row-filters" id="filters">
@@ -88,20 +96,6 @@
         <output id="fee-out" for="fee-min fee">any</output>
       </div>
       </div>
-      <!-- ADR-0020: in the filter row so the folded phone toolbar stays compact (idea 0014) -->
-      <div class="seg lang" id="lang" role="tablist" aria-label="Language" data-i18n-aria="lang.aria">
-        <button role="tab" data-lang="en" aria-selected="true" lang="en">EN</button>
-        <button role="tab" data-lang="de" aria-selected="false" lang="de">DE</button>
-        <button role="tab" data-lang="fr" aria-selected="false" lang="fr">FR</button>
-        <button role="tab" data-lang="es" aria-selected="false" lang="es">ES</button>
-      </div>
-      <!-- idea 0019: on narrow screens the four languages are a select (the segment would wrap) -->
-      <select id="lang-select" class="lang-select" aria-label="Language" data-i18n-aria="lang.aria">
-        <option value="en" lang="en">EN</option>
-        <option value="de" lang="de">DE</option>
-        <option value="fr" lang="fr">FR</option>
-        <option value="es" lang="es">ES</option>
-      </select>
     </div>
     <p class="checked" id="checked" hidden></p>
   </nav>

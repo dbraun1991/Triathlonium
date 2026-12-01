@@ -4,8 +4,13 @@
 // t() returns plain text: callers still put it through esc() before it goes into HTML.
 
 export const en = {
-  'doc.title': 'Triathlonium — Triathlon Calendar NRW',
-  'hero.eyebrow': 'North Rhine-Westphalia',
+  'doc.title': 'Triathlonium — Triathlon Calendar NRW & border region', // ADR-0025: NRW + border region
+  'hero.eyebrow': 'North Rhine-Westphalia & beyond',
+  'region.NL': 'Netherlands',
+  'region.BE': 'Belgium',
+  'region.NI': 'Lower Saxony',
+  'region.RP': 'Rhineland-Palatinate',
+  'region.HE': 'Hesse',
   'hero.title': 'Swim. Bike.',
   'hero.run': 'Run.',
   'hero.loading': 'Loading races…',
@@ -142,8 +147,13 @@ export const en = {
 };
 
 export const de = {
-  'doc.title': 'Triathlonium — Triathlon-Kalender NRW',
-  'hero.eyebrow': 'Nordrhein-Westfalen',
+  'doc.title': 'Triathlonium — Triathlon-Kalender NRW & Grenzregion',
+  'hero.eyebrow': 'NRW und Umgebung',
+  'region.NL': 'Niederlande',
+  'region.BE': 'Belgien',
+  'region.NI': 'Niedersachsen',
+  'region.RP': 'Rheinland-Pfalz',
+  'region.HE': 'Hessen',
   'hero.title': 'Schwimmen. Radeln.',
   'hero.run': 'Laufen.',
   'hero.loading': 'Rennen werden geladen…',
@@ -281,8 +291,13 @@ export const de = {
 
 // FR / ES (idea 0019): machine-translated, not reviewed by native speakers.
 export const fr = {
-  'doc.title': 'Triathlonium — Calendrier des triathlons NRW',
-  'hero.eyebrow': 'Rhénanie-du-Nord-Westphalie',
+  'doc.title': 'Triathlonium — Calendrier des triathlons NRW & région frontalière',
+  'hero.eyebrow': 'NRW et alentours',
+  'region.NL': 'Pays-Bas',
+  'region.BE': 'Belgique',
+  'region.NI': 'Basse-Saxe',
+  'region.RP': 'Rhénanie-Palatinat',
+  'region.HE': 'Hesse',
   'hero.title': 'Nager. Rouler.',
   'hero.run': 'Courir.',
   'hero.loading': 'Chargement des courses…',
@@ -419,8 +434,13 @@ export const fr = {
 };
 
 export const es = {
-  'doc.title': 'Triathlonium — Calendario de triatlones NRW',
-  'hero.eyebrow': 'Renania del Norte-Westfalia',
+  'doc.title': 'Triathlonium — Calendario de triatlones NRW y región fronteriza',
+  'hero.eyebrow': 'NRW y alrededores',
+  'region.NL': 'Países Bajos',
+  'region.BE': 'Bélgica',
+  'region.NI': 'Baja Sajonia',
+  'region.RP': 'Renania-Palatinado',
+  'region.HE': 'Hesse',
   'hero.title': 'Nadar. Pedalear.',
   'hero.run': 'Correr.',
   'hero.loading': 'Cargando carreras…',

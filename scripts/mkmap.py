@@ -12,7 +12,7 @@ import math, os, sys, time, urllib.request
 from PIL import Image
 
 Z = 8
-W_LON, E_LON, N_LAT, S_LAT = 5.85, 9.47, 52.54, 50.31   # all of NRW
+W_LON, E_LON, N_LAT, S_LAT = 5.3, 9.47, 52.54, 50.31   # all of NRW + border region west (ADR-0025)
 OUT = 'public/map-nrw.jpg'
 CACHE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/triathlonium-osm-tiles')
 UA = 'Triathlonium static map build (open-source hobby project, low volume)'

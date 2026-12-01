@@ -2,7 +2,8 @@
 
 ## What This Is
 
-A static, client-side site listing triathlons in North Rhine-Westphalia as a
+A static, client-side site listing triathlons in North Rhine-Westphalia and the border region
+(races outside NRW up to 90 min by car from Duisburg-Neudorf, ADR-0025) as a
 **list** and a **month calendar**, with a big animated CSS/SVG hero. Data
 lives as JSON in git (`data/`), is mirrored into **Cloudflare D1** and served
 by a tiny read-only **Worker**; the Vite-built frontend on **GitHub Pages**
@@ -35,6 +36,7 @@ repo variable `VITE_API_URL` to the Worker URL.
 ```
 data/triathlons-nrw-2026.json   spreadsheet export, events keyed by name (base, do not restructure)
 data/2026.json, data/2027.json  overlays: { year, updates{}, new_events{} }   (one file per year)
+                                new_events outside NRW carry region: NL | BE | NI | RP | HE (ADR-0025) -> region + badge
 data/organisers.json            { <event name>: organiser website url }  (overlay url wins)
 data/locations.json             { <event name>: { lat, lon } }  -> geo {lat, lon, x%, y%} for the Map tab
 data/travel-car.json            { <event name>: { km, minutes } }  car from Duisburg-Neudorf (scripts/car-times.mjs, OSRM)
@@ -53,7 +55,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | File | Role |
 |------|------|
 | `README.md` | Human overview, live demo, how to run and go live |
-| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0024) |
+| `docs/adrs/README.md` | ADR index — numbered, append-only decision log (0001–0025) |
 | `docs/data-review.md` | Open data questions: suspect spreadsheet dates, leads, exclusions |
 | `docs/plan.md` | Roadmap |
 
@@ -73,14 +75,16 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
 | `scripts/car-times.mjs` | Run by hand, **never unprompted** — only when venues are added or their coordinates change: one OSRM route per venue from Duisburg-Neudorf (1 request/s), writes `data/travel-car.json`; venues ≤ 5 km straight-line are skipped (by bike). `HOME`/`BIKE_KM` = build-data | 0022 |
 | `scripts/mkmap.py` | Run by hand: stitches OSM tiles into `public/map-nrw.jpg`, prints the home pin position (Duisburg-Neudorf, idea 0025); bounds = `MAP_BOUNDS` in build-data and `src/map.js` | 0018, 0021 |
-| `public/map-nrw.jpg` | Committed NRW image: offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
+| `public/map-nrw.jpg` | Committed NRW + border-region image (west edge 5.3 °E, ADR-0025): offline fallback — overlay under the Leaflet tiles, and the static map if Leaflet cannot load | 0018, 0021 |
 | `migrations/0001_init.sql` | D1 schema (`events`, `editions`, `distances`) | 0003 |
 | `.github/workflows/deploy-pages.yml` | Build + deploy to Pages | 0004 |
 | `vite.config.js` | `base: '/Triathlonium/'`, must match the repo name | 0004, 0013 |
 
 ## Conventions
 
-- **Scope** is fixed by ADR-0011: road and cross triathlons in NRW only.
+- **Scope** is fixed by ADR-0011 and ADR-0025: road and cross triathlons in NRW (all of them), plus races
+  outside NRW up to 90 min by car from Duisburg-Neudorf, entered as `new_events` with a `region`
+  (`NL`, `BE`, `NI`, `RP`, `HE`). The base file stays NRW only.
 - **ADRs are append-only** (`docs/adrs/README.md`). A changed decision gets a
   new ADR; do not edit an old one's Decision section.
 - **Escape everything.** All strings interpolated into HTML templates go

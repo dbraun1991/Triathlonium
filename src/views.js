@@ -6,6 +6,10 @@ const SWIM_KEY = { pool: 'swim.pool', 'open-water': 'swim.openWater' };
 const swimText = (r) => t(SWIM_KEY[r.swim_type]);
 const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${esc(swimText(r))}</span>` : '');
 const fmt = (r) => (r.format ? `<span class="badge s-format">${esc(r.format)}</span>` : '');
+// ADR-0025: races outside NRW get a small region badge after the place: a flag for NL/BE, else the state code;
+// the full name as title and aria-label. NRW races have no region.
+const REGION_SIGN = { NL: '🇳🇱', BE: '🇧🇪', NI: 'NI', RP: 'RP', HE: 'HE' };
+export const regionBadge = (r) => (r.region ? ` <span class="region" role="img" title="${esc(t(`region.${r.region}`))}" aria-label="${esc(t(`region.${r.region}`))}">${esc(REGION_SIGN[r.region] ?? r.region)}</span>` : '');
 const statusText = (s) => t(`status.${s}`);
 // Idea 0027: the table sorts swim and status by the text it shows.
 export const statusLabel = statusText;
@@ -62,7 +66,7 @@ export function renderList(rows, tba = [], flat = false) {
         <time class="date"><b>${strike(r, parseDate(r.edition.date).getDate())}</b><small>${strike(r, fmtDate(r.edition.date, { weekday: 'short' }))}</small></time>
         <div class="body">
           <h3>${esc(r.name)}</h3>
-          <p class="where">${flat ? `${strike(r, fmtDate(r.edition.date))} · ` : ''}${esc(r.location)} · ${drive(r)}</p>
+          <p class="where">${flat ? `${strike(r, fmtDate(r.edition.date))} · ` : ''}${esc(r.location)}${regionBadge(r)} · ${drive(r)}</p>
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
@@ -78,7 +82,7 @@ const renderTba = (tba) => (!tba.length ? '' : `
         <small class="last-year">${esc(t('tba.lastYear', { date: fmtDate(r.edition.date) }))}</small>
         <div class="body">
           <h3>${esc(r.name)}</h3>
-          <p class="where">${esc(r.location)} · ${drive(r)}</p>
+          <p class="where">${esc(r.location)}${regionBadge(r)} · ${drive(r)}</p>
           <p class="tags">${badges(r)}${swim(r)}${fmt(r)}</p>
         </div>
         <span class="price">${fmtCost(r.cost)}</span>
@@ -124,7 +128,7 @@ export function renderTableShell({ year, tsort, tdir, filters, choices }) {
 export function renderTableRows(rows, tba) {
   if (!rows.length && !tba.length) return `<tr><td colspan="${TABLE_COLS.length}">${empty()}</td></tr>`;
   const today = todayIso();
-  const cells = (r, date, stat) => `<td class="t-date">${date}</td><td class="t-name">${esc(r.name)}</td><td>${esc(r.location)}</td>
+  const cells = (r, date, stat) => `<td class="t-date">${date}</td><td class="t-name">${esc(r.name)}</td><td>${esc(r.location)}${regionBadge(r)}</td>
     <td>${badges(r) || '—'}</td><td>${swim(r) || '—'}</td><td class="t-num">${fmtCost(r.cost)}</td><td class="t-num">${drive(r)}</td><td>${stat}</td>`;
   return rows.map((r) => `<tr tabindex="0" class="${r.edition.date < today ? 'past' : ''}" data-id="${esc(r.id)}">${cells(r,
     strike(r, esc(tableDate(r))), status(r) + reg(r) + fresh(r))}</tr>`).join('')
@@ -162,7 +166,7 @@ export function renderCalendar(rows, year) {
 // Static map (ADR-0018): pre-rendered OSM image, one pin per filtered race at the percent position
 // from build-data. Since ADR-0021 only the fallback when Leaflet cannot be loaded. HOME_PIN is
 // printed by scripts/mkmap.py: Duisburg-Neudorf 51.4260, 6.7910 (idea 0025, HOME in src/map.js).
-const HOME_PIN = { left: 25.99, top: 50.57 };
+const HOME_PIN = { left: 35.76, top: 50.57 }; // scripts/mkmap.py output after the ADR-0025 west edge 5.3
 const STATUSES = ['confirmed', 'tentative', 'unverified', 'cancelled'];
 export function renderMap(rows, img) {
   const pins = rows.filter((r) => r.geo).map((r) => {
@@ -172,10 +176,10 @@ export function renderMap(rows, img) {
     const h = r.geo.x < 30 ? 'lab-l' : r.geo.x > 70 ? 'lab-r' : '', v = r.geo.y < 25 ? 'lab-b' : '';
     return `<button class="pin ${h} ${v}" data-id="${esc(r.id)}" style="left:${+r.geo.x}%;top:${+r.geo.y}%" aria-label="${label}">`
       + `<span class="dot st-${esc(r.edition.status)}"></span>`
-      + `<span class="pin-label" aria-hidden="true"><b>${esc(r.name)}</b>${esc(r.location)} · ${esc(fmtDate(r.edition.date))}</span></button>`;
+      + `<span class="pin-label" aria-hidden="true"><b>${esc(r.name)}</b>${esc(r.location)}${regionBadge(r)} · ${esc(fmtDate(r.edition.date))}</span></button>`;
   }).join('');
   return `<figure class="map">
-      <img src="${esc(img)}" alt="${esc(t('map.alt'))}" width="659" height="651" />
+      <img src="${esc(img)}" alt="${esc(t('map.alt'))}" width="759" height="651" />
       <span class="home-pin lab-l" style="left:${HOME_PIN.left}%;top:${HOME_PIN.top}%" role="img" aria-label="${esc(`Duisburg-Neudorf — ${t('map.homeHint')}`)}"><b>🏠</b><span class="pin-label" aria-hidden="true"><b>Duisburg-Neudorf</b>${esc(t('map.homeHint'))}</span></span>
       ${pins}
       <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">${esc(t('map.contributors'))}</a></figcaption>
@@ -213,7 +217,7 @@ export function renderDay(iso, list) {
   return `<form method="dialog"><button class="icon-btn close" aria-label="${esc(t('detail.close'))}">✕</button></form>
     <h2>${fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
     <div class="day-list">${list.map((r) => `<button class="card" data-id="${esc(r.id)}">
-      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>${regLine(r)}</div></button>`).join('')}</div>`;
+      <div class="body"><h3>${esc(r.name)}</h3><p class="where">${esc(r.location)}${regionBadge(r)}</p><p class="tags">${badges(r)}${swim(r)}${fmt(r)}${status(r)}${reg(r)}${fresh(r)}</p>${regLine(r)}</div></button>`).join('')}</div>`;
 }
 
 /** `tbaYear`: r is last year's edition of a race with no date in tbaYear yet (idea 0005). */
@@ -227,7 +231,7 @@ export function renderDetail(r, tbaYear = null) {
   return `
     <form method="dialog"><button class="icon-btn close" aria-label="${esc(t('detail.close'))}">✕</button></form>
     <h2>${esc(r.name)}</h2>
-    <p class="where">${esc(r.location)} · ${tbaYear
+    <p class="where">${esc(r.location)}${regionBadge(r)} · ${tbaYear
       ? esc(t('detail.tba', { year: tbaYear, date: fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) })) + ` ${fmt(r)}`
       : `${strike(r, fmtDate(r.edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} ${fmt(r)}${status(r)}${reg(r)}${fresh(r)}`} · ${src}</p>
     <table class="dist-table">${rows || `<tr><td>${esc(t('detail.noDistances'))}</td></tr>`}</table>

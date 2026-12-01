@@ -1,6 +1,6 @@
 # Triathlonium
 
-A fun, colourful overview of triathlons in North Rhine-Westphalia — browse
+A fun, colourful overview of triathlons in North Rhine-Westphalia and the border region — browse
 them as a **list** or on a **full-year calendar**, filter by distance, driving
 time, fee and text, and open any race for its swim/bike/run distances, fees and
 organiser link. Data covers 2025–2027; every date shows how trustworthy it is.
@@ -24,7 +24,7 @@ organiser link. Data covers 2025–2027; every date shows how trustworthy it is.
 - **Table layout**: the List tab switches between cards and a table (Cards | Table). Every column sorts on a click on its head (ascending, descending, back to date) and has its own filter (month, text, choice or max value; travel in km) on top of the toolbar filters.
 - **Shareable links**: view, year, filters and an open race are kept in the URL, e.g. `?view=map&dist=short&swim=open-water&travel=90&fee=60&feemin=40&q=see&new=1&bookable=1&race=bonn-triathlon` (also `year`; the table adds `layout=table&tsort=fee&tdir=desc&f.location=…`, the map layers `drive=1&rings=1`); only non-default values appear (`feemin` / `travelmin` = the lower bounds).
 - **Languages**: the interface is in English, German, French and Spanish (a dropdown with flags 🇬🇧 🇩🇪 🇫🇷 🇪🇸 left of the light/dark button, only the flag on phones; `?lang=de|fr|es`, otherwise the browser language); race data stays in German ([ADR-0020](docs/adrs/0020-ui-language-switch-en-de.md)). French and Spanish texts are machine-translated.
-- **Scope**: which events are listed at all — [ADR-0011](docs/adrs/0011-scope-what-counts-as-a-triathlon.md). Repo name and base path — [ADR-0013](docs/adrs/0013-github-repo-name-triathlonium.md).
+- **Scope**: which events are listed at all — [ADR-0011](docs/adrs/0011-scope-what-counts-as-a-triathlon.md); since [ADR-0025](docs/adrs/0025-scope-nrw-plus-border-region-90-min.md) all of NRW plus races outside NRW (Netherlands, Belgium, Lower Saxony, Rhineland-Palatinate, Hesse) up to 90 min by car from Duisburg-Neudorf, marked with a region badge (🇳🇱, 🇧🇪, NI, RP, HE). Site name: *Triathlon Calendar NRW & border region*. Repo name and base path — [ADR-0013](docs/adrs/0013-github-repo-name-triathlonium.md).
 - Everything is open source (MIT). All decisions are written down in [`docs/adrs/`](docs/adrs/README.md).
 
 ## Run it

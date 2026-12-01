@@ -3,13 +3,13 @@
 // main.js falls back to the static image view from ADR-0018 (views.js renderMap).
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-// t / esc / fmtDate / driveShape come from main.js (show), so this chunk imports nothing but Leaflet and
+// t / esc / fmtDate / driveShape / regionBadge come from main.js (show), so this chunk imports nothing but Leaflet and
 // the app's own modules stay in the main chunk.
-let t, esc, fmtDate, driveShape;
+let t, esc, fmtDate, driveShape, regionBadge;
 
 // Same edges as MAP_BOUNDS in scripts/build-data.mjs and scripts/mkmap.py: start view and the
 // bounds of the offline image overlay public/map-nrw.jpg (cropped exactly to them).
-const MAP_BOUNDS = L.latLngBounds([50.31, 5.85], [52.54, 9.47]);
+const MAP_BOUNDS = L.latLngBounds([50.31, 5.3], [52.54, 9.47]); // ADR-0025: west edge 5.3 for the border region
 const MAX_BOUNDS = MAP_BOUNDS.pad(0.25); // a little room around NRW, not much more
 // Idea 0025: home = Duisburg-Neudorf, start of the car times (ADR-0022) — the one place for it in the frontend.
 // (scripts/build-data.mjs and scripts/car-times.mjs hold the same point; views.js HOME_PIN = its % position.)
@@ -27,7 +27,7 @@ const RING_KM = [25, 50, 100, 150];
 /** Shows the map in `box` with one pin per row; keeps zoom and position when only rows change.
  *  `opts` (idea 0024): { drive, rings, onToggle(key, on) } for the two switchable layers. */
 export function show(box, rows, onOpen, image, helpers, opts = {}) {
-  img = image; ({ t, esc, fmtDate, driveShape } = helpers);
+  img = image; ({ t, esc, fmtDate, driveShape, regionBadge } = helpers);
   layers = { ...layers, ...opts };
   if (map && map.getContainer() !== box) destroy();
   if (!map) create(box);
@@ -124,7 +124,7 @@ function setPins(rows, onOpen) {
       : ` · 🚗 ${r.travel.minutes / 60 | 0}:${String(r.travel.minutes % 60).padStart(2, '0')}`;
     // Label of idea 0018 as a Leaflet tooltip: opens at once on hover and on keyboard focus;
     // `auto` keeps it left/right inside the map, top/bottom is chosen when it opens.
-    marker.bindTooltip(`<b>${esc(r.name)}</b>${esc(r.location)} · ${esc(fmtDate(r.edition.date))}${drive}`,
+    marker.bindTooltip(`<b>${esc(r.name)}</b>${esc(r.location)}${regionBadge(r)} · ${esc(fmtDate(r.edition.date))}${drive}`, // ADR-0025: region badge
       { className: 'pin-tip', direction: 'auto', opacity: 1, offset: [0, 0] });
     marker.on('tooltipopen', (e) => {
       const y = map.latLngToContainerPoint(marker.getLatLng()).y, h = map.getSize().y;

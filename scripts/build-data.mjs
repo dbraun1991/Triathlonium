@@ -20,6 +20,7 @@ for (const [name, e] of Object.entries(base)) {
   const editions = {};
   if (e.date_2025) editions['2025'] = { date: e.date_2025, status: 'unverified', edition: e.edition_2025 ?? null };
   if (e.date_2026) editions['2026'] = { date: e.date_2026, status: 'unverified', edition: e.edition_2026 ?? null };
+  if (e.region !== undefined) throw new Error(`${BASE}: "${name}" has a region — the base file is NRW only (ADR-0025)`);
   events.set(name, {
     id: slug(name), name, location: e.location, travel: travel(e.distance_from_duisburg),
     cost: e.cost ?? null, course: e.course ?? {}, distances: e.distances ?? {}, editions,
@@ -31,6 +32,9 @@ for (const [name, e] of Object.entries(base)) {
 const validIso = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
   && new Date(`${s}T00:00:00Z`).toJSON()?.slice(0, 10) === s;
 let researched = null;
+// ADR-0025: border-region races outside NRW (≤ 90 min by car): Netherlands, Belgium, Lower Saxony,
+// Rhineland-Palatinate, Hesse.
+const REGIONS = ['NL', 'BE', 'NI', 'RP', 'HE'];
 // ADR-0019: optional `changed` = re-check date that recorded or changed this edition; never after
 // the file's own `researched`. Kept only when set.
 function changed(f, name, u, researched) {
@@ -65,10 +69,13 @@ for (const f of readdirSync('data').filter((f) => /^\d{4}\.json$/.test(f)).sort(
   }
   for (const [name, n] of Object.entries(o.new_events ?? {})) {
     if (events.has(name)) throw new Error(`${f}: "${name}" already exists`);
-    const { date, status, source_url, note, url, edition, travel: t, registration_opens, sold_out, changed: _c, ...rest } = n;
+    const { date, status, source_url, note, url, edition, travel: t, registration_opens, sold_out, changed: _c, region, ...rest } = n;
     if (status === 'cancelled' && !source_url) throw new Error(`${f}: "${name}" is cancelled without source_url`);
+    // ADR-0025: races outside NRW carry their region; NRW races have none.
+    if (region !== undefined && !REGIONS.includes(region))
+      throw new Error(`${f}: "${name}" region must be one of ${REGIONS.join(', ')} (got ${JSON.stringify(region)})`);
     events.set(name, {
-      id: slug(name), name, ...rest, url: url ?? null, fallbackUrl: source_url ?? null,
+      id: slug(name), name, ...rest, ...(region ? { region } : {}), url: url ?? null, fallbackUrl: source_url ?? null,
       travel: t ? travel(t) : { text: null, km: null, minutes: null },
       cost: rest.cost ?? null, course: rest.course ?? {}, distances: rest.distances ?? {},
       editions: { [y]: { date: date ?? null, status, edition: edition ?? null, source_url: source_url ?? null, note: note ?? null, ...registration(f, name, n), ...changed(f, name, n, o.researched) } },
@@ -94,7 +101,7 @@ for (const e of events.values()) {
 // turned into percent positions on public/map-nrw.jpg. MAP_BOUNDS must match scripts/mkmap.py,
 // which crops the Web-Mercator image exactly to these edges. ADR-0021: the same edges are the start
 // view and the offline image overlay of the Leaflet map (src/map.js); x/y serve the static fallback.
-const MAP_BOUNDS = { west: 5.85, east: 9.47, north: 52.54, south: 50.31 };
+const MAP_BOUNDS = { west: 5.3, east: 9.47, north: 52.54, south: 50.31 }; // ADR-0025: west edge moved for the border region
 const mercY = (lat) => Math.asinh(Math.tan((lat * Math.PI) / 180));
 const pct = (v) => Math.round(v * 10000) / 100;
 const locations = JSON.parse(readFileSync('data/locations.json', 'utf8'));
@@ -153,7 +160,7 @@ for (const e of list) {
     ? JSON.stringify({ surcharge_eur: c.surcharge_eur, surcharge_note: c.surcharge_note }) : null;
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
     c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type,
-    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null].map(q).join(', ')});`);
+    e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null, e.region].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
     sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null, d.changed].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))

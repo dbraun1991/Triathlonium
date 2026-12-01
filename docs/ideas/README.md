@@ -66,6 +66,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0043](0043-ux-analyse-filter-anordnung.md) | UI/UX-Analyse der Filter inkl. Anordnung | 7 | nur Bericht, nach 0042; bewertet auch 0036-Varianten |
+| [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei 521–730 px seitlich über | 6 | nur CSS, 376–1279 px messen |
 
 ## In Arbeit
 
@@ -84,7 +86,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0033](0033-researched-und-neu-badge.md) | „New“-Badges verschwinden nach reiner Anmelde-Recherche (`researched` vs. ADR-0019) | – | Runner, bei 0031 |
-| [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei 521–730 px seitlich über | – | Runner, bei 0035 |
 
 ## Umgesetzt
 

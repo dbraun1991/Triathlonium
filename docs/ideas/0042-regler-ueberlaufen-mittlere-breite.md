@@ -1,6 +1,6 @@
 # 0042: Regler-Paar läuft bei mittlerer Breite (≈ 521–730 px) seitlich über
 
-Status: Rohidee · Value: – · Stand: 2026-12-01
+Status: Agent Ready · Value: 6 · Stand: 2026-12-01
 Quelle: Runner, 2026-12-01, bei Idee 0035
 Berührt: src/style.css
 Konflikte: –
@@ -25,7 +25,15 @@ einer größeren Breite.
 
 ## Akzeptanzkriterien
 
-(fehlt — Hauptsitzung)
+- Zwischen 376 und 1279 px gibt es **kein horizontales Scrollen** (`scrollWidth` = Viewport-Breite),
+  gemessen in 20-px-Schritten in EN, DE, FR und ES, mit Filtern auf und zu. Liegt ein Messpunkt
+  daneben, ist die Idee nicht fertig.
+- Die Regler brechen bei Platzmangel in eine eigene Zeile um (oder untereinander). Sie werden nicht
+  abgeschnitten, und die Spur wird nicht schmaler als heute auf dem Desktop (112 px).
+- 375 und 1280 px sehen aus wie vorher (Toolbar-Höhe ±0 px). Maße vorher/nachher im Bericht.
+- Gegebenenfalls breite Ausgaben (`#fee-out`, `#travel-out`) in mittleren Breiten unter die Spur
+  setzen wie am Handy. Kein Flackern der Breite beim Ziehen (Idee 0021).
+- Nur CSS, sofern möglich. `npm run build` grün.
 
 ## Offene Fragen
 

@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | ersetzt Segment + Handy-Select, 375 px prüfen |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
 | [0037](0037-tabelle-anfahrt-filter-km.md) | Tabelle: Spaltenfilter Travel in km („max km“) | 3 | nach 0034 |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | erst Transitous, dann VRR EFA, sonst Näherung Zug + 10 min (ADR-0023 überarbeitet) |
@@ -80,6 +79,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0035](0035-sprachwahl-dropdown-mit-flaggen.md) | Sprachwahl als Dropdown mit Flaggen neben Hell/Dunkel | 5 | 375 px: `.row-main` bricht schon heute um; Dropdown passt nicht in Zeile 2 (420 px > 351). In Zeile 1 erlauben, nur Flagge oder eigene Zeile? |
 
 ## Rohideen
 

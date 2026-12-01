@@ -66,6 +66,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0044](0044-grenzregion-datenmodell-karte-name.md) | Grenzregion: Feld `region`, Badge, Kartenausschnitt, Name | 6 | ADR-0025 |
+| [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: 13 Rennen bis 90 min eintragen | 6 | nach 0044 |
+| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karte: ÖPNV-Zeit bestimmt die Form; Schalter „Travel time“ übersetzt |
 | [0043](0043-ux-analyse-filter-anordnung.md) | UI/UX-Analyse der Filter inkl. Anordnung | 7 | nur Bericht, nach 0042; bewertet auch 0036-Varianten |
 | [0042](0042-regler-ueberlaufen-mittlere-breite.md) | Regler-Paar läuft bei 521–730 px seitlich über | 6 | nur CSS, 376–1279 px messen |
 
@@ -78,8 +81,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
-| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karten-Kriterium (Färbung, „dunkelste Stufe“) widerspricht 0038 (Form statt Farbe). Vorschlag: Form nach ÖPNV-Zeit, Legende „Transit time:“; Name des Karten-Schalters? |
-| [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldung“: Liste der bekannten Anmeldestarts | 8 | 375 px: 4. Reiter mit Text braucht 3 Zeilen (Segment DE–ES 357–368 px > 351). Am Handy nur 📝 + 10 px Innenabstand (passt), alle als Icons, oder als Layout „Cards / Table / Sign-up“ in der Liste? |
+| [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“ | 8 | 4. Reiter passt am Handy nicht — wartet auf Bewertung in 0043, dann User |
 
 ## Rohideen
 

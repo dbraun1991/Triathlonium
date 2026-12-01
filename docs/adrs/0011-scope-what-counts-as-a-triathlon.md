@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-09-18
+- Amended by: [ADR-0025](0025-scope-nrw-plus-border-region-90-min.md) (races outside NRW up to 90 min by car)
 
 ## Context
 

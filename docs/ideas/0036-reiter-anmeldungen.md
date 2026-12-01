@@ -4,7 +4,7 @@ Status: Klärung nötig · Value: 8 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („ich brauche eine idee für eine liste mit bekannten anmeldedaten, damit diese bekannt sind“) · Umsetzung der Empfehlung C aus Idee 0032 / [docs/registration-list-review.md](../registration-list-review.md)
 Berührt: index.html, src/main.js, src/views.js, src/style.css, src/i18n.js, README.md, agents.md (Modultabelle)
 Konflikte: –
-Hängt ab von: Idee 0035 (Platz in der oberen Toolbar-Reihe auf dem Handy erst danach messbar)
+Hängt ab von: Idee 0035 (umgesetzt), Idee 0043 (Filter-/Toolbar-Analyse bewertet die Varianten a/c/d)
 
 ## Idee
 
@@ -45,6 +45,8 @@ Daten aus Idee 0031.
 
 ## Offene Fragen
 
+- **User, 2026-12-01:** Die Varianten (a) / (c) / (d) unten in der Filter-Analyse (Idee 0043) bewerten
+  lassen. Bleibt `Klärung nötig`, bis 0043 fertig ist und der User entschieden hat.
 - **Runner, 2026-12-01:** Der vierte Reiter mit Text passt am Handy nicht in zwei Zeilen. Laut Kriterium habe ich
   zurückgesetzt; Code ist nicht geändert.
   - Gemessen in Chrome headless auf HEAD `79e96ee` (nach 0035), 375 px, verfügbare Breite 351 px. Der Reiter wurde

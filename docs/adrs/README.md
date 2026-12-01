@@ -31,3 +31,4 @@ in its metadata header only.
 | [0022](0022-travel-time-by-car.md) | Travel time = driving time by car (OSRM, computed once by script); train time kept as secondary |
 | [0023](0023-travel-mode-toggle-car-transit.md) | Travel mode toggle: car (default) or public transport from the same start point, transit times by script (amends 0022) |
 | [0024](0024-registration-opens-with-time.md) | Registration start may carry a time; always shown as a field (amends 0017) |
+| [0025](0025-scope-nrw-plus-border-region-90-min.md) | Scope: NRW complete plus border-region races ≤ 90 min by car; `region` badge, no filter (amends 0011) |

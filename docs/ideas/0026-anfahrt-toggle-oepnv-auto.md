@@ -1,6 +1,6 @@
 # 0026: Anfahrt umschaltbar — Auto (Standard) oder ÖPNV
 
-Status: Klärung nötig · Value: 2 · Stand: 2026-12-01
+Status: Agent Ready · Value: 2 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („anfahrt toggle (öffi/auto) .. startpunkt bleibt gleich .. default bleibt auto“) · [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md)
 Berührt: scripts/transit-times.mjs (neu), data/travel-transit.json (neu), scripts/build-data.mjs, migrations/0007_transit.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/map.js, src/util.js, src/i18n.js, src/style.css, index.html, agents.md, README.md
 Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt · Idee 0034 (Regler als Min/Max-Bereich, Beschriftung ohne „Max“, `travelmin=`) · Idee 0029/0034 (Events ohne Fahrzeit bleiben sichtbar) · Idee 0027/0037 (Tabellenspalte Travel, Filter in km) · Idee 0038 (Karte: Fahrzeit als Form, Farbe immer Orange)
@@ -41,7 +41,7 @@ die Autozeiten (Regeln laut ADR-0023).
 - Plausibilitätscheck im Bericht: drei Stichproben (z. B. Moers, Aachen, Bielefeld) mit Minuten
   und Umstiegen; Anzahl der `null`-Events nennen. Rad-nahe Events (Idee 0023, `BIKE_KM`) werden nicht
   abgefragt, fehlen in der Datei und zeigen in beiden Modi „🚲 by bike“ (gleiches Verhalten bei
-  Filter, Sortierung und Detail wie in 0023; Karte: dunkelste Stufe).
+  Filter, Sortierung und Detail wie in 0023; Karte: Kreis wie ≤ 30 min, Idee 0038).
 - Scheitern beide Dienste, ist das **kein** Grund für `Klärung nötig`: dann gilt die Näherung (3).
   Im Bericht die Fehlermeldungen beider Dienste nennen. Bei der Näherung entfällt `reference`
   (`null`); der Plausibilitätscheck vergleicht die drei Stichproben mit der Autozeit.
@@ -78,8 +78,9 @@ die Autozeiten (Regeln laut ADR-0023).
   „🚆 1:20 · 2×“). Der Spaltenfilter „max km“ bleibt an die Straßen-km gebunden und gilt in beiden Modi.
 - Falls Idee 0029 schon umgesetzt ist: Das Fahrzeit-Diagramm, das rechte Ende des Reglers und die
   Trefferzahl folgen dem aktiven Modus. Ein Wert über dem neuen rechten Ende rastet dort ein.
-- Karte (Idee 0024): Färbung und Legende nach dem aktiven Modus, gleiche Stufen und Farben;
-  Legendentitel „Drive time:“ bzw. „Transit time:“ (DE „Fahrzeit:“ / „ÖPNV-Zeit:“). Hover-Label
+- Karte (Ideen 0024/0038): **Form** der Pins und Legende nach dem aktiven Modus, gleiche Stufen
+  (Farbe bleibt Orange); Kartenschalter heißt „Travel time“ (DE „Fahrzeit“, FR „Temps de trajet“,
+  ES „Tiempo de viaje“); Legendentitel „Drive time:“ bzw. „Transit time:“ (DE „Fahrzeit:“ / „ÖPNV-Zeit:“). Hover-Label
   zeigt die Zeit des aktiven Modus mit Emoji. Die km-Ringe bleiben unverändert.
 - Detaildialog zeigt immer beide Zeilen: „By car“ und „By public transport“ (DE „Mit dem Auto“ /
   „Mit ÖPNV“), letztere „1:20 · 2 transfers“ (DE „2 Umstiege“, Einzahl beachten) bzw. „—“. Die
@@ -100,6 +101,16 @@ die Autozeiten (Regeln laut ADR-0023).
 
 ## Offene Fragen
 
+–
+
+**Entschieden (User, 2026-12-01, zu Runner-Frage (2)):** Vorschlag übernommen, das Karten-Kriterium oben gilt
+in dieser Form: Im ÖPNV-Modus bestimmt die **ÖPNV-Zeit die Form** des Pins (Idee 0038, gleiche Grenzen 30/60/90 min,
+🚲 = Kreis in beiden Modi, ohne Wert = Raute), Farbe bleibt Orange. Legende „Drive time:“ / „Transit time:“
+(DE „Fahrzeit:“ / „ÖPNV-Zeit:“), `aria-label` nennt die Stufe des aktiven Modus. Der **Kartenschalter** heißt
+neutral und folgt der Sprachauswahl: EN „Travel time“, DE „Fahrzeit“, FR „Temps de trajet“, ES „Tiempo de viaje“.
+In die Kriterien eingearbeitet.
+
+Verlauf:
 - **Runner, 2026-12-01 (2):** Die Fragen 1–4 sind beantwortet, danke. Aber 0038 ist seit heute umgesetzt
   (Commit `de196ca`) und widerspricht dem Karten-Kriterium von 0026. Nichts geändert.
   - 0026 verlangt: „Karte (Idee 0024): **Färbung** und Legende nach dem aktiven Modus, gleiche Stufen und **Farben**“

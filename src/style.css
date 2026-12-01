@@ -121,7 +121,7 @@ h1 span { background: linear-gradient(90deg, var(--swim), var(--bike), var(--run
 .hist-track input:focus-visible::-moz-range-thumb { outline: 2px solid var(--text); outline-offset: 2px; }
 /* fixed room for "99–99 € · 46 carreras" / "2 h 59–2 h 59 · 46 courses" (idea 0034, no width jumps); smaller type keeps the fields narrow */
 .hist-field output { font-size: .8rem; min-width: 12.2em; white-space: nowrap; } #travel-out { min-width: 15.2em; }
-.ranges { display: flex; gap: 8px 16px; align-items: center; }
+.ranges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; align-items: center; } /* idea 0042: the two sliders wrap instead of overflowing at mid widths */
 /* phones (idea 0014 filter panel): label and value on one line, the track below at full width (>= 200 px) */
 @media (max-width: 520px) {
   .hist-field { flex-wrap: wrap; justify-content: center; width: 100%; padding-block: 0; row-gap: calc(var(--hist-h) + 6px); }
@@ -159,7 +159,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 4
 .date b { font-size: 1.5rem; } .date small { font-size: .7rem; text-transform: uppercase; opacity: .9; }
 .card h3 { margin: 0; font-size: 1rem; } .where { margin: 2px 0 6px; color: var(--muted); font-size: .88rem; }
 .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-.price { font-weight: 700; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.price { font-weight: 700; font-size: .85rem; color: var(--muted); text-align: right; } /* idea 0042: may wrap ("~29–49 €" / "(+21)") when a long race name leaves no room; else one line as before */
 .dist, .badge { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 1px 9px; color: #fff; }
 .d-sprint { background: var(--sprint); } .d-short { background: var(--short); } .d-middle { background: var(--middle); }
 .badge { background: var(--muted); }

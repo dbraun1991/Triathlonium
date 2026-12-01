@@ -4,7 +4,11 @@ import { t } from './i18n.js'; // all UI copy (ADR-0020); data stays as it is
 const badges = (r) => Object.keys(r.distances).map((k) => `<span class="dist d-${k}">${esc(classLabel(k))}</span>`).join('');
 const SWIM_KEY = { pool: 'swim.pool', 'open-water': 'swim.openWater' };
 const swimText = (r) => t(SWIM_KEY[r.swim_type]);
-const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${esc(swimText(r))}</span>` : '');
+// ADR-0026: the kind of open water next to the type ("🌊 open water · river"); the filter stays pool / open water.
+const swimWithWater = (r) => (r.swim_water ? `${swimText(r)} · ${t(`water.${r.swim_water}`)}` : swimText(r));
+const swim = (r) => (r.swim_type ? `<span class="badge s-swim">${esc(swimWithWater(r))}</span>` : '');
+// Detail: open water without a recognised kind is marked as assumed, so the default stays visible.
+const swimDetail = (r) => (r.swim_type === 'open-water' && !r.swim_water ? t('swim.assumed', { type: swimText(r) }) : swimWithWater(r));
 const fmt = (r) => (r.format ? `<span class="badge s-format">${esc(r.format)}</span>` : '');
 // ADR-0025: races outside NRW get a small region badge after the place: a flag for NL/BE, else the state code;
 // the full name as title and aria-label. NRW races have no region.
@@ -279,7 +283,7 @@ export function renderDetail(r, tbaYear = null) {
         : `<dt>${esc(t('detail.byCar'))}</dt><dd>${esc(fmtDrive(r.travel))}</dd><dt>${esc(t('detail.byTransit'))}</dt><dd>${transitDetail(r)}</dd>`}
       <dt>${esc(t('detail.fee'))}</dt><dd>${fmtCost(r.cost)}</dd>
       ${tbaYear || cancelled(r) ? '' : `<dt>${esc(t('detail.reg'))}</dt><dd>${regValue(regField(r))}</dd>`}
-      ${r.course?.swim ? `<dt>${esc(t('detail.swim'))}</dt><dd>${esc(r.course.swim)}${r.swim_type ? ` — ${esc(swimText(r))}` : ''}</dd>` : ''}
+      ${r.course?.swim ? `<dt>${esc(t('detail.swim'))}</dt><dd>${esc(r.course.swim)}${r.swim_type ? ` — ${esc(swimDetail(r))}` : ''}</dd>` : ''}
       ${r.course?.bike ? `<dt>${esc(t('detail.bike'))}</dt><dd>${esc(r.course.bike)}</dd>` : ''}
       ${r.course?.run ? `<dt>${esc(t('detail.run'))}</dt><dd>${esc(r.course.run)}</dd>` : ''}
       ${r.edition.note ? `<dt>${esc(t('detail.note'))}</dt><dd>${esc(r.edition.note)}</dd>` : ''}

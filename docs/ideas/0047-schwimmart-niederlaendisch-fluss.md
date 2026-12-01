@@ -1,6 +1,6 @@
 # 0047: Schwimmart auch für Fluss, Teich, Gracht und niederländische Begriffe erkennen
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Umgesetzt · Value: 5 · Stand: 2026-12-01
 Quelle: Runner, 2026-12-01, bei Idee 0045 (zuerst als 0046 angelegt; umbenannt, weil die Hauptsitzung 0046 parallel vergeben hat)
 Berührt: scripts/build-data.mjs, migrations/0009_swim_water.sql (neu), worker/src/index.js, src/data.js (falls nötig), src/views.js, src/i18n.js, src/style.css (falls nötig), README.md, agents.md (Datenfluss)
 Konflikte: ADR-0012 (unbekannt = `null`) — gelöst: [ADR-0026](../adrs/0026-swim-type-open-water-by-default-with-water-kind.md)
@@ -60,4 +60,63 @@ freiwasser bezeichnen. die info sollte aber nicht komplett untergehen.“ → AD
 
 ## Umsetzung
 
-(trägt der Runner ein)
+**2026-12-01, Runner.**
+
+Geändert:
+- `scripts/build-data.mjs`:
+  - `swim_water` aus `course.swim`, geprüft in dieser Reihenfolge:
+    - `rowing` (regattabahn, roeibaan)
+    - `reservoir` (talsperre, stausee, stuwmeer); vor `lake`, wegen „Stausee“
+    - `harbour` (hafen, haven)
+    - `canal` (kanal, kanaal, gracht)
+    - `river` (fluss, rivier, rhein, rijn, nederrijn, maas, waal, ijssel, berkel)
+    - `pond` (teich, weiher, vijver)
+    - `lake` (…see, meer, plas/plassen, ven)
+  - Niederländische Kurzwörter und Flussnamen nur mit Wortgrenze.
+  - `swim_type`: Erkannte Gewässerart ergibt `open-water`, sonst Pool-Wörter DE + NL (`zwembad` neu) ergeben `pool`,
+    sonst jeder Text `open-water`, ohne Text `null`. `swim_water` gibt es nur bei Freiwasser.
+  - `seed.sql` füllt `swim_water`.
+- `migrations/0009_swim_water.sql` (neu). `worker/src/index.js` liefert `swim_water`.
+- `src/views.js`:
+  - Badge „🌊 open water · river“, also auch die Tabellenspalte.
+  - Detail „— 🌊 open water · river“; ohne erkannte Art „— 🌊 open water (assumed)“.
+  - Die Filter (Chips, Spalte) sind unverändert.
+- `src/i18n.js`: `water.lake/river/canal/harbour/reservoir/pond/rowing` und `swim.assumed` in en/de/fr/es.
+- `README.md`: Feature „Swim venue“. `agents.md`: Datenfluss und Modultabelle (ADR-0026).
+- `src/data.js` und `src/style.css` blieben unverändert.
+
+Test: `npm run build` grün (i18n 158 Schlüssel).
+
+**Vorher → nachher, alle 57 Events** (Typ / Art):
+
+| Typ vorher → nachher | Art | Events |
+|---|---|---|
+| open-water → open-water | lake | Verler See, Aasee, Möhnesee, Elfrather See (Regatta), Rijkerswoerdse Plassen (Baggersee), Wisseler See, Blausteinsee, Hennesee, Lipperland „See (1\|2]“, Badesee (Nibelungen, Höxter), Vechtesee, Torfmoorsee, Saerbecker Badesee, Feldmark(/Euro)see, PHOENIX See, Borken „See“, Auesee |
+| open-water → open-water | river | Bonn „Rhein, keine Wende“, Köln „Rhein, mit Wende“, Rijntocht „Rhein (Nederrijn)“ |
+| open-water → open-water | canal | Dortmund-Ems-Kanal, Mittellandkanal, Weert „Kanal Zuid-Willemsvaart“ |
+| open-water → open-water | harbour | Münster „Hafenbecken“, „Hafen Stein“ |
+| open-water → open-water | reservoir | Bever Talsperre |
+| open-water → open-water | rowing | IRONMAN Duisburg „Regattabahn“ |
+| pool → pool | – | 21 Events (Hallenbad, Schwimmbad, Freibad, Naturfreibad, Nordbad, Erlbad, „Freibad?“, Zwembad Meekenesch, „heated … pool“, „Heated Neuenhof pool“) |
+| **null → open-water** | **pond** | High Tech Triathlon „Teich (vijver) am High Tech Campus“ |
+| **null → open-water** | **canal** | Stadstriatlon Zutphen „Vispoortgracht“ |
+| **null → open-water** | **river** | Triathlon Eibergen „Berkel (Fluss)“ |
+| null → null | – | ohne Venue-Text: Enni-Triathlon Moers, Tri-4-Fun Minden, Triathlon Geldrop, Triathlon Wijchen |
+
+- **Wechsel pool ↔ open-water: 0.** Nur die drei Grenzregion-Rennen ändern sich, wie verlangt.
+- **„(assumed)“: keins** mit den heutigen Daten.
+- Hennesee und Möhnesee sind eigentlich Talsperren, stehen im Text aber als „…see“ und zählen daher als `lake`. Das
+  ist eine Folge der Textregel, es wurde nichts umgedeutet.
+
+Geprüft in Chrome headless:
+- Eibergen-Karte: EN „🌊 open water · river“, DE „🌊 Freiwasser · Fluss“.
+- Detail: „Berkel (Fluss) — 🌊 open water · river“, DE Bonn „Rhein, keine Wende — 🌊 Freiwasser · Fluss“; Pool
+  unverändert „Hallenbad 25m — 🏊 pool“.
+- **Filter „Open water“** zeigt die NL-Rennen:
+  - 2026: Gelreman (lake), High Tech (pond), Zutphen (canal).
+  - 2027: Stein (harbour), Weert (canal), Nordhorn (lake), Gelreman, Rijntocht (river), Eibergen (river); High Tech
+    und Zutphen als „Date TBA“.
+- Tabellenspalte Schwimmen bei Weert: „🌊 open water · canal“.
+- **„(assumed)“-Pfad** mit einem temporären Venue-Text „Hoogeerd“ für Wijchen (danach per `git restore` entfernt):
+  - EN „Hoogeerd — 🌊 open water (assumed)“, DE „… (angenommen)“, FR „… (supposé)“, ES „… (supuesto)“.
+- Keine Konsolenfehler.

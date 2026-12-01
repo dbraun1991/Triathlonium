@@ -39,7 +39,7 @@ export default {
     for (const r of ev.results) {
       const sur = r.cost_surcharge ? JSON.parse(r.cost_surcharge) : {};
       byId.set(r.id, {
-        id: r.id, name: r.name, location: r.location, url: r.url, ...(r.format ? { format: r.format } : {}), swim_type: r.swim_type,
+        id: r.id, name: r.name, location: r.location, url: r.url, ...(r.format ? { format: r.format } : {}), swim_type: r.swim_type, swim_water: r.swim_water ?? null, // ADR-0026
         ...(r.region ? { region: r.region } : {}), // ADR-0025: only outside NRW
         ...(r.lat == null ? {} : { geo: { lat: r.lat, lon: r.lon, x: r.map_x, y: r.map_y } }), // ADR-0018
         // ADR-0022: travel = car (bike: true within cycling reach), train = value of the base export

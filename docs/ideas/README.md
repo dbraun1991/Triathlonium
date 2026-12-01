@@ -67,7 +67,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0048](0048-karte-ringe-kontrast-dunkel.md) | Karte: Kontrast der Entfernungsringe im Dark Mode | 4 | Kacheln bleiben hell, Ringe `#ddd` — messen, dann themeunabhängig |
-| [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart: alles außer Pool = Freiwasser, NL-Wörter, Art des Gewässers | 5 | ADR-0026 |
 
 ## In Arbeit
 
@@ -89,6 +88,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0047](0047-schwimmart-niederlaendisch-fluss.md) | Schwimmart: alles außer Pool = Freiwasser, Art des Gewässers | 5 | 2026-12-01 · `swim_water` (7 Arten, DE+NL), 3 NL-Rennen jetzt Freiwasser, 0 Wechsel Pool↔Freiwasser |
 | [0046](0046-tabelle-mehrfachauswahl-distanz-status.md) | Tabelle: Distanz- und Statusfilter als Mehrfachauswahl | 5 | 2026-12-01 · Picker mit Checkboxen (native `popover`), ODER in der Spalte, `f.dist=a,b` |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | 2026-12-01 · Transitous, 55 Venues ohne Lücke (Fußweg ≤ 30 min), `mode=transit`, Detail zeigt beide Zeiten, Migration 0008 |
 | [0045](0045-grenzregion-rennen-eintragen.md) | Grenzregion: Rennen bis 90 min eintragen | 6 | 2026-12-01 · 11 Rennen (10 NL, 1 NI), Eupen 96 min und Apeldoorn 93 min ausgelassen; Geldrop ohne Venue |

@@ -152,11 +152,27 @@ for (const [name, e] of events) {
   e.transit = v ? { minutes: v.minutes, transfers: v.transfers ?? null, ...(v.approx ? { approx: true } : {}) } : null;
 }
 
-// Derived from the free-text swim venue (ADR-0012): pool | open-water | null.
-const swimType = (v) => !v ? null
-  : /badesee|see\b|kanal|rhein|hafen|talsperre|regattabahn/i.test(v) ? 'open-water'
-  : /bad\b|hallenbad|freibad|schwimmbad|pool|erlbad|nordbad/i.test(v) ? 'pool' : null;
-for (const e of events.values()) e.swim_type = swimType(e.course.swim);
+// Derived from the free-text swim venue (ADR-0012, changed by ADR-0026), German and Dutch words.
+// swim_water = kind of water, checked in this order (reservoir before lake: "Stausee"); null if none matches.
+// Dutch words with word boundaries ("meer", "ven", "plas" occur inside other words).
+const WATER = [
+  ['rowing', /regattabahn|roeibaan/i],
+  ['reservoir', /talsperre|stausee|stuwmeer/i],
+  ['harbour', /hafen|\bhaven\b/i],
+  ['canal', /kanal|kanaal|gracht/i],
+  ['river', /fluss|\brivier\b|\brhein\b|\brijn\b|nederrijn|\bmaas\b|\bwaal\b|\bijssel\b|\bberkel\b/i],
+  ['pond', /teich|weiher|vijver/i],
+  ['lake', /see\b|\bmeer\b|\bplas(sen)?\b|\bven\b/i],
+];
+const swimWater = (v) => (v ? WATER.find(([, re]) => re.test(v))?.[0] ?? null : null);
+// swim_type: a recognised kind of water = open water (so "Badesee" stays open water); then pool words;
+// ADR-0026: every other non-empty text is open water; no text = null.
+const POOL = /bad\b|hallenbad|freibad|schwimmbad|zwembad|pool|erlbad|nordbad/i;
+const swimType = (v) => (!v ? null : swimWater(v) ? 'open-water' : POOL.test(v) ? 'pool' : 'open-water');
+for (const e of events.values()) {
+  e.swim_type = swimType(e.course.swim);
+  e.swim_water = e.swim_type === 'open-water' ? swimWater(e.course.swim) : null;
+}
 
 const list = [...events.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const ids = new Set();
@@ -178,7 +194,7 @@ for (const e of list) {
   sql.push(`INSERT INTO events VALUES (${[e.id, e.name, e.location, e.travel.text, e.travel.km, e.travel.minutes,
     c?.min, c?.max, c?.approx ? 1 : 0, sur, e.course.swim, e.course.bike, e.course.run, e.url, e.format, e.swim_type,
     e.geo?.lat, e.geo?.lon, e.geo?.x, e.geo?.y, e.train.text, e.train.km, e.train.minutes, e.travel.bike ? 1 : null, e.region,
-    e.transit?.minutes, e.transit?.transfers, e.transit?.approx ? 1 : null].map(q).join(', ')});`);
+    e.transit?.minutes, e.transit?.transfers, e.transit?.approx ? 1 : null, e.swim_water].map(q).join(', ')});`);
   for (const [y, d] of Object.entries(e.editions))
     sql.push(`INSERT INTO editions VALUES (${[e.id, +y, d.date, d.status, d.edition, d.source_url, d.registration_opens, d.sold_out ? 1 : null, d.changed].map(q).join(', ')});`);
   for (const [k, d] of Object.entries(e.distances))

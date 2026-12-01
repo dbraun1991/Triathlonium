@@ -43,7 +43,7 @@ data/travel-car.json            { <event name>: { km, minutes } }  car from Duis
 data/travel-transit.json        { source, reference, events: { <name>: { minutes, transfers } | null } }  public transport
                                 (scripts/transit-times.mjs, Transitous) -> transit + transit_reference (ADR-0023)
                                 -> travel {km, minutes} (or {bike: true} within 5 km); base train value -> train (ADR-0022)
-        |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate)
+        |  scripts/build-data.mjs  (merge, slug ids, parse travel, validate, swim_type + swim_water from course.swim, ADR-0026)
         v
 public/data/events.json  (gitignored)      worker/seed.sql (gitignored)
         |                                          |  npm run db:seed
@@ -73,7 +73,7 @@ Both frontend paths return the same shape (`src/data.js`). See ADR-0003/0006.
 | `src/util.js` | Date/cost/drive-time formatting (`fmtDrive`, ADR-0022), `esc()` | — |
 | `src/i18n.js` | UI string tables `en` / `de`, `t(key, params)`, active language and locale; `scripts/check-i18n.mjs` checks the keys in `npm run build` | 0020 |
 | `src/style.css` | All styling, CSS custom properties, dark theme, hero animation | 0008 |
-| `scripts/build-data.mjs` | Merge + validate data, derive `swim_type`, emit JSON and SQL | 0006, 0012 |
+| `scripts/build-data.mjs` | Merge + validate data, derive `swim_type` (pool / open water; any non-pool venue text = open water) and `swim_water` (lake, river, canal, harbour, reservoir, pond, rowing; DE + NL words), emit JSON and SQL | 0006, 0012, 0026 |
 | `worker/src/index.js` | Read-only Worker over D1 | 0003, 0005 |
 | `scripts/transit-times.mjs` | Run by hand, **never unprompted** — same occasions as car-times: one Transitous request per venue from Duisburg-Neudorf (1 request/s, arrival by 09:00 on the next non-holiday Sunday, walks ≤ 30 min), writes `data/travel-transit.json`; `--approx` = train time + 10 min without network | 0023 |
 | `scripts/car-times.mjs` | Run by hand, **never unprompted** — only when venues are added or their coordinates change: one OSRM route per venue from Duisburg-Neudorf (1 request/s), writes `data/travel-car.json`; venues ≤ 5 km straight-line are skipped (by bike). `HOME`/`BIKE_KM` = build-data | 0022 |

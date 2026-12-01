@@ -66,7 +66,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | nach 0023, 0024, 0025 |
 
 ## In Arbeit
 
@@ -77,6 +76,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 5 | `v6.db.transport.rest` per DNS nicht auflösbar — später erneut, anderer Dienst (neues ADR) oder zurückstellen? |
 
 ## Rohideen
 

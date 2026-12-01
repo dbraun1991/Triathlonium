@@ -1,6 +1,6 @@
 # 0026: Anfahrt umschaltbar — Auto (Standard) oder ÖPNV
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-01
+Status: Klärung nötig · Value: 5 · Stand: 2026-12-01
 Quelle: User, 2026-12-01 („anfahrt toggle (öffi/auto) .. startpunkt bleibt gleich .. default bleibt auto“) · [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md)
 Berührt: scripts/transit-times.mjs (neu), data/travel-transit.json (neu), scripts/build-data.mjs, migrations/0007_transit.sql (neu), worker/src/index.js, src/data.js, src/main.js, src/views.js, src/map.js, src/util.js, src/i18n.js, src/style.css, index.html, agents.md, README.md
 Konflikte: ADR 0022 (überall Auto, Zug nur im Detail) — gelöst: [ADR-0023](../adrs/0023-travel-mode-toggle-car-transit.md), Umschalter mit Auto als Standard, Zugzeile aus der Tabelle entfällt
@@ -81,7 +81,20 @@ die Autozeiten (Regeln laut ADR-0023).
 
 ## Offene Fragen
 
-–
+- **Runner, 2026-12-01: ÖPNV-API nicht erreichbar.** Vor dem Beanspruchen eine einzelne Testanfrage
+  (nur Koordinaten, generischer User-Agent):
+  - Node `fetch` → `fetch failed`
+  - `curl https://v6.db.transport.rest/…` → `curl: (6) Could not resolve host: v6.db.transport.rest`
+  - Auch `db.transport.rest` und `v5.db.transport.rest` lösen per DNS nicht auf. Andere Hosts
+    (z. B. `router.project-osrm.org`) sind erreichbar, das Netz selbst geht also.
+  - Es wurde nichts geändert, beansprucht oder zurückgesetzt, und es gibt keinen Entwurf (keine
+    einzige Antwort der API).
+  - Möglichkeiten (Entscheidung User, berührt ADR-0023, das den Dienst nennt):
+    (a) später erneut versuchen, falls der Dienst nur vorübergehend weg ist;
+    (b) einen anderen Dienst nehmen, z. B. eine selbst gestartete `db-rest`-Instanz (`hafas-client`)
+        oder die EFA-Schnittstelle des VRR. Dafür braucht es ein neues/ergänzendes ADR und angepasste
+        Kriterien (URL, Antwortformat);
+    (c) die Idee zurückstellen.
 
 ## Umsetzung
 

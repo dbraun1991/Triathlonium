@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0046](0046-tabelle-mehrfachauswahl-distanz-status.md) | Tabelle: Distanz- und Statusfilter als Mehrfachauswahl | 5 | ODER innerhalb der Spalte, `f.dist=a,b` |
 | [0026](0026-anfahrt-toggle-oepnv-auto.md) | Anfahrt umschaltbar: Auto (Standard) / ÖPNV | 2 | Karte: ÖPNV-Zeit bestimmt die Form; Schalter „Travel time“ übersetzt |
 
 ## In Arbeit

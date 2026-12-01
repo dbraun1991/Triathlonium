@@ -1,7 +1,7 @@
 # 0027: Liste wahlweise als Tabelle (sortier- und filterbare Spalten)
 
 Status: Agent Ready · Value: 5 · Stand: 2026-12-01
-Quelle: User, 2026-12-01 („Die Liste (monate) auch als tabelle (spreadsheet) toggle in dieser view, spalten sollen sortierbar und filterbar sein“)
+Quelle: User, 2026-12-01 („Die Liste (monate) auch als tabelle (spreadsheet) toggle in dieser view, spalten sollen sortierbar und filterbar sein“; bestätigt 2026-12-01: Spaltenfilter wirken zusätzlich zur Toolbar)
 Berührt: src/views.js, src/main.js, src/style.css, src/i18n.js, index.html, README.md, agents.md
 Konflikte: ADR 0007 (Liste + eigener Kalender) — gelöst: kein neuer Reiter, nur eine zweite Darstellung im Reiter „List“ · ADR 0002 (kein Framework) — gelöst: Tabelle in Vanilla-JS, keine Grid-Bibliothek
 Hängt ab von: Idee 0023 (Fahrzeit-Spalte = Autozeit, „🚲“ für rad-nahe Events)

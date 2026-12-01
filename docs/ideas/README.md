@@ -66,6 +66,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0038](0038-karte-fahrzeit-als-symbol.md) | Karte: Fahrzeit als Symbolform (● ■ ▲ ★), Status als Füllung | 5 | ersetzt Färbung aus 0024, Orange bleibt |
 | [0036](0036-reiter-anmeldungen.md) | Reiter „Anmeldungen“: Liste der bekannten Anmeldestarts | 8 | Vorschläge aus 0032 übernommen, nach 0035 |
 
 ## In Arbeit
